@@ -1362,7 +1362,7 @@ nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
 
     <section class="view" id="view-quadrante" aria-label="Quadrante holográfico de poses do corpo todo">
       <div class="panel-head"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button><h2 class="sec">🧍 Quadrante Holográfico — Poses</h2></div>
-      <p class="sub">O <b>vídeo de evolução da fase</b>, nas 4 posições de fisiculturismo: <b>frente, lado esquerdo, costas e lado direito</b>, corpo todo da cabeça aos pés. Eu reconheço os <b>pontos do seu corpo</b> e o quadrante holográfico se ajusta ao <b>seu tamanho e à sua largura</b> — alto, baixo, largo ou fino, o encaixe é nas suas proporções, <b>sem precisar ficar muito longe da câmera</b> e sem cobrança de perfeição. <b>Verde: certo. Vermelho: ajustar.</b> Quando encaixar tudo, eu falo para ficar parado <b>5 segundos</b>, salvo <b>foto e vídeo</b> da pose e chamo a próxima, girando igual ao exemplo. No fim, monto o <b>GIF 360</b> com as 4 poses.</p>
+      <p class="sub">O <b>vídeo de evolução da fase</b>, nas 4 posições de fisiculturismo: <b>frente, lado esquerdo, costas e lado direito</b>, corpo todo da cabeça aos pés. Eu reconheço os <b>pontos do seu corpo</b> e o quadrante holográfico se ajusta ao <b>seu tamanho e à sua largura</b> — alto, baixo, largo ou fino, o encaixe é nas suas proporções, <b>sem precisar ficar muito longe da câmera</b> e sem cobrança de perfeição. <b>Verde: certo. Vermelho: ajustar.</b> Quando encaixar tudo, eu falo para ficar parado <b>2 segundos</b>, salvo <b>foto e vídeo</b> da pose e chamo a próxima, girando igual ao exemplo. No fim, monto o <b>GIF 360</b> com as 4 poses.</p>
       <div class="coach-banner"><span class="ktp-ic" aria-hidden="true"></span><p id="quadCoach">Um vídeo por fase, só um: Off Season, Bulking, Maintenance e Cutting. Não se preocupe: <b>não precisa compartilhar</b> — é só para avaliação da sua evolução pelos profissionais. Sem o vídeo da fase, você não continua para a próxima.</p></div>
 
       <div class="card">
@@ -1379,14 +1379,14 @@ nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
           <video id="quadVideo" autoplay muted playsinline aria-label="Câmera frontal do quadrante holográfico"></video>
           <canvas class="holo" id="quadCanvas" aria-hidden="true"></canvas>
           <div class="quad-hud"><span id="quadCamStatus">Câmera desligada</span><span id="quadScore">Encaixe: –</span><span id="quadMicStatus">🎙️ Escuta KTP automática em todas as telas</span></div>
-          <div class="quad-count" id="quadCount" aria-live="polite"><b id="quadCountNum">5</b></div>
+          <div class="quad-count" id="quadCount" aria-live="polite"><b id="quadCountNum">2</b></div>
           <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em ligar a câmera frontal</b><br>O navegador vai pedir permissão. Mostro o quadro inteiro sem cortar, reconheço os pontos do corpo aqui no aparelho sem você precisar ficar longe, moldo o quadrante ao seu tamanho e largura e guio a distância e cada pose falando.</div></div>
           <button id="quadFullExit" aria-label="Sair da câmera grande">✕ Sair da câmera grande</button>
         </div>
         <div class="command-box" aria-live="polite">
           <small id="quadPoseTag">K-TP ORIENTA A POSE</small>
           <b id="quadPoseNome">Pronto para começar</b>
-          <p id="quadPoseDica">Ligue a câmera e toque em começar. Não precisa ficar longe: eu oriento a distância até o corpo inteiro aparecer e registro quando o encaixe ficar bom, sem cobrar perfeição.</p>
+          <p id="quadPoseDica">Ligue a câmera e toque em começar. Não precisa ficar longe: eu oriento a distância até o corpo inteiro aparecer e, com o corpo todo certo, registro rápido em 2 segundos e já passo para a próxima pose, sem cobrar perfeição.</p>
           <div class="progress" aria-hidden="true"><i id="quadProgresso"></i></div>
         </div>
         <div class="quad-checks" id="quadChecks"></div>
@@ -1401,7 +1401,7 @@ nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
           <button class="btn" id="quadTreino">🧍 Só treinar as poses</button>
         </div>
         <div class="row" style="margin-top:10px">
-          <button class="btn hidden" id="quadManual">✅ Confirmar pose manualmente (5s)</button>
+          <button class="btn hidden" id="quadManual">✅ Confirmar pose manualmente (2s)</button>
           <button class="btn hidden" id="quadVoltar">↩ Refazer pose anterior</button>
           <button class="btn danger hidden" id="quadCancel">⏹ Cancelar</button>
         </div>
@@ -1694,6 +1694,20 @@ nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
 <script id="pt-data" type="application/json">{}</script>
 <script>
 "use strict";
+/* =====================================================================
+   MÓDULOS POR DONO — separação de código, comandos e funcionamento
+   (arquivo único, funciona sozinho, sem mudar nada do visual)
+   - MÓDULO K-O.R (repositório kor): câmeras, quadrante holográfico,
+     reconhecimento dos pontos, fotos, vídeos das poses, GIF 360,
+     imagens e visual/construção.
+   - MÓDULO K-ONVERSA (repositório konversa): voz, conversa,
+     comunicação, interações e microfone sempre automático ("KTP").
+   - MÓDULO K-TP (repositório ktp): conteúdo de treino/projeto, regras
+     das fases e orientação ao aluno. O K-TP só USA os funcionamentos
+     do K-O.R e do K-ONVERSA, sem duplicar função de nenhum dos dois.
+   Cada módulo está nomeado e comentado no seu trecho, para a mesma
+   parte viver também no repositório certo de cada um.
+   ===================================================================== */
 var SOURCE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 var INSCRICAO_URL = "https://sistemak.github.io/korvil-app/inscricao-do-projeto.html";
 /* IDs ativos e do dono: só os códigos SHA-256, nenhum ID em texto puro */
@@ -2206,7 +2220,10 @@ function logAtividade(acao,detalhe){
 function sortedRecs(u){u=u||me();return ((u&&u.registros)||[]).slice().sort(function(a,b){return a.data<b.data?-1:1;});}
 function orientacaoOk(u){u=u||me();return !!(u&&(u.tipo==="adm"||(u.orientacao&&u.orientacao.completa)));}
 
-/* ============ VOZ DO K-TP ============ */
+/* ============ MÓDULO K-ONVERSA · VOZ (repositório konversa) ============
+   Voz, conversa, comunicação e interações são do K-ONVERSA, atrás das
+   cenas. Quem aparece para o aluno é o K-TP, que só pede pela fachada
+   KONVERSA.falar()/parar() — a voz em si não é função do K-TP. */
 var interacted=false;
 function voiceOn(){return db.settings.voiceOn!==false;}
 function pickVoice(){try{var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/pt[-_]BR/i.test(vs[i].lang))return vs[i];}for(var j=0;j<vs.length;j++){if(/^pt/i.test(vs[j].lang))return vs[j];}}catch(e){}return null;}
@@ -2227,6 +2244,12 @@ function speak(text){
   }catch(e){}
 }
 function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel();var o=$("ktpOrb");if(o)o.classList.remove("talking");var f=$("ktpFab");if(f)f.classList.remove("talking");}
+/* fachada do módulo K-ONVERSA: o K-TP (e o K-O.R) pedem, ele executa */
+var KONVERSA={
+  falar:function(texto){speak(texto);},
+  parar:function(){stopVoice();},
+  vozLigada:function(){return voiceOn();}
+};
 if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}catch(e){}}
 function renderVoiceButtons(){
   var label=voiceOn()?"🔊 Voz do K-TP: ligada":"🔇 Voz do K-TP: desligada";
@@ -2266,7 +2289,7 @@ var SECTION_INTRO={
  jogo:"Jogo K-TP, fitness run com câmera do corpo todo. Ligue a câmera, afaste até aparecer cabeça, tronco, pernas e pés, e siga meus comandos: correr no lugar, pular, agachar, desviar e socar. Eu ensino, conto, motivo pelo seu objetivo e salvo tudo na sua evolução.",
  despertador:"Despertador K-TP. Programe horário, dias, exercício e repetições. Na hora eu toco, chamo você pelo nome e só desligo quando cumprir o exercício com o corpo todo na câmera. Tudo fica registrado na evolução.",
  evolucao:"Sua evolução completa, do dia da inscrição em diante, janeiro a dezembro de cada ano: peso, jogo, despertador, missão e atividades. Se sair e voltar outro mês, o histórico continua na sua conta.",
- quadrante:"Quadrante holográfico de poses, o vídeo de evolução da fase. Câmera frontal com o quadro inteiro na tela, sem cortar, e sem precisar ficar muito longe: eu oriento a distância falando, reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, sem cobrar perfeição. Frente, lado esquerdo, costas e lado direito, cada parte verde quando certa e vermelha quando fora do lugar. Quando encaixar, fique parado cinco segundos que eu salvo foto e vídeo e chamo a próxima pose. No fim monto o GIF trezentos e sessenta. Um vídeo por fase, só avaliação, sem precisar compartilhar.",
+ quadrante:"Quadrante holográfico de poses, o vídeo de evolução da fase. Câmera frontal com o quadro inteiro na tela, sem cortar, e sem precisar ficar muito longe: eu oriento a distância falando, reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, sem cobrar perfeição. Frente, lado esquerdo, costas e lado direito, cada parte verde quando certa e vermelha quando fora do lugar. Quando encaixar, fique parado dois segundos que eu salvo foto e vídeo e já chamo a próxima pose, sem demora. No fim monto o GIF trezentos e sessenta. Um vídeo por fase, só avaliação, sem precisar compartilhar.",
  avisos:"Avisos dos alunos para você, dono: perguntas, evolução, jogo, despertador, peso, missão e tudo que eles ficam mexendo no app. Eu marco o que merece atenção."
 };
 var currentView="painel";
@@ -2330,7 +2353,7 @@ document.querySelectorAll("nav.bottombar button").forEach(function(b){
   if(view==="inscricao")loadInscricao();
   else if(typeof renderView==="function")renderView(view);
   if(!silent&&me()&&me().tipo!=="adm")logAtividade("abriu-tela","Abriu: "+(VIEW_LABELS[view]||view));
-  if(!silent&&interacted)speak(SECTION_INTRO[view]||"");
+  if(!silent&&interacted)KONVERSA.falar(SECTION_INTRO[view]||"");
 }
 document.addEventListener("click",function(e){
   interacted=true;
@@ -2473,7 +2496,7 @@ function afterLogin(boasVindas){
   persist();closeLogin();renderAll();
   if(u.tipo!=="adm"&&!orientacaoOk(u)){
     go("orientacao",true);
-    speak(boasVindas+" Agora preencha sua orientação: objetivos em ordem de prioridade, nível, saúde e plano. Preenchendo, eu libero o botão do Projeto Transformação no seu perfil.");
+    KONVERSA.falar(boasVindas+" Agora preencha sua orientação: objetivos em ordem de prioridade, nível, saúde e plano. Preenchendo, eu libero o botão do Projeto Transformação no seu perfil.");
     toast("🧭 Preencha a orientação para liberar o projeto.");
   }else{
     go(u.tipo==="adm"?"cronograma":"painel",true);
@@ -2482,7 +2505,7 @@ function afterLogin(boasVindas){
       var ra=resumoAvisosAdm();
       if(ra.naoLidos)extra=" E atenção, dono: "+ra.texto;
     }
-    speak(boasVindas+extra);
+    KONVERSA.falar(boasVindas+extra);
     if(u.tipo==="adm"&&typeof resumoAvisosAdm==="function"&&resumoAvisosAdm().naoLidos)
       toast("🔔 "+resumoAvisosAdm().naoLidos+" aviso(s) novo(s) dos alunos — menu da esquerda.");
   }
@@ -2523,7 +2546,7 @@ $("btnEntrarNovo").addEventListener("click",function(){
     if(sha256(normId(senha))!==ADM_ID_HASH){
       registrarLoginFalho("Senha errada no e-mail oficial do ADM");
       msg.innerHTML='<span class="bad">⚠️ Senha errada para este e-mail. Confira e tente de novo.</span>';
-      speak("Senha errada para este e-mail. Confira e tente de novo.");return;
+      KONVERSA.falar("Senha errada para este e-mail. Confira e tente de novo.");return;
     }
     var idAdmDigitado=senha;
     $("loginSenha").value="";
@@ -2535,7 +2558,7 @@ $("btnEntrarNovo").addEventListener("click",function(){
     if(sha256(acc.salt+":"+senha)!==acc.hash){
       registrarLoginFalho("Senha errada numa conta deste aparelho");
       msg.innerHTML='<span class="bad">⚠️ Senha errada para este e-mail neste aparelho. Confira e tente de novo.</span>';
-      speak("Senha errada para este e-mail. Confira e tente de novo.");return;
+      KONVERSA.falar("Senha errada para este e-mail. Confira e tente de novo.");return;
     }
     db.session=key;persist();
     afterLogin("Bem-vindo de volta, "+firstName()+"! Seu painel está como você deixou, tudo salvo automaticamente.");
@@ -2569,12 +2592,12 @@ $("btnEntrarId").addEventListener("click",function(){
   }
   registrarLoginFalho("ID digitado não encontrado ou sem status ATIVO");
   msg.innerHTML='<span class="bad">⚠️ ID não encontrado ou aluno sem status ATIVO. Confira o ID ou fale com o instrutor no WhatsApp (13) 99769-0898.</span>';
-  speak("ID não encontrado, ou aluno sem status ativo. Confira o ID ou fale com o instrutor.");
+  KONVERSA.falar("ID não encontrado, ou aluno sem status ativo. Confira o ID ou fale com o instrutor.");
 });
 $("loginSenha").addEventListener("keydown",function(e){if(e.key==="Enter")$("btnEntrarNovo").click();});
 $("loginIdInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("btnEntrarId").click();});
 function sair(trocando){
-  interacted=true;stopVoice();
+  interacted=true;KONVERSA.parar();
   if(typeof closeKtpMini==="function")closeKtpMini();
   if(typeof pararTudoCameraAlarme==="function")pararTudoCameraAlarme();
   if(me())logAtividade("logout","Saiu da conta");
@@ -2892,10 +2915,10 @@ function selectWeek(w){
   renderWeekMessage(w);go("semana",true);
   if(interacted){
     var cw=currentWeek();
-    speak((cw.estado==="dentro"&&cw.n===w.n?"Semana atual: ":"")+"Semana "+w.n+" de cinquenta e duas, "+w.fase.curto+", método "+METHODS[w.metodo].nome+(w.extra?" extra":"")+". A mensagem completa está na tela do meio. Toque em ouvir para eu explicar tudo.");
+    KONVERSA.falar((cw.estado==="dentro"&&cw.n===w.n?"Semana atual: ":"")+"Semana "+w.n+" de cinquenta e duas, "+w.fase.curto+", método "+METHODS[w.metodo].nome+(w.extra?" extra":"")+". A mensagem completa está na tela do meio. Toque em ouvir para eu explicar tudo.");
   }
 }
-$("heroListen").addEventListener("click",function(){interacted=true;speak(weekSpeech(selectedWeek));});
+$("heroListen").addEventListener("click",function(){interacted=true;KONVERSA.falar(weekSpeech(selectedWeek));});
 document.querySelectorAll(".js-current-week").forEach(function(b){
   b.addEventListener("click",function(){interacted=true;selectWeek(WEEKS[currentWeek().n-1]);});
 });
@@ -2936,7 +2959,7 @@ function renderPhases(){
       '<button class="btn" data-weeks-phase="'+p.id+'">Ver as semanas</button>'+gifFaseBtnHtml(p)+'</div>';
     box.appendChild(card);
   });
-  box.querySelectorAll("[data-listen-phase]").forEach(function(b){b.addEventListener("click",function(){interacted=true;speak(phaseSpeech(PHASES[Number(b.getAttribute("data-listen-phase"))-1]));});});
+  box.querySelectorAll("[data-listen-phase]").forEach(function(b){b.addEventListener("click",function(){interacted=true;KONVERSA.falar(phaseSpeech(PHASES[Number(b.getAttribute("data-listen-phase"))-1]));});});
   box.querySelectorAll("[data-weeks-phase]").forEach(function(b){b.addEventListener("click",function(){setPhaseFilter(Number(b.getAttribute("data-weeks-phase")));go("semanas");});});
   /* linha do tempo */
   $("linhaFases").innerHTML=PHASES.slice(0,4).map(function(p,i){
@@ -2993,7 +3016,7 @@ function renderMission(){
       logAtividade(cb.checked?"missao-marcada":"missao-desmarcada",it.label.replace(/^[^\wÀ-ÿ]+/,""));
       persist();renderMission();renderPainel();
       var mt=missionToday(u);
-      if(mt.done===mt.total)speak("Missão de hoje completa, "+firstName()+"! É assim, um dia de cada vez, que o ano inteiro se transforma.");
+      if(mt.done===mt.total)KONVERSA.falar("Missão de hoje completa, "+firstName()+"! É assim, um dia de cada vez, que o ano inteiro se transforma.");
     });
     var sp=document.createElement("span");sp.textContent=it.label;
     lab.appendChild(cb);lab.appendChild(sp);box.appendChild(lab);
@@ -3003,7 +3026,7 @@ function renderMission(){
 }
 $("missionListen").addEventListener("click",function(){
   interacted=true;
-  speak("Sua missão de hoje, "+firstName()+": "+missionItems().map(function(i){return i.label.replace(/^[^\wÀ-ÿ]+/,"");}).join(". ")+". Marque cada item ao concluir.");
+  KONVERSA.falar("Sua missão de hoje, "+firstName()+": "+missionItems().map(function(i){return i.label.replace(/^[^\wÀ-ÿ]+/,"");}).join(". ")+". Marque cada item ao concluir.");
 });
 
 /* ============ PESO COM JANELA TRAVADA (seg 01:00 – sex 23:59, Brasília) ============ */
@@ -3073,7 +3096,7 @@ function renderPeso(){
   });
   box.querySelectorAll("[data-del]").forEach(function(b){
     b.addEventListener("click",function(){
-      if(!pesoWindow().aberta){toast("🔒 "+pesoWindow().motivo);speak(pesoWindow().motivo);return;}
+      if(!pesoWindow().aberta){toast("🔒 "+pesoWindow().motivo);KONVERSA.falar(pesoWindow().motivo);return;}
       var u2=me();
       u2.registros=u2.registros.filter(function(r){return String(r.id)!==b.getAttribute("data-del");});
       logAtividade("peso-excluido","Excluiu um registro de peso");
@@ -3107,19 +3130,19 @@ $("saveWeight").addEventListener("click",function(){
   var jan=pesoWindow();
   if(!jan.aberta){
     $("weightMsg").innerHTML='<span class="amber">🔒 '+esc(jan.motivo)+"</span>";
-    speak(jan.motivo);return;
+    KONVERSA.falar(jan.motivo);return;
   }
   var u=me();if(!u){openLogin();return;}
   var data=$("fData").value,peso=parseFloat(String($("fPeso").value).replace(",","."));
   var cintura=parseFloat(String($("fCintura").value).replace(",","."));
   if(!data||!peso||peso<20||peso>400){
     $("weightMsg").textContent="⚠️ Confira a data e o peso em kg para eu registrar.";
-    speak("Confira a data e o peso em quilos para eu registrar.");return;
+    KONVERSA.falar("Confira a data e o peso em quilos para eu registrar.");return;
   }
   var dow=new Date(data+"T12:00:00").getDay();
   if(dow===0||dow===6){
     $("weightMsg").innerHTML='<span class="amber">🔒 A data do peso precisa ser de segunda a sexta. Escolha um dia da semana.</span>';
-    speak("A data do peso precisa ser de segunda a sexta. Escolha um dia da semana.");return;
+    KONVERSA.falar("A data do peso precisa ser de segunda a sexta. Escolha um dia da semana.");return;
   }
   var file=$("fFoto").files&&$("fFoto").files[0];
   $("weightMsg").textContent="Registrando…";
@@ -3154,7 +3177,7 @@ $("saveWeight").addEventListener("click",function(){
       fala+=" Desde o registro anterior, "+(d===0?"o peso ficou igual":(d>0?"subiu ":"desceu ")+Math.abs(d).toLocaleString("pt-BR",{maximumFractionDigits:1})+" quilos")+".";
     }
     fala+=" Continue firme: peso toda semana, de segunda a sexta, mesmo horário.";
-    speak(fala);toast("⚖️ Peso registrado!");
+    KONVERSA.falar(fala);toast("⚖️ Peso registrado!");
   });
 });
 function kaiReadingText(u){
@@ -3169,7 +3192,7 @@ function kaiReadingText(u){
   txt+=". "+todayInfo().fala+" Lembre: a balança oscila com água, comida e horário. Julgue pela tendência de várias semanas, pela foto e pela cintura. E qualquer dúvida de saúde, fale com seu instrutor ou médico.";
   return txt;
 }
-$("kaiReading").addEventListener("click",function(){interacted=true;var t=kaiReadingText();$("weightMsg").textContent=t;speak(t);});
+$("kaiReading").addEventListener("click",function(){interacted=true;var t=kaiReadingText();$("weightMsg").textContent=t;KONVERSA.falar(t);});
 function downloadBlob(blob,name){
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();
@@ -3269,14 +3292,14 @@ $("oriSalvar").addEventListener("click",function(){
   interacted=true;
   var u=me();if(!u){openLogin();return;}
   var o=oriDraft(u),msg=$("oriMsg");
-  if(!(o.objetivos||[]).length){msg.innerHTML='<span class="bad">⚠️ Escolha pelo menos 1 objetivo, na ordem de prioridade.</span>';speak("Escolha pelo menos um objetivo, na ordem de prioridade.");return;}
-  if(!o.nivel){msg.innerHTML='<span class="bad">⚠️ Escolha seu nível de atividade.</span>';speak("Escolha seu nível de atividade.");return;}
-  if(!o.plano){msg.innerHTML='<span class="bad">⚠️ Escolha seu plano.</span>';speak("Escolha seu plano: online, presencial ou aula avulsa.");return;}
+  if(!(o.objetivos||[]).length){msg.innerHTML='<span class="bad">⚠️ Escolha pelo menos 1 objetivo, na ordem de prioridade.</span>';KONVERSA.falar("Escolha pelo menos um objetivo, na ordem de prioridade.");return;}
+  if(!o.nivel){msg.innerHTML='<span class="bad">⚠️ Escolha seu nível de atividade.</span>';KONVERSA.falar("Escolha seu nível de atividade.");return;}
+  if(!o.plano){msg.innerHTML='<span class="bad">⚠️ Escolha seu plano.</span>';KONVERSA.falar("Escolha seu plano: online, presencial ou aula avulsa.");return;}
   o.completa=true;persist();
   logAtividade("orientacao-salva","Objetivos: "+o.objetivos.join(" > ")+" · Plano: "+(planoById(o.plano)||{}).nome);
   renderAll();
   msg.innerHTML='<span class="ok">✅ Orientação salva! O botão PROJETO TRANSFORMAÇÃO '+EDITION.versao+' já apareceu no seu perfil.</span>';
-  speak("Orientação salva, "+firstName()+"! Objetivo número um: "+o.objetivos[0]+". Plano: "+(planoById(o.plano)||{}).nome+". O botão do Projeto Transformação já está liberado no seu perfil. "+(personalizacaoTxt(u)?"Sua personalização: "+personalizacaoTxt(u)+".":""));
+  KONVERSA.falar("Orientação salva, "+firstName()+"! Objetivo número um: "+o.objetivos[0]+". Plano: "+(planoById(o.plano)||{}).nome+". O botão do Projeto Transformação já está liberado no seu perfil. "+(personalizacaoTxt(u)?"Sua personalização: "+personalizacaoTxt(u)+".":""));
   toast("✅ Orientação salva e projeto liberado!");
   setTimeout(function(){go("painel",true);},900);
 });
@@ -3407,7 +3430,7 @@ function trocarFotoPerfil(file){
       var u=me();u.foto=c.toDataURL("image/jpeg",0.8);u.fotoPadraoKtp=false;u.fotoKtpDefinida=true;
       logAtividade("foto-perfil","Trocou a foto do perfil");
       persist();renderAll();toast("📷 Foto do perfil atualizada e salva!");
-      speak("Foto do perfil atualizada, "+firstName()+". Já aparece no topo, no painel e no chat.");
+      KONVERSA.falar("Foto do perfil atualizada, "+firstName()+". Já aparece no topo, no painel e no chat.");
     }catch(e){toast("Não consegui usar essa foto. Tente outra imagem.");}
     URL.revokeObjectURL(url);
   };
@@ -3438,7 +3461,7 @@ function exportarRegistroAluno(){
     "registro-"+normTxt(u.nome||"aluno").replace(/[^a-z0-9]+/g,"-")+"-projeto-transformacao.json");
   logAtividade("registro-exportado","Gerou o arquivo de registro para enviar ao instrutor");
   toast("📤 Registro gerado! Envie esse arquivo ao instrutor (WhatsApp).");
-  speak("Registro gerado, "+firstName()+", sem senha nenhuma, com jogo, despertador, evolução e os vídeos das poses. Envie esse arquivo ao instrutor pelo WhatsApp para ele acompanhar sua evolução.");
+  KONVERSA.falar("Registro gerado, "+firstName()+", sem senha nenhuma, com jogo, despertador, evolução e os vídeos das poses. Envie esse arquivo ao instrutor pelo WhatsApp para ele acompanhar sua evolução.");
   });
 }
 $("btnEnviarRegistro").addEventListener("click",function(){interacted=true;exportarRegistroAluno();});
@@ -3473,7 +3496,7 @@ function renderLearn(){
       t.u.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>"+
       '<div class="row" style="margin-top:12px"><button class="btn primary">▶ Ouvir o K-TP</button></div>';
     card.querySelector("button").addEventListener("click",function(){
-      interacted=true;speak(t.t+". "+t.b+" Pontos principais: "+t.u.join(". ")+".");
+      interacted=true;KONVERSA.falar(t.t+". "+t.b+" Pontos principais: "+t.u.join(". ")+".");
     });
     box.appendChild(card);
   });
@@ -3496,18 +3519,18 @@ function renderCalcPhases(){
 $("calcBtn").addEventListener("click",function(){
   interacted=true;
   var peso=parseFloat(String($("calcPeso").value).replace(",","."));
-  if(!peso||peso<20||peso>400){$("calcOut").textContent="⚠️ Informe seu peso em kg para eu calcular.";speak("Informe seu peso em quilos para eu calcular.");return;}
+  if(!peso||peso<20||peso>400){$("calcOut").textContent="⚠️ Informe seu peso em kg para eu calcular.";KONVERSA.falar("Informe seu peso em quilos para eu calcular.");return;}
   var txt=calcTexto(peso,Number($("calcFase").value));
   $("calcOut").textContent=txt;
   logAtividade("calculadora","Calculou proteína/água/calorias para "+peso+" kg");
-  speak("Calculado, "+firstName()+". "+txt);
+  KONVERSA.falar("Calculado, "+firstName()+". "+txt);
 });
 
 /* ============ PAINÉIS COMERCIAIS E INSCRIÇÃO ============ */
-$("planosListen").addEventListener("click",function(){interacted=true;speak("Planos do Projeto Transformação. Online, segunda a sexta com acompanhamento diário: matrícula cinquenta reais e mensal sessenta. Presencial, segunda a sexta: matrícula cinquenta, e mensal de sessenta, uma vez por semana, até cento e cinquenta, cinco vezes por semana. Três vezes por semana custa cem reais por mês. Matrícula obrigatória para novos participantes. Para começar, toque em Fazer Inscrição.");});
-$("avulsaListen").addEventListener("click",function(){interacted=true;speak("Aula avulsa: vinte reais pra testar, um treino presencial ou uma semana online, com matrícula grátis. E tem aula experimental e uma aula grátis por mês com um quilo de alimento não perecível.");});
-$("horariosListen").addEventListener("click",function(){interacted=true;speak("Horários: academia particular vinte e quatro horas, todos os dias. Projeto Transformação de segunda a sexta, até sete vagas por horário, das seis às dez e das dezesseis às cinco da manhã. Bloqueado das onze às quinze.");});
-$("linhaListen").addEventListener("click",function(){interacted=true;speak("Linha do tempo: Fase um, Off Season, janeiro e fevereiro, recuperação e base. Fase dois, Bulking, março a maio, construir massa. Fase três, Maintenance, junho a agosto, manter os ganhos. Fase quatro, Cutting, setembro a novembro, definição. Dezembro, férias. E em cada mês: primeira semana Manutenção, segunda Resistência, terceira Força, quarta Hipertrofia, e a quinta é mais uma Hipertrofia. Sobre secar barriga: não existe perder gordura localizada, a gordura sai por etapas e a barriga é a última a sair.");});
+$("planosListen").addEventListener("click",function(){interacted=true;KONVERSA.falar("Planos do Projeto Transformação. Online, segunda a sexta com acompanhamento diário: matrícula cinquenta reais e mensal sessenta. Presencial, segunda a sexta: matrícula cinquenta, e mensal de sessenta, uma vez por semana, até cento e cinquenta, cinco vezes por semana. Três vezes por semana custa cem reais por mês. Matrícula obrigatória para novos participantes. Para começar, toque em Fazer Inscrição.");});
+$("avulsaListen").addEventListener("click",function(){interacted=true;KONVERSA.falar("Aula avulsa: vinte reais pra testar, um treino presencial ou uma semana online, com matrícula grátis. E tem aula experimental e uma aula grátis por mês com um quilo de alimento não perecível.");});
+$("horariosListen").addEventListener("click",function(){interacted=true;KONVERSA.falar("Horários: academia particular vinte e quatro horas, todos os dias. Projeto Transformação de segunda a sexta, até sete vagas por horário, das seis às dez e das dezesseis às cinco da manhã. Bloqueado das onze às quinze.");});
+$("linhaListen").addEventListener("click",function(){interacted=true;KONVERSA.falar("Linha do tempo: Fase um, Off Season, janeiro e fevereiro, recuperação e base. Fase dois, Bulking, março a maio, construir massa. Fase três, Maintenance, junho a agosto, manter os ganhos. Fase quatro, Cutting, setembro a novembro, definição. Dezembro, férias. E em cada mês: primeira semana Manutenção, segunda Resistência, terceira Força, quarta Hipertrofia, e a quinta é mais uma Hipertrofia. Sobre secar barriga: não existe perder gordura localizada, a gordura sai por etapas e a barriga é a última a sair.");});
 $("copiarPix").addEventListener("click",function(){
   interacted=true;
   if(navigator.clipboard&&navigator.clipboard.writeText)
@@ -3525,7 +3548,7 @@ $("inscricaoReload").addEventListener("click",function(){
 });
 $("btnInscricaoLogin").addEventListener("click",function(){
   interacted=true;closeLogin();go("inscricao",true);
-  speak("Página oficial de inscrição do projeto. Preencha a inscrição e depois entre no app com sua conta ou ID ativo. Se ficar apertado, abra em tela cheia.");
+  KONVERSA.falar("Página oficial de inscrição do projeto. Preencha a inscrição e depois entre no app com sua conta ou ID ativo. Se ficar apertado, abra em tela cheia.");
 });
 
 /* ============ CRONOGRAMA ADM (importado só neste aparelho) ============ */
@@ -4206,7 +4229,7 @@ function exportarBackupCompleto(){
       esc(resumoBackup(resultado.backup))+". Guarde esse ZIP no <b>repositório privado de dados</b> — nunca no ktp público.";
     logAtividade("backup-exportado","Exportou o backup completo em ZIP com a pasta de cada aluno ("+mb+" MB)");
     toast("💾 Backup completo baixado: pasta de cada aluno no ZIP. Guarde no repositório PRIVADO.");
-    speak("Backup completo gerado, dono, com a pasta de cada aluno organizada: ficha, registros, fotos, gifs e vídeos. Guarde o ZIP no repositório privado de dados, nunca no repositório público do K-TP.");
+    KONVERSA.falar("Backup completo gerado, dono, com a pasta de cada aluno organizada: ficha, registros, fotos, gifs e vídeos. Guarde o ZIP no repositório privado de dados, nunca no repositório público do K-TP.");
   });
 }
 function montarBackupDasPastas(itens,nomeArquivo){
@@ -4346,7 +4369,7 @@ function restaurarBackupCompleto(){
     if(st)st.innerHTML="✅ Backup restaurado neste aparelho: "+esc(resumoBackup(b))+". Tudo de volta, salvo automaticamente.";
     if(me())logAtividade("backup-restaurado","Restaurou o backup completo do repositório privado");
     toast("✅ Backup completo restaurado: dados e arquivos de volta.");
-    speak("Backup restaurado, dono. Dados, registros e arquivos dos alunos estão de volta neste aparelho.");
+    KONVERSA.falar("Backup restaurado, dono. Dados, registros e arquivos dos alunos estão de volta neste aparelho.");
     if(me())go("cronograma",true);else openLogin();
   });
 }
@@ -4549,7 +4572,7 @@ function abrirAluno(a){
     drawChart($("alunoChart"),recs2);
     drawAnoChart($("alunoAnoChart"),dados2,new Date().getFullYear());
   }
-  speak("Aluno "+a.nome+", "+(a.modalidade==="online"?"online":"presencial")+", status "+st+". Cronograma, ficha, evolução completa, jogo, despertador, perguntas, avisos e atividades na tela.");
+  KONVERSA.falar("Aluno "+a.nome+", "+(a.modalidade==="online"?"online":"presencial")+", status "+st+". Cronograma, ficha, evolução completa, jogo, despertador, perguntas, avisos e atividades na tela.");
 }
 function lerArquivo(file,cb){
   var reader=new FileReader();
@@ -4565,7 +4588,7 @@ $("cronogramaFile").addEventListener("change",function(){
     var alunos=parseCronogramaText(text);
     if(!alunos.length){
       toast("⚠️ Não achei alunos nesse arquivo. Confira se é o arquivo do cronograma.");
-      speak("Não achei alunos nesse arquivo. Confira se é o arquivo do cronograma de alunos.");
+      KONVERSA.falar("Não achei alunos nesse arquivo. Confira se é o arquivo do cronograma de alunos.");
       return;
     }
     cronogramaImportado={importadoEm:new Date().toISOString(),arquivo:file.name,alunos:alunos};
@@ -4576,7 +4599,7 @@ $("cronogramaFile").addEventListener("change",function(){
     var nP=todos.filter(function(a){return a.modalidade==="presencial";}).length;
     var nO=todos.filter(function(a){return a.modalidade==="online";}).length;
     toast("✅ Cronograma completo importado e mesclado: "+todos.length+" aluno(s) ("+nP+" presencial, "+nO+" online), sem duplicar, só neste aparelho.");
-    speak("Cronograma completo importado, dono: "+todos.length+" alunos, "+nP+" presenciais e "+nO+" online, mesclados com os alunos reais sem duplicar. Respondo por nome ou ID.");
+    KONVERSA.falar("Cronograma completo importado, dono: "+todos.length+" alunos, "+nP+" presenciais e "+nO+" online, mesclados com os alunos reais sem duplicar. Respondo por nome ou ID.");
   });
 });
 function importarRegistro(file){
@@ -4586,7 +4609,7 @@ function importarRegistro(file){
     try{reg=JSON.parse(text);}catch(e){}
     if(!reg||reg.tipo!=="registro-aluno-projeto-transformacao"){
       toast("⚠️ Esse arquivo não é um registro de aluno do app.");
-      speak("Esse arquivo não é um registro de aluno do app. Peça o arquivo gerado no botão Enviar meu registro ao instrutor.");
+      KONVERSA.falar("Esse arquivo não é um registro de aluno do app. Peça o arquivo gerado no botão Enviar meu registro ao instrutor.");
       return;
     }
     salvarMidiaImportada(reg.midia);delete reg.midia;
@@ -4623,7 +4646,7 @@ function importarRegistro(file){
     persistCronograma();
     logAtividade("registro-aluno-importado","Registro de "+(reg.nome||"aluno"));
     toast("✅ Registro de "+(reg.nome||"aluno")+" importado e mesclado: jogo, despertador, poses das fases, perguntas, avisos, pesos e evolução atualizados sem duplicar.");
-    speak("Registro de "+(reg.nome||"aluno")+" importado e mesclado sem duplicar. Jogo, despertador, vídeos das poses, perguntas, avisos, pesos e evolução completa já estão no cadastro dele. "+resumoAvisosAdm().texto);
+    KONVERSA.falar("Registro de "+(reg.nome||"aluno")+" importado e mesclado sem duplicar. Jogo, despertador, vídeos das poses, perguntas, avisos, pesos e evolução completa já estão no cadastro dele. "+resumoAvisosAdm().texto);
     if(alunoAtual&&currentView==="aluno")abrirAluno(alunoAtual);
     else renderCronograma();
   });
@@ -4639,10 +4662,13 @@ $("btnApagarCronograma").addEventListener("click",function(){
   logAtividade("cronograma-apagado","Apagou os dados importados deste aparelho");
   renderCronograma();
   toast("🗑 Dados completos importados apagados deste aparelho. Os alunos reais continuam no app.");
-  speak("Dados completos importados apagados deste aparelho, dono. Seus alunos reais continuam carregados no app, só no seu login ADM.");
+  KONVERSA.falar("Dados completos importados apagados deste aparelho, dono. Seus alunos reais continuam carregados no app, só no seu login ADM.");
 });
 
-/* ============ K-TP INSTRUTOR: chat em voz e texto ============ */
+/* ============ MÓDULO K-TP · CONTEÚDO DO INSTRUTOR (repositório ktp) ============
+   Respostas, regras e orientação ao aluno são conteúdo do K-TP.
+   A comunicação (chat, mini chat, ouvir e falar) é do K-ONVERSA,
+   logo abaixo e na escuta automática; o K-TP só usa o funcionamento. */
 function alunoResumoFalado(a){
   var f=a.campos||{};
   function v(chaves){return fieldVal(f,chaves);}
@@ -4743,7 +4769,7 @@ function ktpAnswer(qRaw){
   }
   if(has("quadrante","pose","poses","video da fase","gif 360","fisiculturismo","panturrilha","biceps")){
     var stQ=u?statusPosesFase(u):null;
-    return "O Quadrante Holográfico fica no menu da esquerda e é onde você faz o vídeo de evolução da fase: câmera frontal mostrando o quadro inteiro sem cortar, sem precisar ficar muito longe — eu falo se é para chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar e levantar o celular — corpo todo da cabeça aos pés, nas quatro poses de fisiculturismo — frente com mãos na cintura, cotovelos abertos e peito aberto; lado esquerdo com uma perna na frente, a outra atrás na ponta do pé mostrando a panturrilha, um braço flexionado mostrando o bíceps e a outra mão na barriga; costas com mãos na cintura e cotovelos abertos; e lado direito, espelho. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, com tolerância para cada corpo: verde está bom, vermelho é só o que está bem fora, e eu falo só o que falta, sem cobrar perfeição. Quando encaixar tudo, fique parado cinco segundos que eu salvo foto e vídeo e chamo a próxima pose; no fim monto o GIF trezentos e sessenta girando. Um vídeo por fase, só um, entre o começo e o fim dela — quem entra no meio faz já na fase em que entrou. Não se preocupe: não precisa compartilhar, é só avaliação da evolução pelos profissionais. Sem o vídeo da fase, não continua para a próxima. "+(stQ?resumoPosesTxt(u):"Entre na sua conta para eu cobrar a sua fase.");
+    return "O Quadrante Holográfico fica no menu da esquerda e é onde você faz o vídeo de evolução da fase: câmera frontal mostrando o quadro inteiro sem cortar, sem precisar ficar muito longe — eu falo se é para chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar e levantar o celular — corpo todo da cabeça aos pés, nas quatro poses de fisiculturismo — frente com mãos na cintura, cotovelos abertos e peito aberto; lado esquerdo com uma perna na frente, a outra atrás na ponta do pé mostrando a panturrilha, um braço flexionado mostrando o bíceps e a outra mão na barriga; costas com mãos na cintura e cotovelos abertos; e lado direito, espelho. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, com tolerância para cada corpo: verde está bom, vermelho é só o que está bem fora, e eu falo só o que falta, sem cobrar perfeição. Quando encaixar tudo, fique parado dois segundos que eu salvo foto e vídeo e já chamo a próxima pose, sem demora; no fim monto o GIF trezentos e sessenta girando. Um vídeo por fase, só um, entre o começo e o fim dela — quem entra no meio faz já na fase em que entrou. Não se preocupe: não precisa compartilhar, é só avaliação da evolução pelos profissionais. Sem o vídeo da fase, não continua para a próxima. "+(stQ?resumoPosesTxt(u):"Entre na sua conta para eu cobrar a sua fase.");
   }
   if(has("jogo ktp","jogo k-tp","fitness run","jogar","corrida do jogo","camera do corpo","câmera do corpo")){
     var coachJ=coachDoAluno(u),recJ=(u&&u.treino&&u.treino.recordes)||{};
@@ -4857,6 +4883,7 @@ function ktpAnswer(qRaw){
     return melhor.t+". "+melhor.b+" Pontos principais: "+melhor.u.join(". ")+". Isso está na biblioteca, no botão Aprender.";
   return"Isso eu não sei responder com certeza, "+firstName()+", e não vou inventar preço, data nem regra. Posso falar de: fases e semanas, métodos, objetivos, planos e valores, aula avulsa, horários, inscrição, login e ID, peso e evolução, dieta, treinos, exercícios, mentalidade, conceitos, musculação, bodybuilding, missão e calculadora. Ou fale com o instrutor no WhatsApp (13) 99769-0898.";
 }
+/* ----- MÓDULO K-ONVERSA · comunicação do chat/mini chat (konversa) ----- */
 function renderChat(){
   var u=me(),log=$("chatLog");log.innerHTML="";
   var msgs=(u&&u.chat)||[];
@@ -4885,9 +4912,9 @@ function msgElement(m){
   if(m.who==="ktp"){
     var btns=document.createElement("div");btns.className="mbtns";
     var ouvir=document.createElement("button");ouvir.textContent="🔊 Ouvir de novo";
-    ouvir.addEventListener("click",function(){interacted=true;if(!voiceOn()){db.settings.voiceOn=true;persist();renderVoiceButtons();}speak(m.text);});
+    ouvir.addEventListener("click",function(){interacted=true;if(!voiceOn()){db.settings.voiceOn=true;persist();renderVoiceButtons();}KONVERSA.falar(m.text);});
     var parar=document.createElement("button");parar.textContent="⏹ Parar voz";
-    parar.addEventListener("click",function(){stopVoice();});
+    parar.addEventListener("click",function(){KONVERSA.parar();});
     btns.appendChild(ouvir);btns.appendChild(parar);
     d.appendChild(btns);
   }
@@ -4907,7 +4934,7 @@ function askKtp(text){
   u.chat.push({who:"ktp",text:ans});
   if(u.chat.length>200)u.chat=u.chat.slice(-200);
   persist();renderChat();
-  speak(ans);
+  KONVERSA.falar(ans);
 }
 $("chatSend").addEventListener("click",function(){askKtp($("chatInput").value);});
 $("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")askKtp(this.value);});
@@ -4928,9 +4955,9 @@ function ouvirKtp(btn,note){
      typeof pedirPermissaoMic==="function"&&quad.escuta.permissao!=="concedida"){
     pedirPermissaoMic();return;
   }
-  if(!SR){toast("Microfone não disponível neste navegador — escreva para o K-TP.");speak("Este navegador não tem microfone para mim. Escreva sua pergunta que eu respondo escrevendo e falando.");return;}
+  if(!SR){toast("Microfone não disponível neste navegador — escreva para o K-TP.");KONVERSA.falar("Este navegador não tem microfone para mim. Escreva sua pergunta que eu respondo escrevendo e falando.");return;}
   if(!me()){closeKtpMini();openLogin();toast("Entre na sua conta para conversar com o K-TP.");return;}
-  stopVoice();
+  KONVERSA.parar();
   var rec=new SR();rec.lang="pt-BR";rec.interimResults=false;rec.maxAlternatives=1;
   btn.classList.add("listening");btn.textContent="🔴";
   if(note)note.textContent="Estou ouvindo, pode falar…";
@@ -5033,10 +5060,10 @@ $("ktpMiniInput").addEventListener("keydown",function(e){if(e.key==="Enter")askK
 $("ktpMiniMic").addEventListener("click",function(){ouvirKtp(this,$("ktpMiniNote"));});
 if(!SR)$("ktpMiniNote").textContent="🎤 Sem reconhecimento de voz neste navegador: escreva que eu respondo escrevendo e falando.";
 $("ktpMiniVoiceToggle").addEventListener("click",toggleVoice);
-$("ktpMiniVoiceStop").addEventListener("click",function(){stopVoice();toast("Voz parada.");});
+$("ktpMiniVoiceStop").addEventListener("click",function(){KONVERSA.parar();toast("Voz parada.");});
 $("btnKtpMiniLeft").addEventListener("click",function(){openKtpMini();});
 $("voiceToggleLeft").addEventListener("click",toggleVoice);
-$("voiceStopLeft").addEventListener("click",function(){stopVoice();toast("Voz parada.");});
+$("voiceStopLeft").addEventListener("click",function(){KONVERSA.parar();toast("Voz parada.");});
 $("btnSairLeft").addEventListener("click",sair);
 $("btnEnviarRegistroLeft").addEventListener("click",function(){interacted=true;exportarRegistroAluno();});
 document.addEventListener("pointerdown",function(e){
@@ -5327,11 +5354,11 @@ function pedirNotificacoesAparelho(){
   Notification.requestPermission().then(function(p){
     if(p==="granted"){
       toast("🔔 Notificações permitidas neste aparelho.");
-      speak("Notificações permitidas neste aparelho. Quando o despertador tocar ou houver aviso novo comigo aberto, eu aviso aqui também.");
+      KONVERSA.falar("Notificações permitidas neste aparelho. Quando o despertador tocar ou houver aviso novo comigo aberto, eu aviso aqui também.");
       notificarAparelho("K-TP Projeto Transformação","Notificações ligadas. Eu aviso despertador e avisos dos alunos neste aparelho.");
     }else{
       toast("Notificações não permitidas — os avisos continuam dentro do app.");
-      speak("Sem permissão de notificação, eu continuo avisando dentro do app, na tela e falando.");
+      KONVERSA.falar("Sem permissão de notificação, eu continuo avisando dentro do app, na tela e falando.");
     }
   }).catch(function(){toast("Não consegui pedir permissão de notificação neste navegador.");});
 }
@@ -5383,7 +5410,7 @@ function renderAvisos(){
 $("avisosOuvir").addEventListener("click",function(){
   interacted=true;
   var r=resumoAvisosAdm();
-  speak(r.naoLidos?("Dono, "+r.texto):"Dono, nenhum aviso novo dos alunos agora. Eu sigo registrando perguntas, evolução, jogo, despertador e tudo que eles mexerem, neste aparelho e nos registros importados.");
+  KONVERSA.falar(r.naoLidos?("Dono, "+r.texto):"Dono, nenhum aviso novo dos alunos agora. Eu sigo registrando perguntas, evolução, jogo, despertador e tudo que eles mexerem, neste aparelho e nos registros importados.");
 });
 $("avisosMarcarLidos").addEventListener("click",function(){
   interacted=true;
@@ -5589,13 +5616,16 @@ function renderEvolucao(){
 $("evolucaoAno").addEventListener("change",function(){evolucaoAnoSel=Number(this.value);renderEvolucao();});
 $("evolucaoOuvir").addEventListener("click",function(){
   interacted=true;
-  if(me())speak(evolucaoTexto(me(),evolucaoAnoSel||new Date().getFullYear()));
+  if(me())KONVERSA.falar(evolucaoTexto(me(),evolucaoAnoSel||new Date().getFullYear()));
 });
 $("evolucaoEnviarRegistro").addEventListener("click",function(){interacted=true;exportarRegistroAluno();});
 
 
 
-/* ===== QUADRANTE HOLOGRÁFICO DE POSES (vídeo da fase) =====
+/* ===== MÓDULO K-O.R · QUADRANTE HOLOGRÁFICO DE POSES (repositório kor) =====
+   Câmeras, reconhecimento dos pontos, fotos, vídeos e GIF 360 são do
+   K-O.R. Os textos de instrução de cada pose e a cobrança por fase são
+   conteúdo/orientação do K-TP, que só usa este funcionamento.
    Reconhece os pontos do corpo no aparelho (MediaPipe Pose, CDN clássico) e
    avalia cada pose nas proporções da própria pessoa: todas as medidas são
    relativas ao tronco/altura reconhecidos, nunca um tamanho fixo de corpo.
@@ -5828,7 +5858,7 @@ function finalizarAvaliacao(itens,medidas){
     dica:dica,medidas:medidas};
 }
 
-/* ===== cobrança: um vídeo por fase, na fase em que o aluno está ===== */
+/* ===== MÓDULO K-TP · cobrança: um vídeo por fase (repositório ktp) ===== */
 function faseCobrancaAtual(){
   var f=WEEKS[currentWeek().n-1].fase;
   return f.id===5?PHASES[3]:f; /* dezembro férias: cobra o Cutting se faltar */
@@ -6184,15 +6214,18 @@ function falarQuad(texto,prioridade){
   var agora=Date.now();
   if(!prioridade&&agora-quad.ultimaFala<3500)return false;
   quad.ultimaFala=agora;
-  speak(texto);
+  KONVERSA.falar(texto);
   return true;
 }
-/* ===== K-O.R: dono interno de cameras, imagens, visual e construcao =====
+/* ===== MÓDULO K-O.R: dono interno de câmeras, imagens, visual e construção =====
    Atras das cenas neste app (igual o K-ONVERSA na voz): quem aparece para o
    aluno continua sendo o K-TP. O K-O.R cuida do motor rapido: modelo de
    pose LEVE (lite), quadro de analise pequeno, nunca enfileira quadro,
    desenho sem sombra pesada e nada carregado na abertura do app. */
 var KOR={
+  registroMs:2000,     /* corpo todo certo no quadrante: registra em 2 segundos */
+  fotoEmMs:800,        /* foto da pose no meio da contagem de 2 segundos */
+  margemTremidaMs:700, /* tremida/ajuste curto nao cancela o registro */
   analiseMax:320,      /* maior lado (px) do quadro enviado ao modelo */
   intervaloMin:33,     /* teto de ~30 analises por segundo */
   canvasAnalise:null,ctxAnalise:null,
@@ -6375,7 +6408,7 @@ function iniciarCameraQuadrante(){
       return modeloPromise.then(function(ok){
         if(!ok&&quad.stream){
           toast("🧍 Reconhecimento dos pontos não carregou (internet?). Você ainda registra confirmando cada pose manualmente.");
-          falarQuad(firstName()+", o reconhecimento dos pontos não carregou agora. Sem problema: encaixe na pose do exemplo e toque em confirmar pose manualmente, que eu registro os cinco segundos do mesmo jeito.",true);
+          falarQuad(firstName()+", o reconhecimento dos pontos não carregou agora. Sem problema: encaixe na pose do exemplo e toque em confirmar pose manualmente, que eu registro os dois segundos do mesmo jeito.",true);
         }
         return true;
       });
@@ -6709,7 +6742,7 @@ function atualizarHudQuad(){
     ("POSE "+(quad.poseIdx+1)+" DE 4"+(quad.treino?" · TREINO":" · VÍDEO DA FASE")):"K-TP ORIENTA A POSE";
   var nome=quad.estado==="gravando"?"Fique parado…":pose.nome;
   var dica;
-  if(quad.estado==="gravando")dica="Não se mexa, tá certo. Segurando a pose para salvar foto e vídeo.";
+  if(quad.estado==="gravando")dica="Não se mexa, tá certo. Registrando em 2 segundos: foto e vídeo da pose.";
   else if(av&&quad.stream&&av.quadro&&!av.quadro.ok)dica=av.quadro.dica;
   else if(av&&quad.stream)dica=av.ok?(av.quase?"Isso, tá bom! Encaixou o suficiente. Não se mexa.":"Isso! Encaixou tudo. Não se mexa."):av.dica;
   else dica=pose.instrucao;
@@ -6812,27 +6845,23 @@ function processarAvaliacaoQuad(){
   if(quad.estado==="alinhando"){
     orientarVozQuad(av);
     if(av.ok){
-      quad.okFalhaDesde=0;
-      if(!quad.okDesde)quad.okDesde=agora;
-      var frac=Math.min(1,(agora-quad.okDesde)/1000);
-      setProgressoQuad(frac);
-      if(frac>=1)iniciarGravacaoPose(false);
-    }else if(quad.okDesde&&av.score>=70&&av.quadro&&av.quadro.ok){
-      /* tremida rapida nao zera a sincronizacao: so perde se ficar fora */
-      if(!quad.okFalhaDesde)quad.okFalhaDesde=agora;
-      else if(agora-quad.okFalhaDesde>500){quad.okDesde=0;quad.okFalhaDesde=0;}
-      setProgressoQuad(Math.min(.95,(agora-quad.okDesde)/1000));
+      /* K-O.R: corpo todo certo no quadrante = registra rápido em
+         2 segundos, contando já gravando, sem espera antes e sem
+         demora para passar para a próxima pose */
+      quad.okDesde=agora;quad.okFalhaDesde=0;
+      iniciarGravacaoPose(false);
     }else{
       quad.okDesde=0;quad.okFalhaDesde=0;
       setProgressoQuad(av.score/100);
     }
   }else if(quad.estado==="gravando"&&!quad.recManual){
-    /* segurando a pose com margem: tremida e ajuste pequeno nao
-       reiniciam; so cancela se sair bastante, por um tempo seguido */
+    /* contagem de 2 segundos com margem de tremida: ajuste pequeno e
+       tremida rápida não reiniciam nem cancelam; só cancela se sair
+       bastante da pose por mais que a margem seguida */
     var saiuMuito=av.score<60||(av.quadro&&!av.quadro.ok&&av.quadro.codigo!=="centro");
     if(saiuMuito){
       if(!quad.erroDesde)quad.erroDesde=agora;
-      else if(agora-quad.erroDesde>1400&&agora-quad.recInicio>1200){
+      else if(agora-quad.erroDesde>KOR.margemTremidaMs){
         cancelarGravacaoPose(av);
       }
     }else quad.erroDesde=0;
@@ -6871,10 +6900,11 @@ function iniciarGravacaoPose(manual){
   quad.recInicio=Date.now();
   var pose=poseAtualQuad();
   falarQuad(manual?
-    "Pose confirmada manualmente. Fique parado por cinco segundos, não se mexa.":
+    "Confirmado! Parado, dois segundos.":
     (quad.avaliacao&&quad.avaliacao.quase?
-      "Isso, tá bom, encaixou o suficiente! Não se mexa: fique parado por cinco segundos.":
-      "Isso, encaixou tudo, cada parte no lugar! Não se mexa: fique parado por cinco segundos."),true);
+      "Tá bom, encaixou! Parado, dois segundos.":
+      "Isso, encaixou tudo! Parado, dois segundos."),true);
+  $("quadCountNum").textContent="2";
   $("quadCount").classList.add("on");
   atualizarHudQuad();
   var mime="";
@@ -6890,27 +6920,27 @@ function iniciarGravacaoPose(manual){
   if(quad.recorder){
     quad.recorder.ondataavailable=function(e){if(e.data&&e.data.size)quad.recChunks.push(e.data);};
     quad.recorder.onstop=function(){concluirGravacaoPose(mime);};
-    try{quad.recorder.start(1000);}catch(e){quad.recorder=null;}
+    try{quad.recorder.start(500);}catch(e){quad.recorder=null;}
   }
   var fotoFeita=false;
   quad.recTimer=setInterval(function(){
     var passado=Date.now()-quad.recInicio;
-    var restante=Math.max(0,5-Math.floor(passado/1000));
+    var restante=Math.max(0,Math.ceil((KOR.registroMs-passado)/1000));
     $("quadCountNum").textContent=restante||"✓";
-    setProgressoQuad(passado/5000);
-    if(!fotoFeita&&passado>=1300){
+    setProgressoQuad(passado/KOR.registroMs);
+    if(!fotoFeita&&passado>=KOR.fotoEmMs){
       fotoFeita=true;
       capturarFotoQuad().then(function(r){
         if(r){quad.fotoBlob=r.foto;quad.fotoThumb=r.thumb;}
       });
     }
-    if(passado>=5000){
+    if(passado>=KOR.registroMs){
       clearInterval(quad.recTimer);
       if(quad.recorder&&quad.recorder.state!=="inactive"){
         try{quad.recorder.stop();}catch(e){concluirGravacaoPose(mime);}
       }else concluirGravacaoPose(mime);
     }
-  },100);
+  },50);
 }
 function cancelarGravacaoPose(av){
   clearInterval(quad.recTimer);
@@ -6941,16 +6971,27 @@ function concluirGravacaoPose(mime){
   var fotoPromise=quad.fotoBlob?Promise.resolve({foto:quad.fotoBlob,thumb:quad.fotoThumb}):
     capturarFotoQuad();
   fotoPromise.then(function(r){
-    quad.capturas.push({pose:pose.id,nome:pose.curto,fotoBlob:r?r.foto:null,
+    var captura={pose:pose.id,nome:pose.curto,fotoBlob:r?r.foto:null,
       fotoThumb:r?r.thumb:null,videoBlob:videoBlob,
       videoTipo:videoBlob?videoBlob.type:null,
-      score:quad.avaliacao?quad.avaliacao.score:null,manual:quad.recManual});
+      score:quad.avaliacao?quad.avaliacao.score:null,manual:quad.recManual};
+    /* K-O.R salva foto e vídeo desta pose na hora, em segundo plano,
+       sem segurar a próxima pose; o registro final usa o que já salvou
+       (e o backup por pastas leva assets/fotos e assets/videos) */
+    captura.salvarPromise=Promise.all([guardarMidia(captura.fotoBlob),
+      guardarMidia(captura.videoBlob)]).then(function(g){
+        captura.fotoGuardada=g[0];captura.videoGuardada=g[1];
+      }).catch(function(){
+        captura.fotoGuardada=captura.fotoGuardada||{};
+        captura.videoGuardada=captura.videoGuardada||{};
+      });
+    quad.capturas.push(captura);
     quad.poseIdx++;
     quad.okDesde=0;quad.partesEstaveis=null;quad.ultimaDica="";
     if(quad.poseIdx<POSES_QUAD.length){
       quad.estado="alinhando";
       var proxima=poseAtualQuad();
-      falarQuad("Pose salva, foto e vídeo. Agora gire para a próxima. "+proxima.fala,true);
+      falarQuad("Pose salva! Agora gire para a próxima. "+proxima.fala,true);
       toast("✅ "+pose.curto+" salva (foto + vídeo). Próxima: "+proxima.curto+".");
       renderChecksQuad(null);
       atualizarHudQuad();
@@ -6966,19 +7007,32 @@ function finalizarSessaoQuad(){
   falarQuad("Última pose salva! Montando seu GIF trezentos e sessenta, girando com as quatro poses.",true);
   var u=me();ensureUserData(u);
   var st=statusPosesFase(u);
-  var fotos=quad.capturas.map(function(c){return c.fotoBlob;}).filter(Boolean);
+  var fotos=quad.capturas.map(function(c){
+    return c.fotoBlob||(c.fotoThumb?dataUrlParaBlob(c.fotoThumb):null);
+  }).filter(Boolean);
   var gifPromise=fotos.length===4?gerarGif360(fotos).catch(function(){return null;}):
     Promise.resolve(null);
   gifPromise.then(function(gifBlob){
     var trabalhos=quad.capturas.map(function(c){
-      return Promise.all([guardarMidia(c.fotoBlob),guardarMidia(c.videoBlob)])
-        .then(function(r){c.fotoGuardada=r[0];c.videoGuardada=r[1];});
+      /* foto/vídeo de cada pose já foram salvos ao registrar */
+      return c.salvarPromise||Promise.all([guardarMidia(c.fotoBlob),
+        guardarMidia(c.videoBlob)]).then(function(r){
+          c.fotoGuardada=r[0];c.videoGuardada=r[1];});
     });
-    trabalhos.push(guardarMidia(gifBlob).then(function(g){quad.gifGuardado=g;}));
+    trabalhos.push(guardarMidia(gifBlob).then(function(g){
+      quad.gifGuardado=g;
+      /* GIF sempre salvo: sem IndexedDB, guarda na própria conta
+         (entra no backup em assets/gifs do mesmo jeito) */
+      if(gifBlob&&!g.chave&&!g.data)
+        return blobParaDataUrl(gifBlob).then(function(d){
+          quad.gifGuardado={data:d};});
+    }));
     return Promise.all(trabalhos).then(function(){return gifBlob;});
   }).then(function(gifBlob){
     var registro={
       id:uid("poses"),quando:new Date().toISOString(),completo:true,
+      registroSegundos:KOR.registroMs/1000,gif360:!!(quad.gifGuardado&&
+        (quad.gifGuardado.chave||quad.gifGuardado.data)),
       ano:st.ano,treino:quad.treino,
       faseId:quad.treino?null:(st.cobrada?st.cobrada.fase.id:faseCobrancaAtual().id),
       fase:quad.treino?"Treino de poses":(st.cobrada?st.cobrada.fase.curto:faseCobrancaAtual().curto),
@@ -7012,8 +7066,8 @@ function finalizarSessaoQuad(){
     atualizarBadgesMenu();renderPainel();
     var stDepois=statusPosesFase(u);
     falarQuad(registro.treino?
-      "Treino de poses salvo, "+firstName()+", com fotos, vídeos e GIF trezentos e sessenta. Quando for o vídeo da fase, é o mesmo caminho.":
-      "Pronto, "+firstName()+"! Vídeo da fase "+registro.fase+" salvo: quatro poses, fotos, vídeos e o GIF girando. "+
+      "Treino de poses salvo, "+firstName()+", com as fotos das quatro poses, vídeos e GIF trezentos e sessenta. Quando for o vídeo da fase, é o mesmo caminho.":
+      "Pronto, "+firstName()+"! Vídeo da fase "+registro.fase+" salvo: fotos das quatro poses, vídeos e o GIF girando trezentos e sessenta. "+
       (stDepois.cobrada?"A próxima cobrança é na fase "+stDepois.cobrada.fase.curto+".":"Nenhuma fase cobrando agora. ")+
       " Não precisa compartilhar: é só para avaliação da sua evolução.",true);
     toast("🎬 "+(registro.treino?"Treino de poses":("Vídeo da fase "+registro.fase))+" salvo com GIF 360.");
@@ -7045,14 +7099,17 @@ function registroPosesHtml(r){
     return '<div class="pose-cell">'+video+'<div class="pc"><b>'+esc(p.nome)+'</b>'+
       (p.manual?"confirmada manualmente":"encaixe "+(p.score==null?"–":p.score+"%"))+
       '</div><div class="row">'+
-      (p.fotoChave?'<button class="btn" data-baixar-midia="'+esc(p.fotoChave)+'" data-nome-arquivo="pose-'+esc(p.pose)+'.jpg">⬇ Foto</button>':"")+
+      (p.fotoChave?'<button class="btn" data-baixar-midia="'+esc(p.fotoChave)+'" data-nome-arquivo="pose-'+esc(p.pose)+'.jpg">⬇ Foto</button>':
+        (p.fotoData?'<a class="btn" href="'+p.fotoData+'" download="pose-'+esc(p.pose)+'.jpg">⬇ Foto</a>':""))+
       (p.videoChave?'<button class="btn" data-baixar-midia="'+esc(p.videoChave)+'" data-nome-arquivo="pose-'+esc(p.pose)+'.'+
         (/mp4/.test(p.videoTipo||"")?"mp4":"webm")+'">⬇ Vídeo</button>':"")+
       '</div></div>';
   }).join("");
   return gif+
     (r.gifChave?'<div class="row" style="justify-content:center"><button class="btn primary" data-baixar-midia="'+
-      esc(r.gifChave)+'" data-nome-arquivo="poses-360.gif">⬇ Baixar GIF 360</button></div>':"")+
+      esc(r.gifChave)+'" data-nome-arquivo="poses-360.gif">⬇ Baixar GIF 360</button></div>':
+      (r.gifData?'<div class="row" style="justify-content:center"><a class="btn primary" href="'+
+        r.gifData+'" download="poses-360.gif">⬇ Baixar GIF 360</a></div>':""))+
     '<div class="pose-grid">'+celulas+'</div>';
 }
 function historicoPosesHtml(u,limite){
@@ -7126,7 +7183,7 @@ function iniciarSessaoQuad(treino){
     renderChecksQuad(null);atualizarHudQuad();
     falarQuad((quad.treino?"Treino de poses, "+firstName()+". ":
       "Vídeo da fase "+st.cobrada.fase.curto+", "+firstName()+". ")+
-      "Não precisa ficar muito longe: a câmera mostra o quadro inteiro, sem cortar, e eu vou falando a distância — se é para chegar um pouco para trás, se pode chegar mais perto ou centralizar. O quadrante se molda ao seu tamanho e à sua largura, sem cobrar perfeição: verde está bom, vermelho é só o que ajustar. "+POSES_QUAD[0].fala,true);
+      "Não precisa ficar muito longe: a câmera mostra o quadro inteiro, sem cortar, e eu vou falando a distância — se é para chegar um pouco para trás, se pode chegar mais perto ou centralizar. O quadrante se molda ao seu tamanho e à sua largura, sem cobrar perfeição: verde está bom, vermelho é só o que ajustar. Com o corpo todo certo, registro rápido em dois segundos e já chamo a próxima pose. "+POSES_QUAD[0].fala,true);
     logAtividade(quad.treino?"quadrante-treino-iniciado":"video-fase-iniciado",
       quad.treino?"Começou treino de poses no quadrante":
       "Começou o vídeo da fase "+st.cobrada.fase.curto+" no quadrante holográfico");
@@ -7198,7 +7255,9 @@ document.addEventListener("click",function(e){
 });
 
 
-/* ===== chamada por voz "KTP": microfone SEMPRE automatico, tipo Alexa =====
+/* ===== MÓDULO K-ONVERSA · chamada por voz "KTP" (repositório konversa) =====
+   Microfone SEMPRE automático, tipo Alexa: voz, conversa, comunicação
+   e interações são do K-ONVERSA; o K-TP só responde com o conteúdo dele.
    Em TODAS as telas, sem tocar em botao: se a permissao do microfone ja
    foi dada uma vez, a escuta liga sozinha ao abrir o app, religa sozinha
    se cair (erro, timeout, troca de tela) e volta a escutar depois de
@@ -7311,13 +7370,13 @@ function ativarEscutaKtp(resto){
   }
   escuta.ativo=true;escuta.pergunta="";
   biparKtp();
-  stopVoice();
+  KONVERSA.parar();
   statusEscutaQuad("🎙️ Ouvindo você… pode falar","ouvindo");
   if(currentView!=="quadrante"&&typeof openKtpMini==="function")openKtpMini();
   var ack=ackChamadaKtp();
   escuta.ignorarAte=Date.now()+Math.min(3200,700+ack.length*52);
   quad.ultimaFala=Date.now();
-  speak(ack);
+  KONVERSA.falar(ack);
   if(resto)registrarFalaKtp(resto,true);
   clearTimeout(escuta.esperaTimer);
   escuta.esperaTimer=setTimeout(function(){
@@ -7327,7 +7386,7 @@ function ativarEscutaKtp(resto){
       var texto="Estou aqui, "+firstName()+". Quando quiser falar comigo, é só chamar KTP que eu bipo e escuto.";
       escuta.ignorarAte=Date.now()+Math.min(4200,700+texto.length*52);
       quad.ultimaFala=Date.now();
-      speak(texto);
+      KONVERSA.falar(texto);
     }
   },9000);
 }
@@ -7395,7 +7454,7 @@ function responderChamadaKtp(pergunta){
     resposta="Treino de poses, então, sem valer como vídeo da fase. Começando, "+firstName()+".";
     setTimeout(function(){go("quadrante");iniciarSessaoQuad(true);},600);
   }else if(tem("confirmar","confirma a pose","registra assim","pode registrar")&&quad.sessao&&quad.estado==="alinhando"){
-    resposta="Confirmando manualmente, "+firstName()+". Fique parado por cinco segundos.";
+    resposta="Confirmando manualmente, "+firstName()+". Fique parado por dois segundos.";
     setTimeout(function(){iniciarGravacaoPose(true);},700);
   }else if(tem("refazer","voltar","volta a pose","pose anterior")&&quad.sessao&&quad.capturas.length){
     resposta="Voltando uma pose, "+firstName()+". "+POSES_QUAD[Math.max(0,quad.poseIdx-1)].fala;
@@ -7412,7 +7471,7 @@ function responderChamadaKtp(pergunta){
       av.ok?"Está tudo certo, "+firstName()+", encaixe de "+av.score+" por cento. Não se mexa que eu registro.":
       "Seu encaixe está em "+av.score+" por cento, "+firstName()+". "+av.dica;
   }else if(tem("proxima pose","pular","pula essa")){
-    resposta="Não pulo pose, "+firstName()+": é uma de cada vez, girando igual ao exemplo. Encaixa essa no verde, segura cinco segundos, e eu mesmo chamo a próxima.";
+    resposta="Não pulo pose, "+firstName()+": é uma de cada vez, girando igual ao exemplo. Encaixa essa no verde, segura dois segundos, e eu mesmo chamo a próxima na hora.";
   }else if(tem("repete","repetir","o que voce falou")){
     resposta=pose.fala;
   }else if(quad.sessao){
@@ -7620,7 +7679,9 @@ $("quadMicBtn").addEventListener("click",function(){
   indicadorEscutaKtp();
 });
 
-/* ===== camera do corpo todo: leitura de movimento no aparelho ===== */
+/* ===== MÓDULO K-O.R · câmera do corpo todo: leitura de movimento =====
+   Câmera e reconhecimento são do K-O.R; Jogo K-TP e Despertador (conteúdo
+   do K-TP, abaixo) só usam esta leitura. */
 /* Nao grava nem envia video: compara quadros pequenos da imagem aqui no
    navegador e conta o ciclo de movimento de cada exercicio. */
 function criarDetectorRepeticao(exercicio){
@@ -7787,7 +7848,7 @@ function iniciarCamera(video,ids,onMetrics){
     $(ids.empty).classList.remove("hidden");
     logAtividade("camera-negada","Permissão da câmera negada ou câmera ocupada");
     toast("📷 Não consegui abrir a câmera. Permita o acesso ou jogue tocando em cada repetição.");
-    speak("Não consegui abrir a câmera, "+firstName()+". Confira a permissão do navegador. Sem câmera, toque no botão a cada repetição feita que eu conto do mesmo jeito e registro como manual.");
+    KONVERSA.falar("Não consegui abrir a câmera, "+firstName()+". Confira a permissão do navegador. Sem câmera, toque no botão a cada repetição feita que eu conto do mesmo jeito e registro como manual.");
     return false;
   });
 }
@@ -7855,7 +7916,7 @@ function atualizarHudJogo(){
 function falarComandoJogo(){
   var c=comandoAtual();if(!c)return;
   var ex=EXERCICIOS[c.exercicio],coach=jogoEstado.coach;
-  speak("Agora: "+ex.nome+", "+c.alvo+" repetições. "+ex.ensina+
+  KONVERSA.falar("Agora: "+ex.nome+", "+c.alvo+" repetições. "+ex.ensina+
     (coach&&coach.mental?" Sem pressa e sem se cobrar perfeição: um movimento de cada vez.":""));
 }
 function iniciarJogo(){
@@ -7877,7 +7938,7 @@ function iniciarJogo(){
   $("jogoPause").textContent="⏸ Pausar";
   $("jogoFeedback").textContent=cameraAtual?"Fique parado 2 segundos: calibrando a câmera…":"Valendo! Toque no botão a cada repetição feita.";
   logAtividade("jogo-iniciado","Corrida de "+fmtDuracao(duracao)+" · objetivo "+coach.objetivo+" · "+(cameraAtual?"com câmera":"sem câmera (manual)"));
-  speak("Corrida do Jogo K-TP começando, "+firstName()+"! "+coach.texto+(cameraAtual?" Primeiro fique parado dois segundos para eu calibrar a câmera. Depois siga o comando grande na tela.":" Sem câmera ligada: toque no botão a cada repetição feita e siga o comando grande na tela."));
+  KONVERSA.falar("Corrida do Jogo K-TP começando, "+firstName()+"! "+coach.texto+(cameraAtual?" Primeiro fique parado dois segundos para eu calibrar a câmera. Depois siga o comando grande na tela.":" Sem câmera ligada: toque no botão a cada repetição feita e siga o comando grande na tela."));
   if(!cameraAtual){
     var c0=comandoAtual();
     jogoEstado.detector=criarDetectorRepeticao(c0.exercicio);
@@ -7914,14 +7975,14 @@ function tickJogo(){
       var frac=st.repsComando/cmd.alvo;
       if(frac>=.7){st.pontos+=25;$("jogoFeedback").textContent="Quase lá — bônus de esforço! Próximo comando.";}
       else $("jogoFeedback").textContent="Tempo do comando acabou. Sem bronca: respira e vem para o próximo.";
-      speak(frac>=.7?"Quase lá, bônus de esforço! Próximo comando.":"Tempo desse comando acabou. Sem bronca, "+firstName()+": respira e vem para o próximo. Constância vence um comando perdido.");
+      KONVERSA.falar(frac>=.7?"Quase lá, bônus de esforço! Próximo comando.":"Tempo desse comando acabou. Sem bronca, "+firstName()+": respira e vem para o próximo. Constância vence um comando perdido.");
       proximoComandoJogo();
     }
   }
   if(cameraAtual&&agora-st.ultimaRepEm>9000&&agora-st.ultimoAviso>9000&&st.restante>5){
     st.ultimoAviso=agora;
     $("jogoFeedback").textContent="Não estou vendo movimento: corpo todo no quadro, luz de frente.";
-    speak("Não estou vendo seu movimento, "+firstName()+". Confira se cabeça, pernas e pés estão no quadro e se a luz está de frente para você. Se cansou, pause sem vergonha.");
+    KONVERSA.falar("Não estou vendo seu movimento, "+firstName()+". Confira se cabeça, pernas e pés estão no quadro e se a luz está de frente para você. Se cansou, pause sem vergonha.");
   }
   if(st.restante<=0){encerrarJogo(true);return;}
   atualizarHudJogo();
@@ -7951,7 +8012,7 @@ function contarRepJogo(origem){
   if(st.repsComando>=c.alvo){
     st.pontos+=50;
     $("jogoFeedback").textContent="Obstáculo vencido! +50 pontos.";
-    speak("Obstáculo vencido! Mais cinquenta pontos. "+(st.indice+1<st.comandos.length?"Próximo comando chegando.":""));
+    KONVERSA.falar("Obstáculo vencido! Mais cinquenta pontos. "+(st.indice+1<st.comandos.length?"Próximo comando chegando.":""));
     proximoComandoJogo();
   }
   atualizarHudJogo();
@@ -7968,7 +8029,7 @@ function pausarJogo(forcar){
   st.pausado=novoPausado;
   st.ultimoTick=Date.now();
   $("jogoPause").textContent=st.pausado?"▶ Continuar":"⏸ Pausar";
-  if(!forcar)speak(st.pausado?"Jogo pausado. Respira, bebe água e volta quando estiver pronto.":"Valendo de novo! Segue o comando na tela.");
+  if(!forcar)KONVERSA.falar(st.pausado?"Jogo pausado. Respira, bebe água e volta quando estiver pronto.":"Valendo de novo! Segue o comando na tela.");
 }
 function encerrarJogo(concluiu){
   var st=jogoEstado;
@@ -8002,7 +8063,7 @@ function encerrarJogo(concluiu){
     '<button class="btn" data-go="evolucao">📈 Ver evolução</button><button class="btn" data-go="painel">🏠 Meu painel</button></div>';
   var again=$("jogoAgain");
   if(again)again.addEventListener("click",iniciarJogo);
-  speak((concluiu?"Corrida concluída, ":"Corrida encerrada, ")+firstName()+"! "+st.pontos+" pontos, "+st.repsTotal+" repetições e "+Math.round(st.distancia)+" metros estimados. "+st.coach.base.frase+(sessao?" Já entrou na sua evolução do ano.":" Foi curta demais para registrar: na próxima, faça repetições que eu guardo tudo."));
+  KONVERSA.falar((concluiu?"Corrida concluída, ":"Corrida encerrada, ")+firstName()+"! "+st.pontos+" pontos, "+st.repsTotal+" repetições e "+Math.round(st.distancia)+" metros estimados. "+st.coach.base.frase+(sessao?" Já entrou na sua evolução do ano.":" Foi curta demais para registrar: na próxima, faça repetições que eu guardo tudo."));
   renderJogo();renderPainel();
 }
 function desenharJogoLoop(){
@@ -8078,7 +8139,7 @@ $("jogoCamBtn").addEventListener("click",function(){
           $("jogoFeedback").textContent="⚠️ Não vejo suas pernas/pés: afaste a câmera até o corpo todo caber.";
       }
     }).then(function(ok){
-      if(ok)speak("Câmera ligada, "+firstName()+". Afaste até aparecer cabeça, tronco, pernas e pés dentro da moldura. Quando estiver pronto, toque em começar a corrida.");
+      if(ok)KONVERSA.falar("Câmera ligada, "+firstName()+". Afaste até aparecer cabeça, tronco, pernas e pés dentro da moldura. Quando estiver pronto, toque em começar a corrida.");
     });
 });
 $("jogoCamFlip").addEventListener("click",function(){
@@ -8090,7 +8151,7 @@ $("jogoCamFlip").addEventListener("click",function(){
 $("jogoTeachBtn").addEventListener("click",function(){
   interacted=true;
   var coach=coachDoAluno(me());
-  speak("Eu ensino, "+firstName()+". "+coach.texto+" Na corrida eu comando um exercício de cada vez: "+
+  KONVERSA.falar("Eu ensino, "+firstName()+". "+coach.texto+" Na corrida eu comando um exercício de cada vez: "+
     coach.exercicios.map(function(id){return EXERCICIOS[id].nome;}).join(", ")+
     ". Complete as repetições para vencer o obstáculo e ganhar pontos. Corpo todo no quadro, técnica limpa e, se doer, pare.");
 });
@@ -8175,7 +8236,7 @@ function renderDespertador(){
           a.ativo=!a.ativo;if(!a.ativo)a.adiadoAte=null;persist();
           logAtividade(a.ativo?"alarme-criado":"alarme-editado",(a.ativo?"Ligou":"Desligou")+" o alarme das "+a.hora);
           renderDespertador();atualizarBadgesMenu();
-          speak(a.ativo?("Alarme das "+a.hora+" ligado. Eu te acordo com "+ex.nome+", "+a.meta+" repetições."):("Alarme das "+a.hora+" desligado."));
+          KONVERSA.falar(a.ativo?("Alarme das "+a.hora+" ligado. Eu te acordo com "+ex.nome+", "+a.meta+" repetições."):("Alarme das "+a.hora+" desligado."));
         }else if(acao==="editar"){
           alarmeEditandoId=a.id;
           $("alarmeHora").value=a.hora;$("alarmeNome").value=a.nome||"";
@@ -8225,8 +8286,8 @@ $("alarmeSalvar").addEventListener("click",function(){
   var u=me();if(!u){openLogin();return;}
   ensureUserData(u);
   var hora=$("alarmeHora").value;
-  if(!hora){toast("⏰ Escolha o horário do alarme.");speak("Escolha o horário do alarme, "+firstName()+".");return;}
-  if(!alarmeDiasSel.length){toast("⏰ Escolha pelo menos um dia da semana.");speak("Escolha pelo menos um dia da semana para o alarme.");return;}
+  if(!hora){toast("⏰ Escolha o horário do alarme.");KONVERSA.falar("Escolha o horário do alarme, "+firstName()+".");return;}
+  if(!alarmeDiasSel.length){toast("⏰ Escolha pelo menos um dia da semana.");KONVERSA.falar("Escolha pelo menos um dia da semana para o alarme.");return;}
   var meta=Math.max(3,Math.min(100,Number($("alarmeMeta").value)||15));
   var dados={hora:hora,nome:$("alarmeNome").value.trim()||"Acordar e treinar",
     exercicio:$("alarmeExercicio").value,meta:meta,sonecaMin:Number($("alarmeSoneca").value)||10,
@@ -8246,7 +8307,7 @@ $("alarmeSalvar").addEventListener("click",function(){
   persist();renderDespertador();
   var salvo=editando||dados,prox=proximoAlarme(salvo);
   toast("⏰ Alarme salvo automaticamente: "+hora+" · "+EXERCICIOS[dados.exercicio].nome+" x"+meta);
-  speak("Alarme salvo, "+firstName()+": "+hora+", "+EXERCICIOS[dados.exercicio].nome+", "+meta+" repetições para desligar."+
+  KONVERSA.falar("Alarme salvo, "+firstName()+": "+hora+", "+EXERCICIOS[dados.exercicio].nome+", "+meta+" repetições para desligar."+
     (prox?" Próximo toque: "+prox.toLocaleString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+".":"")+
     " Deixe o app aberto ou em segundo plano recente, com som ligado, para eu tocar na hora.");
 });
@@ -8281,7 +8342,7 @@ function baixarAlarmeCalendario(a){
     "despertador-ktp-"+String(a.hora).replace(":","")+".ics");
   logAtividade("alarme-criado","Baixou o alarme das "+a.hora+" para o calendário do celular");
   toast("📅 Arquivo do calendário baixado: abra e confirme para o celular avisar mesmo com o app fechado.");
-  speak("Baixei o alarme para o calendário do celular, "+firstName()+". Abra o arquivo e confirme: assim o celular avisa na hora mesmo com o app fechado, e você abre o Despertador K-TP para cumprir o exercício comigo.");
+  KONVERSA.falar("Baixei o alarme para o calendário do celular, "+firstName()+". Abra o arquivo e confirme: assim o celular avisa na hora mesmo com o app fechado, e você abre o Despertador K-TP para cumprir o exercício comigo.");
 }
 var alarmeAudioCtx=null,alarmeSomTimer=null,alarmeFalaTimer=null;
 function tocarSomAlarme(){
@@ -8339,15 +8400,15 @@ function dispararAlarme(alarme,teste,atrasado){
   $("alarmOverlay").classList.add("on");
   if(!teste)logAtividade("despertador-tocou",alarme.hora+" · "+ex.nome+" x"+alarme.meta+(atrasado?" · atrasado":""));
   tocarSomAlarme();
-  speak(falaAlarme());
+  KONVERSA.falar(falaAlarme());
   alarmeFalaTimer=setInterval(function(){
-    if(alarmeTocando&&alarmeTocando.reps===0)speak(falaAlarme());
+    if(alarmeTocando&&alarmeTocando.reps===0)KONVERSA.falar(falaAlarme());
   },30000);
   if(document.hidden)notificarAparelho("⏰ K-TP chamando, "+firstName()+"!",ex.nome+" x"+alarme.meta+" para desligar o despertador.");
   pedirWakeLock();
 }
 function fecharOverlayAlarme(){
-  pararSomAlarme();stopVoice();
+  pararSomAlarme();KONVERSA.parar();
   $("alarmOverlay").classList.remove("on");
   alarmeTocando=null;
   pararCamera();
@@ -8371,13 +8432,13 @@ function contarRepAlarme(origem){
   st.reps++;
   $("alarmCount").textContent=st.reps;
   $("alarmProgress").style.width=Math.min(100,st.reps/st.alarme.meta*100)+"%";
-  if(st.reps===Math.ceil(st.alarme.meta/2))speak("Metade feita, "+firstName()+"! Segue firme, técnica limpa.");
+  if(st.reps===Math.ceil(st.alarme.meta/2))KONVERSA.falar("Metade feita, "+firstName()+"! Segue firme, técnica limpa.");
   if(st.reps>=st.alarme.meta){
     var teste=st.teste,ex=EXERCICIOS[st.alarme.exercicio];
     registrarResultadoAlarme("cumprido",true);
     fecharOverlayAlarme();
     toast(teste?"✅ Teste cumprido! O alarme de verdade registra na evolução.":"✅ Despertador cumprido e registrado na evolução!");
-    speak((teste?"Teste cumprido, ":"Despertador cumprido, ")+firstName()+"! "+ex.nome+" feito. "+
+    KONVERSA.falar((teste?"Teste cumprido, ":"Despertador cumprido, ")+firstName()+"! "+ex.nome+" feito. "+
       coachDoAluno(me()).base.frase+(teste?" No alarme de verdade, isso entra no seu painel de evolução.":" Já registrei no seu painel, no gráfico do ano e no aviso do instrutor. Bom dia de transformação!"));
     renderDespertador();renderPainel();atualizarBadgesMenu();
     go("despertador",true);
@@ -8390,7 +8451,7 @@ $("alarmCamBtn").addEventListener("click",function(){
     function(m,escala){
       if(alarmeTocando&&alarmeTocando.detector.push(m,Date.now(),escala))contarRepAlarme("camera");
     }).then(function(ok){
-      if(ok&&alarmeTocando)speak("Câmera ligada. Corpo todo no quadro, "+firstName()+": "+EXERCICIOS[alarmeTocando.alarme.exercicio].nome+", eu conto cada repetição.");
+      if(ok&&alarmeTocando)KONVERSA.falar("Câmera ligada. Corpo todo no quadro, "+firstName()+": "+EXERCICIOS[alarmeTocando.alarme.exercicio].nome+", eu conto cada repetição.");
     });
 });
 $("alarmManualRep").addEventListener("click",function(){interacted=true;pararSomAlarme();contarRepAlarme("manual");});
@@ -8398,7 +8459,7 @@ $("alarmTeach").addEventListener("click",function(){
   interacted=true;pararSomAlarme();
   if(alarmeTocando){
     var ex=EXERCICIOS[alarmeTocando.alarme.exercicio];
-    speak(ex.nome+". "+ex.ensina+" Segurança: "+ex.seguranca);
+    KONVERSA.falar(ex.nome+". "+ex.ensina+" Segurança: "+ex.seguranca);
   }
 });
 $("alarmSnooze").addEventListener("click",function(){
@@ -8412,7 +8473,7 @@ $("alarmSnooze").addEventListener("click",function(){
     if(real){real.adiadoAte=new Date(Date.now()+(a.sonecaMin||10)*60000).toISOString();persist();}
   }
   toast("😴 Soneca de "+(a.sonecaMin||10)+" min registrada. Eu volto a tocar.");
-  speak("Soneca de "+(a.sonecaMin||10)+" minutos, "+firstName()+". Ficou registrada. Quando eu voltar, é para cumprir de verdade: seu objetivo não espera dormindo.");
+  KONVERSA.falar("Soneca de "+(a.sonecaMin||10)+" minutos, "+firstName()+". Ficou registrada. Quando eu voltar, é para cumprir de verdade: seu objetivo não espera dormindo.");
   renderDespertador();atualizarBadgesMenu();
 });
 $("alarmStop").addEventListener("click",function(){
@@ -8422,7 +8483,7 @@ $("alarmStop").addEventListener("click",function(){
   registrarResultadoAlarme("interrompido",false);
   fecharOverlayAlarme();
   toast(teste?"Teste encerrado.":"⏹ Despertador parado sem cumprir — registrado na evolução.");
-  speak(teste?"Teste encerrado, "+firstName()+".":("Parou sem cumprir, "+firstName()+". Ficou registrado, sem bronca e sem esconder: amanhã a gente vence esse alarme. Se foi dor ou mal-estar, cuide-se e avise o instrutor."));
+  KONVERSA.falar(teste?"Teste encerrado, "+firstName()+".":("Parou sem cumprir, "+firstName()+". Ficou registrado, sem bronca e sem esconder: amanhã a gente vence esse alarme. Se foi dor ou mal-estar, cuide-se e avise o instrutor."));
   renderDespertador();renderPainel();atualizarBadgesMenu();
 });
 function verificarAlarmes(){
@@ -8499,7 +8560,7 @@ function downloadFull(){
       "projeto-transformacao-"+EDITION.versao+"-"+EDITION.ano+"-completo.html");
     if(me())logAtividade("download-arquivo","Baixou o arquivo completo do app");
     toast("⬇ Arquivo completo baixado, já com seus dados dentro.");
-    speak("Arquivo completo baixado, "+firstName()+", com o app inteiro e seus dados dentro, incluindo fotos, vídeos e GIFs das poses das contas deste aparelho. Ele abre sozinho no celular. Guarde esse arquivo: é a sua cópia definitiva.");
+    KONVERSA.falar("Arquivo completo baixado, "+firstName()+", com o app inteiro e seus dados dentro, incluindo fotos, vídeos e GIFs das poses das contas deste aparelho. Ele abre sozinho no celular. Guarde esse arquivo: é a sua cópia definitiva.");
   });
 }
 function copiarCodigoCompleto(){
@@ -8507,7 +8568,7 @@ function copiarCodigoCompleto(){
   interacted=true;persist();
   copiaCompletaComMidia().then(function(copia){
   var code=fullCode(copia);
-  function fail(){toast("Código grande demais para a área de transferência do celular — use BAIXAR ARQUIVO COMPLETO, que é o caminho principal.");speak("O código ficou grande demais para copiar aqui. Use o botão baixar arquivo completo, que é o caminho principal.");}
+  function fail(){toast("Código grande demais para a área de transferência do celular — use BAIXAR ARQUIVO COMPLETO, que é o caminho principal.");KONVERSA.falar("O código ficou grande demais para copiar aqui. Use o botão baixar arquivo completo, que é o caminho principal.");}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(code).then(function(){
       toast("⧉ Código completo copiado ("+Math.round(code.length/1024)+" KB).");
@@ -8725,6 +8786,9 @@ window.__ptTest={
     escuta:function(){return{ligada:quad.escuta.ligada,ouvindo:!!quad.escuta.rec,
       ativo:quad.escuta.ativo,permissao:quad.escuta.permissao};},
     iconesPremium:function(){return document.querySelectorAll("svg.ic-svg").length;},
+    modulos:function(){return{kor:!!KOR,konversa:!!KONVERSA,
+      registroMs:KOR.registroMs,fotoEmMs:KOR.fotoEmMs,
+      margemTremidaMs:KOR.margemTremidaMs};},
     perf:function(){return{fps:quad.fps,inferenciaMs:Math.round(quad.infMs),
       modelo:quad.modeloEstado,analiseMax:KOR.analiseMax,
       camera:!!quad.stream};}
@@ -8732,11 +8796,5 @@ window.__ptTest={
 };
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-<button id="korvil-instalar-app" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2147483647;background:linear-gradient(135deg,#762ed0,#00b8d9);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 15px system-ui,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Instalar app</button>
-<script>(function(){var p=null,b=document.getElementById('korvil-instalar-app');
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.style.display='block';
-if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
-b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
-addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
-<script src="sistema/commit-tempo-real.js"></script></body>
+</body>
 </html>
