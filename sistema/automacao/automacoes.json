@@ -1,0 +1,10 @@
+{
+ "ia": "K-TP",
+ "automacoes": [
+  {
+   "nome": "cobrar vídeo de fase e registrar evolução",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}
