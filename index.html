@@ -231,6 +231,20 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 .login-card h2{text-align:center;font-size:21px}
 .login-card .sub2{text-align:center;color:var(--mut);font-size:13px;line-height:1.55;margin:6px 0 8px}
 .login-card .row{margin-top:16px}
+#loginContasSalvas{margin:14px 0 4px}
+#loginContasSalvas h3{font-size:14px;text-align:center;margin:0 0 10px;color:#fff}
+.conta-salva{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#001a1a;border:1px solid var(--acc);border-radius:14px;padding:10px 12px;min-height:64px;margin-bottom:9px;color:#fff;cursor:pointer}
+.conta-salva:active{transform:scale(.99)}
+.conta-salva .avatar{width:46px;height:46px;font-size:16px}
+.conta-salva .avatar img{width:100%;height:100%;object-fit:cover}
+.conta-salva b{display:block;font-size:15.5px}
+.conta-salva span.sub{display:block;font-size:12px;color:var(--mut);line-height:1.35}
+.conta-salva .entrar{margin-left:auto;font-weight:900;color:var(--acc);font-size:13px;white-space:nowrap}
+.conta-esquecer{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:#111;color:var(--mut);font-size:15px;cursor:pointer}
+.login-ou{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:14px 0 2px}
+.login-ou:before,.login-ou:after{content:"";flex:1;border-top:1px solid var(--line)}
+.pasta-aluno{word-break:break-all;background:#001a1a;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5;margin-top:10px}
+.pasta-aluno code{color:var(--acc);font-weight:700}
 .login-card .row .btn{flex:1}
 .btn.inscricao{background:#fff;color:#000;border-color:transparent;width:100%;min-height:54px;font-size:15.5px;margin-top:12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:300;background:#111;border:1px solid var(--acc);color:var(--txt);padding:13px 18px;border-radius:12px;font-weight:700;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.6);display:none}
@@ -1138,6 +1152,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
     <div class="logos"><span class="ktp-ic" aria-hidden="true"></span><span class="selo-ic" aria-hidden="true"></span></div>
     <h2 id="loginTitle">PROJETO TRANSFORMAÇÃO 12 • 2027</h2>
     <p class="sub2">Um ano. Um objetivo. A melhor versão de você!<br>Aluno novo cria a conta aqui. Aluno já inscrito e ativo entra pelo ID.</p>
+    <div id="loginContasSalvas" class="hidden"></div>
 
     <div id="loginNovo">
       <label class="f" for="loginNome">Nome</label>
@@ -1169,7 +1184,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
     <div class="row">
       <button class="btn hidden" id="btnFecharLogin">Fechar</button>
     </div>
-    <p class="note" style="margin-top:10px;text-align:center">Depois de entrar uma vez, <b>seu login fica salvo neste aparelho</b> e o app abre já na sua conta. Só pede de novo se você tocar em Sair ou Trocar de conta no perfil. A senha nunca fica escrita: só um código protegido dela.</p>
+    <p class="note" style="margin-top:10px;text-align:center">Depois de entrar uma vez, <b>seu login fica salvo neste aparelho</b> e o app abre já na sua conta, sem mostrar esta tela. Só aparece de novo se você tocar em Sair ou Trocar de conta — e aí sua conta fica aqui em cima para entrar com <b>um toque</b>, sem digitar nada. A senha nunca fica escrita: só um código protegido dela.</p>
   </div>
 </div>
 <!-- ===== IA K-TP FLUTUANTE + MINI CHAT: todas as paginas, telas e contas ===== -->
@@ -1210,7 +1225,8 @@ var ADM_EMAIL_HASH = "e8137b046b970f1e05e9ddfc4c6012444e953b1539b17827480ffc3177
    nao vai neste arquivo, entao visitante/aluno nao abre a lista. Sem CPF,
    contato, saude, valores ou ID em texto puro: dados completos continuam so
    na importacao local do ADM, neste aparelho. */
-var ALUNOS_REAIS_CODIFICADOS = "";
+var ALUNOS_REAIS_CODIFICADOS =
+  "";
 var ALUNOS_REAIS_CACHE = null,ALUNOS_REAIS_CACHE_CHAVE = "";
 function alunosReais(){
   var chave=(typeof db!=="undefined"&&db&&db.chaveAlunos)||"";
@@ -1440,29 +1456,179 @@ var TOPICS=[
 ];
 
 /* ============ BANCO LOCAL (salvamento automático) ============ */
-var DB_KEY="projeto_transformacao_db_v2",CRONO_KEY="projeto_transformacao_cronograma_adm",REG_KEY="projeto_transformacao_registros_alunos",SESSION_KEY="projeto_transformacao_sessao_salva";
+var DB_KEY="projeto_transformacao_db_v2",CRONO_KEY="projeto_transformacao_cronograma_adm",REG_KEY="projeto_transformacao_registros_alunos",SESSION_KEY="projeto_transformacao_sessao_salva",AUTH_KEY="projeto_transformacao_contas_salvas_v1",AUTH_COOKIE="projeto_transformacao_sessao";
 function emptyDb(){return{accounts:{},users:{},session:null,settings:{voiceOn:true,selectedWeek:null},savedAt:0};}
 var db=emptyDb();
+/* ===== LOGIN SEMPRE SALVO NESTE APARELHO =====
+   A sessao e a lista de contas ja logadas moram numa chave propria e leve,
+   separada do banco grande (que tem fotos/videos e pode estourar o espaco),
+   com redundancia: localStorage + cookie de reserva + IndexedDB. Ao abrir,
+   a sessao e restaurada ANTES de decidir mostrar o login: havendo sessao
+   salva, o pop-up de login nunca aparece. So aparece na primeira vez neste
+   aparelho/copia ou depois de Sair/Trocar de conta — e nesse caso as contas
+   salvas aparecem na tela de login para entrar com um toque, sem digitar
+   de novo. Senha nunca fica escrita: so o codigo protegido (hash) de sempre.
+   A copia baixada/do repositorio nao apaga a sessao do aparelho: abrindo a
+   copia no mesmo navegador ja logado, ela abre ja logada; numa copia nova,
+   loga uma vez e as proximas aberturas entram direto. */
+var authSalvo={session:null,contas:[],updatedAt:0};
+function usuarioMinimo(key,info){
+  info=info||{};
+  var tipo=info.tipo||(key.indexOf("adm:")===0?"adm":key.indexOf("id:")===0?"id":"conta");
+  var email=info.email||(key.indexOf("conta:")===0?key.slice(6):"");
+  var u={tipo:tipo,nome:info.nome||(tipo==="adm"?"Instrutor K-TP":""),email:tipo==="adm"?"":email,
+    foto:info.foto||null,perfil:{},orientacao:null,registros:[],missao:{},missaoHistorico:{},chat:[],
+    atividades:[],avisosAdm:[],avisosLidos:{},treino:{sessoes:[],alarmes:[],recordes:{}},
+    posesFase:[],criadoEm:new Date().toISOString()};
+  if(u.nome)u.perfil.nome=u.nome;
+  if(u.email)u.perfil.email=u.email;
+  return u;
+}
+function infoContaSalva(key){
+  for(var i=0;i<authSalvo.contas.length;i++)if(authSalvo.contas[i].key===key)return authSalvo.contas[i];
+  return null;
+}
+function aplicarSessaoSalva(){
+  /* restaura a sessao salva mesmo se o banco grande falhou/foi trocado:
+     a conta e reconstruida da identificacao minima salva */
+  var key=authSalvo.session;
+  if(!key)return false;
+  var info=infoContaSalva(key)||{};
+  if(!db.users[key])db.users[key]=usuarioMinimo(key,info);
+  var u=db.users[key];
+  if(info.nome&&!u.nome)u.nome=info.nome;
+  if(info.foto&&!u.foto)u.foto=info.foto;
+  if(key.indexOf("adm:")===0){
+    u.tipo="adm";
+    if(info.chaveAlunos&&!db.chaveAlunos)db.chaveAlunos=info.chaveAlunos;
+  }
+  db.session=key;
+  return true;
+}
+function lerAuthCookie(){
+  try{
+    var partes=String(document.cookie||"").split(";");
+    for(var i=0;i<partes.length;i++){
+      var par=partes[i].trim();
+      if(par.indexOf(AUTH_COOKIE+"=")===0)return JSON.parse(decodeURIComponent(par.slice(AUTH_COOKIE.length+1)));
+    }
+  }catch(e){}
+  return null;
+}
+function lerAuthSincrono(){
+  var candidatos=[];
+  try{var a=JSON.parse(localStorage.getItem(AUTH_KEY)||"null");if(a&&Array.isArray(a.contas))candidatos.push(a);}catch(e){}
+  var c=lerAuthCookie();
+  if(c&&Array.isArray(c.contas))candidatos.push(c);
+  if(!candidatos.length){
+    try{
+      var legada=localStorage.getItem(SESSION_KEY);
+      if(legada)candidatos.push({session:legada,contas:[],updatedAt:0});
+    }catch(e){}
+  }
+  candidatos.sort(function(x,y){return (y.updatedAt||0)-(x.updatedAt||0);});
+  return candidatos[0]||{session:null,contas:[],updatedAt:0};
+}
+var authIdbPromise=null;
+function abrirAuthDb(){
+  if(authIdbPromise)return authIdbPromise;
+  authIdbPromise=new Promise(function(resolve){
+    if(!window.indexedDB){resolve(null);return;}
+    try{
+      var req=indexedDB.open("projeto-transformacao-sessao",1);
+      req.onupgradeneeded=function(){req.result.createObjectStore("kv");};
+      req.onsuccess=function(){resolve(req.result);};
+      req.onerror=function(){resolve(null);};
+    }catch(e){resolve(null);}
+  });
+  return authIdbPromise;
+}
+function gravarAuthIdb(registro){
+  abrirAuthDb().then(function(dbm){
+    if(!dbm)return;
+    try{dbm.transaction("kv","readwrite").objectStore("kv").put(registro,"contas-salvas");}catch(e){}
+  });
+}
+function lerAuthIdb(){
+  return abrirAuthDb().then(function(dbm){
+    if(!dbm)return null;
+    return new Promise(function(resolve){
+      try{
+        var req=dbm.transaction("kv","readonly").objectStore("kv").get("contas-salvas");
+        req.onsuccess=function(){resolve(req.result&&Array.isArray(req.result.contas)?req.result:null);};
+        req.onerror=function(){resolve(null);};
+      }catch(e){resolve(null);}
+    });
+  });
+}
+var ultimaAssinaturaAuth="";
+function gravarAuth(){
+  authSalvo.updatedAt=Date.now();
+  var registro={session:authSalvo.session||null,contas:authSalvo.contas,updatedAt:authSalvo.updatedAt};
+  try{localStorage.setItem(AUTH_KEY,JSON.stringify(registro));}catch(e){}
+  try{
+    if(registro.session)localStorage.setItem(SESSION_KEY,registro.session);
+    else localStorage.removeItem(SESSION_KEY);
+  }catch(e){}
+  /* cookie de reserva: sem foto (tamanho), com a mesma sessao e contas */
+  var leve={session:registro.session,updatedAt:registro.updatedAt,contas:registro.contas.map(function(c){
+    var copia={key:c.key,tipo:c.tipo,nome:c.nome,email:c.email||"",ultimoLogin:c.ultimoLogin||0};
+    if(c.chaveAlunos)copia.chaveAlunos=c.chaveAlunos;
+    return copia;
+  })};
+  try{
+    document.cookie=AUTH_COOKIE+"="+encodeURIComponent(JSON.stringify(leve))+
+      "; max-age=31536000; path=/; SameSite=Lax";
+  }catch(e){}
+  var assinatura=JSON.stringify(leve)+"|"+registro.contas.map(function(c){return (c.foto||"").length;}).join(",");
+  if(assinatura!==ultimaAssinaturaAuth){ultimaAssinaturaAuth=assinatura;gravarAuthIdb(registro);}
+}
+function salvarSessao(){
+  /* grava a sessao ANTES do banco inteiro: ela e leve e nunca se perde,
+     mesmo com o espaco do aparelho cheio de fotos e videos. Sair/trocar
+     apaga so a sessao atual: a conta continua na lista de contas salvas
+     para entrar de novo com um toque. */
+  if(db.session){
+    var u=db.users[db.session]||{};
+    var info=infoContaSalva(db.session);
+    if(!info){info={key:db.session};authSalvo.contas.unshift(info);}
+    info.tipo=u.tipo||info.tipo||"conta";
+    info.nome=u.nome||info.nome||"";
+    info.email=info.tipo==="adm"?"":(u.email||(u.perfil&&u.perfil.email)||info.email||"");
+    info.foto=(typeof u.foto==="string"&&u.foto.length<60000&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(u.foto))?u.foto:(info.foto||null);
+    if(db.session.indexOf("adm:")===0&&db.chaveAlunos)info.chaveAlunos=db.chaveAlunos;
+    info.ultimoLogin=Date.now();
+    authSalvo.contas.sort(function(a,b){return (b.ultimoLogin||0)-(a.ultimoLogin||0);});
+  }
+  authSalvo.session=db.session||null;
+  gravarAuth();
+}
 (function loadDb(){
   var embedded=null,local=null;
   try{embedded=JSON.parse(document.getElementById("pt-data").textContent||"{}");}catch(e){}
   try{local=JSON.parse(localStorage.getItem(DB_KEY)||"null");}catch(e){}
-  var usouLocal=false;
-  if(local&&local.users&&(!embedded||!embedded.users||(local.savedAt||0)>=(embedded.savedAt||0))){db=local;usouLocal=true;}
-  else if(embedded&&embedded.users)db=embedded;
-  /* LOGIN SALVO: a sessao mora tambem numa chave propria e leve. Mesmo se o
-     banco inteiro (com fotos) estourar o espaco do aparelho e nao salvar, o
-     login continua salvo e o app abre ja na conta da pessoa. So volta a
-     pedir login se a pessoa tocar em Sair ou Trocar de conta. A copia
-     baixada do arquivo completo (dados embutidos novos) continua abrindo
-     no login, como sempre. */
-  if(usouLocal&&!db.session&&db.users){
-    try{
-      var sessaoSalva=localStorage.getItem(SESSION_KEY);
-      if(sessaoSalva&&db.users[sessaoSalva])db.session=sessaoSalva;
-    }catch(e){}
+  /* A copia baixada/do repositorio (dados embutidos) NUNCA apaga o que ja
+     esta neste aparelho: contas e dados locais vencem, o embutido so
+     completa o que falta. Era isso que fazia o login voltar sempre ao
+     abrir a copia nova por cima da sessao ja salva. */
+  if(embedded&&embedded.users)db=embedded;
+  if(local&&local.users){
+    db.users=Object.assign({},db.users||{},local.users);
+    db.accounts=Object.assign({},db.accounts||{},local.accounts||{});
+    if(local.settings)db.settings=local.settings;
+    if(local.legacy&&!db.legacy)db.legacy=local.legacy;
+    if(local.avisosGerais)db.avisosGerais=local.avisosGerais;
+    if(local.chaveAlunos)db.chaveAlunos=local.chaveAlunos;
+    db.savedAt=Math.max(db.savedAt||0,local.savedAt||0);
   }
   if(!db.accounts)db.accounts={};if(!db.users)db.users={};if(!db.settings)db.settings={voiceOn:true};
+  db.session=null; /* a sessao vem do registro salvo do aparelho, nunca do arquivo */
+  authSalvo=lerAuthSincrono();
+  if(!aplicarSessaoSalva()&&local&&local.session&&db.users[local.session]){
+    /* migracao: sessao antiga guardada so dentro do banco grande */
+    db.session=local.session;
+    salvarSessao();
+  }
   /* migração da versão anterior (um aluno só) */
   try{
     var old=JSON.parse(localStorage.getItem("projeto_transformacao_v1")||"null");
@@ -1473,14 +1639,6 @@ var cronogramaImportado=null,registrosImportados={};
 try{cronogramaImportado=JSON.parse(localStorage.getItem(CRONO_KEY)||"null");}catch(e){}
 try{registrosImportados=JSON.parse(localStorage.getItem(REG_KEY)||"{}")||{};}catch(e){}
 var saveFlashT=null;
-function salvarSessao(){
-  /* grava a sessao ANTES do banco inteiro: ela e leve e nunca se perde,
-     mesmo com o espaco do aparelho cheio de fotos e videos */
-  try{
-    if(db.session)localStorage.setItem(SESSION_KEY,db.session);
-    else localStorage.removeItem(SESSION_KEY);
-  }catch(e){}
-}
 function persist(){
   db.savedAt=Date.now();
   salvarSessao();
@@ -1671,13 +1829,65 @@ function registrarLoginFalho(tipo){
   persist();
 }
 function openLogin(){
+  if(me()){closeLogin();return;} /* logado: o pop-up de login nunca aparece */
   renderArquivoCompleto();
+  renderContasSalvas();
   $("loginModal").classList.add("on");
   $("btnFecharLogin").classList.toggle("hidden",!me());
   $("loginTitle").textContent="PROJETO TRANSFORMAÇÃO "+EDITION.versao+" • "+EDITION.ano;
 }
 function closeLogin(){$("loginModal").classList.remove("on");}
 $("btnFecharLogin").addEventListener("click",closeLogin);
+function rotuloContaSalva(c){
+  if(c.tipo==="adm"||c.key.indexOf("adm:")===0)return"👑 ADM (dono) · Cronograma liberado";
+  if(c.tipo==="id")return"Aluno já inscrito · status ATIVO";
+  return c.email||"Conta neste aparelho";
+}
+function renderContasSalvas(){
+  var box=$("loginContasSalvas");if(!box)return;
+  var contas=(authSalvo.contas||[]).filter(function(c){return c&&c.key&&c.key!==db.session;});
+  if(!contas.length){box.classList.add("hidden");box.innerHTML="";return;}
+  box.classList.remove("hidden");
+  box.innerHTML="<h3>Contas salvas neste aparelho — toque para entrar</h3>"+
+    contas.map(function(c){
+      var foto=(typeof c.foto==="string"&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(c.foto))?c.foto:null;
+      var avatar=foto?'<img alt="Foto de '+esc(c.nome||"conta salva")+'" src="'+esc(foto)+'">':
+        (c.tipo==="adm"?'<span class="ktp-ic" style="width:100%;height:100%;border:0;box-shadow:none" role="img" aria-label="Logo do K-TP"></span>':esc(initials(c.nome)));
+      return'<div style="display:flex;gap:8px;align-items:stretch;margin-bottom:9px">'+
+        '<button type="button" class="conta-salva" style="margin:0;flex:1" data-conta-salva="'+esc(c.key)+'">'+
+        '<span class="avatar">'+avatar+'</span>'+
+        '<span style="flex:1;min-width:0"><b>'+esc(c.nome||(c.tipo==="adm"?"Instrutor K-TP":"Aluno ativo"))+'</b>'+
+        '<span class="sub">'+esc(rotuloContaSalva(c))+'</span></span>'+
+        '<span class="entrar">ENTRAR ›</span></button>'+
+        '<button type="button" class="conta-esquecer" data-esquecer-conta="'+esc(c.key)+'" title="Esquecer esta conta neste aparelho" aria-label="Esquecer a conta de '+esc(c.nome||"aluno")+' neste aparelho">✕</button></div>';
+    }).join("")+
+    '<div class="login-ou">ou entrar com outra conta</div>';
+  box.querySelectorAll("[data-conta-salva]").forEach(function(b){
+    b.addEventListener("click",function(){interacted=true;entrarContaSalva(b.getAttribute("data-conta-salva"));});
+  });
+  box.querySelectorAll("[data-esquecer-conta]").forEach(function(b){
+    b.addEventListener("click",function(){
+      interacted=true;
+      var key=b.getAttribute("data-esquecer-conta");
+      authSalvo.contas=authSalvo.contas.filter(function(c){return c.key!==key;});
+      gravarAuth();renderContasSalvas();
+      toast("Conta esquecida neste aparelho. Os dados dela continuam salvos; para voltar, entre com e-mail/senha ou ID.");
+    });
+  });
+}
+function entrarContaSalva(key){
+  var info=infoContaSalva(key);
+  if(!info)return;
+  if(!db.users[key])db.users[key]=usuarioMinimo(key,info);
+  var u=db.users[key];
+  if(key.indexOf("adm:")===0){
+    u.tipo="adm";
+    if(info.chaveAlunos)db.chaveAlunos=info.chaveAlunos;
+    garantirFotoAdm(u);
+  }
+  db.session=key;persist();
+  afterLogin("Bem-vindo de volta, "+firstName()+"! Você entrou com um toque na sua conta salva, sem digitar nada. Seu login continua salvo neste aparelho.");
+}
 $("btnJaTemConta").addEventListener("click",function(){
   interacted=true;$("loginNovo").classList.add("hidden");$("loginId").classList.remove("hidden");
   $("loginMsg").textContent="Aluno já inscrito: digite só o seu ID. Só entra quem está com status ATIVO.";
@@ -1805,7 +2015,7 @@ function sair(trocando){
   if(typeof pararTudoCameraAlarme==="function")pararTudoCameraAlarme();
   if(me())logAtividade("logout","Saiu da conta");
   db.session=null;delete db.chaveAlunos;persist();renderAll();openLogin();
-  toast(trocando?"Trocar de conta: entre com a outra conta. A anterior continua salva neste aparelho.":"Você saiu. Seus dados continuam salvos neste aparelho; ao entrar de novo, o login volta a ficar salvo.");
+  toast(trocando?"Trocar de conta: toque numa conta salva ou entre com outra. A anterior continua salva neste aparelho.":"Você saiu. Sua conta ficou salva na tela de login: toque nela para entrar de novo, sem digitar nada.");
 }
 $("btnSairSide").addEventListener("click",function(){sair(false);});
 $("btnSairPerfil").addEventListener("click",function(){sair(false);});
@@ -2974,6 +3184,164 @@ function videoCronogramaHtml(v){
     '<p class="note" style="margin-top:9px">'+esc(v.pasta)+'/assets/gifs/'+esc(v.arquivo)+' · toca aqui dentro do app. Se não carregar, <a href="'+esc(v.pagina)+'" target="_blank" rel="noopener">abrir o MP4 original</a>.</p></div>';
 }
 
+/* ============ PASTA DE CADA ALUNO NO REPOSITORIO DE DADOS ============
+   Estrutura pronta para o repositorio PRIVADO de dados (nunca o ktp
+   publico): projetos/<ano da edicao>/alunos/presencial/<numero-id>/ e
+   projetos/<ano>/alunos/online/<numero-id>/, cada pasta com arquivos.json
+   (ficha completa, objetivos, plano, mensalidades, status), registros/
+   (pesos, evolucao, atividades, conversas, conta) e assets/fotos/,
+   assets/gifs/, assets/videos/, assets/arquivos/ (qualquer outro tipo,
+   cada um com nome e tipo no manifesto). O backup completo do ADM sai
+   em ZIP com essas pastas e a importacao le a estrutura de volta. */
+function slugPasta(s){
+  var x=normTxt(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return x.slice(0,48)||"aluno";
+}
+function idPastaAluno(a){
+  var id=fieldVal(a.campos||{},["id","codigo","matricula"]);
+  if(id)return slugPasta(id);
+  if(a.userKey&&a.userKey.indexOf("conta:")===0)return slugPasta(a.userKey.slice(6).split("@")[0]);
+  if(a.nome)return slugPasta(a.nome);
+  if(a.idHash)return"aluno-"+a.idHash.slice(0,8);
+  return"aluno";
+}
+function pastaAlunoCaminho(a){
+  if(!a)return"";
+  var modalidade=a.modalidade==="online"?"online":"presencial";
+  var pastaExistente=fieldVal(a.campos||{},["pasta"]);
+  var nomePasta;
+  if(pastaExistente&&/^[a-z0-9][a-z0-9-]*$/i.test(String(pastaExistente).trim())){
+    nomePasta=String(pastaExistente).trim().toLowerCase();
+  }else{
+    /* numero estavel: posicao alfabetica dentro da modalidade */
+    var lista=todosAlunos().filter(function(x){return (x.modalidade==="online"?"online":"presencial")===modalidade;});
+    lista.sort(function(x,y){return String(x.nome).localeCompare(String(y.nome),"pt-BR");});
+    var idx=-1;
+    for(var i=0;i<lista.length;i++){
+      var x=lista[i];
+      if(x===a||(a.idHash&&x.idHash===a.idHash)||(a.userKey&&x.userKey===a.userKey)||
+         (normTxt(x.nome)===normTxt(a.nome)&&normTxt(x.nome))) {idx=i;break;}
+    }
+    var numero=String((idx>=0?idx+1:lista.length+1)).padStart(2,"0");
+    nomePasta=numero+"-"+idPastaAluno(a);
+  }
+  return"projetos/"+EDITION.ano+"/alunos/"+modalidade+"/"+nomePasta+"/";
+}
+function extDoMime(mime){
+  var mapa={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif",
+    "video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","audio/mpeg":"mp3",
+    "audio/ogg":"ogg","audio/wav":"wav","application/pdf":"pdf","text/plain":"txt",
+    "application/json":"json","image/svg+xml":"svg"};
+  return mapa[String(mime||"").toLowerCase()]||"bin";
+}
+function mimeDoNome(nome){
+  var ext=String(nome||"").split(".").pop().toLowerCase();
+  var mapa={jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",
+    mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",mp3:"audio/mpeg",ogg:"audio/ogg",
+    wav:"audio/wav",pdf:"application/pdf",txt:"text/plain",json:"application/json",svg:"image/svg+xml"};
+  return mapa[ext]||"application/octet-stream";
+}
+function dataUrlPartes(dataUrl){
+  var m=String(dataUrl||"").match(/^data:([^;,]+)?(;base64)?,([\s\S]*)$/);
+  if(!m)return null;
+  return{mime:m[1]||"application/octet-stream",base64:!!m[2],dados:m[3]||""};
+}
+function bytesDeDataUrl(dataUrl){
+  var p=dataUrlPartes(dataUrl);if(!p)return null;
+  if(!p.base64)return{bytes:new TextEncoder().encode(decodeURIComponent(p.dados)),mime:p.mime};
+  var bin=atob(p.dados),arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return{bytes:arr,mime:p.mime};
+}
+function dataUrlDeBytes(bytes,mime){
+  var bin="",passo=32768;
+  for(var i=0;i<bytes.length;i+=passo){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+passo,bytes.length)));
+  }
+  return"data:"+(mime||"application/octet-stream")+";base64,"+btoa(bin);
+}
+/* ---- ZIP proprio (sem biblioteca): grava sem compressao, le com ou sem ---- */
+var CRC_TABELA=null;
+function crc32(bytes){
+  if(!CRC_TABELA){
+    CRC_TABELA=[];
+    for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABELA[n]=c>>>0;}
+  }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABELA[(crc^bytes[i])&255]^(crc>>>8);
+  return(crc^0xFFFFFFFF)>>>0;
+}
+function criarZipBlob(entradas){
+  /* entradas: [{caminho, dados:Uint8Array|string, tipo}] */
+  var encoder=new TextEncoder(),partes=[],central=[],offset=0;
+  var agora=new Date();
+  var horaDos=((agora.getHours()<<11)|(agora.getMinutes()<<5)|Math.floor(agora.getSeconds()/2))&0xFFFF;
+  var dataDos=(((Math.max(1980,agora.getFullYear())-1980)<<9)|((agora.getMonth()+1)<<5)|agora.getDate())&0xFFFF;
+  entradas.forEach(function(e){
+    var nome=encoder.encode(e.caminho);
+    var dados=typeof e.dados==="string"?encoder.encode(e.dados):e.dados;
+    var crc=crc32(dados);
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);
+    local.setUint16(6,0x0800,true); /* nomes em UTF-8 */
+    local.setUint16(8,0,true);local.setUint16(10,horaDos,true);local.setUint16(12,dataDos,true);
+    local.setUint32(14,crc,true);local.setUint32(18,dados.length,true);local.setUint32(22,dados.length,true);
+    local.setUint16(26,nome.length,true);local.setUint16(28,0,true);
+    partes.push(new Uint8Array(local.buffer),nome,dados);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);
+    cen.setUint16(12,horaDos,true);cen.setUint16(14,dataDos,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,dados.length,true);cen.setUint32(24,dados.length,true);
+    cen.setUint16(28,nome.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nome);
+    offset+=30+nome.length+dados.length;
+  });
+  var tamanhoCentral=central.reduce(function(s,p){return s+p.length;},0);
+  var fim=new DataView(new ArrayBuffer(22));
+  fim.setUint32(0,0x06054b50,true);
+  fim.setUint16(8,entradas.length,true);fim.setUint16(10,entradas.length,true);
+  fim.setUint32(12,tamanhoCentral,true);fim.setUint32(16,offset,true);
+  return new Blob(partes.concat(central,[new Uint8Array(fim.buffer)]),{type:"application/zip"});
+}
+function lerZipBlob(blob){
+  return blob.arrayBuffer().then(function(buffer){
+    var bytes=new Uint8Array(buffer),view=new DataView(buffer);
+    var fim=-1;
+    for(var i=bytes.length-22;i>=0&&i>bytes.length-66000;i--){
+      if(view.getUint32(i,true)===0x06054b50){fim=i;break;}
+    }
+    if(fim<0)throw new Error("zip-invalido");
+    var total=view.getUint16(fim+10,true),pos=view.getUint32(fim+16,true);
+    var decoder=new TextDecoder("utf-8"),itens=[];
+    for(var n=0;n<total;n++){
+      if(view.getUint32(pos,true)!==0x02014b50)break;
+      var metodo=view.getUint16(pos+10,true);
+      var tamanho=view.getUint32(pos+20,true);
+      var nomeLen=view.getUint16(pos+28,true),extraLen=view.getUint16(pos+30,true),comentLen=view.getUint16(pos+32,true);
+      var localOffset=view.getUint32(pos+42,true);
+      var nome=decoder.decode(bytes.subarray(pos+46,pos+46+nomeLen));
+      itens.push({caminho:nome,metodo:metodo,tamanho:tamanho,localOffset:localOffset});
+      pos+=46+nomeLen+extraLen+comentLen;
+    }
+    return Promise.all(itens.map(function(item){
+      var lp=item.localOffset;
+      var nomeLen=view.getUint16(lp+26,true),extraLen=view.getUint16(lp+28,true);
+      var inicio=lp+30+nomeLen+extraLen;
+      var bruto=bytes.subarray(inicio,inicio+item.tamanho);
+      function pronto(dados){
+        return{caminho:item.caminho,dados:dados,tipo:mimeDoNome(item.caminho)};
+      }
+      if(item.metodo===0)return Promise.resolve(pronto(new Uint8Array(bruto)));
+      if(item.metodo===8&&typeof DecompressionStream!=="undefined"){
+        var stream=new Blob([bruto]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return new Response(stream).arrayBuffer().then(function(ab){return pronto(new Uint8Array(ab));});
+      }
+      return Promise.resolve(pronto(new Uint8Array(0)));
+    }));
+  });
+}
+
 /* ============ BACKUP COMPLETO PARA O REPOSITÓRIO PRIVADO (só ADM) ============
    O repositório korvil-app/ktp é PÚBLICO: dado de aluno NUNCA vai para lá.
    Este painel gera UM arquivo de backup com TODOS os dados e registros
@@ -2989,61 +3357,324 @@ function resumoBackup(b){
   var arquivos=b&&b.midia?Object.keys(b.midia).length:0;
   var registros=b&&b.registrosImportados?Object.keys(b.registrosImportados).length:0;
   return usuarios+" conta(s) neste aparelho · "+arquivos+" arquivo(s) anexado(s) · "+
-    registros+" registro(s) de aluno importado(s)"+(b&&b.cronogramaImportado?" · cronograma completo importado junto":"");
+    registros+" registro(s) de aluno importado(s)"+
+    (b&&b.pastas?" · "+b.pastas+" pasta(s) de aluno (projetos/"+(b.edicao?b.edicao.ano:EDITION.ano)+"/alunos/…)":"")+
+    (b&&b.cronogramaImportado?" · cronograma completo importado junto":"");
+}
+function montarEntradasPastasAlunos(blobsMidia){
+  /* devolve {entradas, pastas, chavesUsadas}: uma pasta por aluno */
+  var entradas=[],pastas=[],chavesUsadas={},caminhosUsados={};
+  var todos=todosAlunos();
+  var dadosUsados=[];
+  function caminhoUnico(caminho){
+    if(!caminhosUsados[caminho]){caminhosUsados[caminho]=1;return caminho;}
+    var n=2,c;
+    do{c=caminho.replace(/\/$/,"")+"-"+n+"/";n++;}while(caminhosUsados[c]);
+    caminhosUsados[c]=1;return c;
+  }
+  function addArquivo(pasta,relativo,dados,tipo,lista){
+    entradas.push({caminho:pasta+relativo,dados:dados,tipo:tipo||mimeDoNome(relativo)});
+    lista.push({caminho:pasta+relativo,tipo:tipo||mimeDoNome(relativo),
+      tamanho:typeof dados==="string"?new TextEncoder().encode(dados).length:dados.length});
+  }
+  function processarConta(pasta,contaBruta,lista){
+    /* copia da conta com binarios virando arquivos em assets/ */
+    if(!contaBruta)return null;
+    var conta=JSON.parse(JSON.stringify(contaBruta));
+    ensureUserData(conta);
+    function guardarDataUrl(dataUrl,relativoSemExt){
+      var conv=bytesDeDataUrl(dataUrl);
+      if(!conv)return null;
+      var relativo=relativoSemExt+"."+extDoMime(conv.mime);
+      addArquivo(pasta,relativo,conv.bytes,conv.mime,lista);
+      return relativo;
+    }
+    function guardarChave(chave,relativoSemExt){
+      if(!chave||!blobsMidia[chave])return null;
+      chavesUsadas[chave]=1;
+      var blob=blobsMidia[chave];
+      var relativo=relativoSemExt+"."+extDoMime(blob.type);
+      /* blob vira bytes na hora de montar o zip (Promise abaixo) */
+      entradas.push({caminho:pasta+relativo,blob:blob,tipo:blob.type||mimeDoNome(relativo)});
+      lista.push({caminho:pasta+relativo,tipo:blob.type||mimeDoNome(relativo),tamanho:blob.size||0});
+      return relativo;
+    }
+    if(conta.foto&&String(conta.foto).indexOf("data:")===0){
+      var relFoto=guardarDataUrl(conta.foto,"assets/fotos/perfil");
+      if(relFoto){conta.fotoArquivo=relFoto;delete conta.foto;}
+    }
+    (conta.registros||[]).forEach(function(r,idx){
+      if(r.foto&&String(r.foto).indexOf("data:")===0){
+        var rel=guardarDataUrl(r.foto,"assets/fotos/peso-"+slugPasta(r.data||idx));
+        if(rel){r.fotoArquivo=rel;delete r.foto;}
+      }
+    });
+    (conta.posesFase||[]).forEach(function(r){
+      var base=slugPasta((r.fase||"poses")+"-"+(r.ano||"")+"-"+String(r.quando||"").slice(0,10));
+      (r.poses||[]).forEach(function(pose){
+        var nomePose=base+"-"+slugPasta(pose.pose||pose.nome||"pose");
+        if(pose.fotoData){
+          var relF=guardarDataUrl(pose.fotoData,"assets/fotos/"+nomePose);
+          if(relF){pose.fotoArquivo=relF;delete pose.fotoData;}
+        }else if(pose.fotoChave){
+          var relFc=guardarChave(pose.fotoChave,"assets/fotos/"+nomePose);
+          if(relFc)pose.fotoArquivo=relFc;
+        }
+        if(pose.videoData){
+          var relV=guardarDataUrl(pose.videoData,"assets/videos/"+nomePose);
+          if(relV){pose.videoArquivo=relV;delete pose.videoData;}
+        }else if(pose.videoChave){
+          var relVc=guardarChave(pose.videoChave,"assets/videos/"+nomePose);
+          if(relVc)pose.videoArquivo=relVc;
+        }
+      });
+      if(r.gifData){
+        var relG=guardarDataUrl(r.gifData,"assets/gifs/"+base+"-360");
+        if(relG){r.gifArquivo=relG;delete r.gifData;}
+      }else if(r.gifChave){
+        var relGc=guardarChave(r.gifChave,"assets/gifs/"+base+"-360");
+        if(relGc)r.gifArquivo=relGc;
+      }
+    });
+    return conta;
+  }
+  function montarPasta(a,contaBruta,contaKey){
+    var pasta=caminhoUnico(pastaAlunoCaminho(a));
+    var lista=[];
+    var conta=processarConta(pasta,contaBruta,lista);
+    var o=(conta&&conta.orientacao)||{};
+    var arquivosJson={
+      tipo:"arquivos-aluno-projeto-transformacao",versao:1,
+      exportadoEm:new Date().toISOString(),
+      edicao:{versao:EDITION.versao,ano:EDITION.ano},
+      pasta:pasta,
+      aluno:{nome:a.nome,modalidade:a.modalidade,status:statusAluno(a),
+        id:fieldVal(a.campos||{},["id","codigo","matricula"])||null,
+        idHash:a.idHash||chaveAluno(a)||null,contaKey:contaKey||a.userKey||null,
+        email:(conta&&conta.email)||fieldVal(a.campos||{},["email","e-mail"])||null},
+      ficha:{cronograma:a.campos||{},perfil:(conta&&conta.perfil)||{},
+        orientacao:o,objetivos:o.objetivos||[],
+        plano:o.plano||fieldVal(a.campos||{},["plano"])||null,
+        mensalidade:{texto:conta?mensalidadeTxt({orientacao:o}):"",
+          valor:fieldVal(a.campos||{},["valor","mensalidade","total"])||null,
+          vencimento:fieldVal(a.campos||{},["vencimento","vence"])||null,
+          matricula:fieldVal(a.campos||{},["taxa de matricula","matricula"])||null}}
+    };
+    addArquivo(pasta,"arquivos.json",JSON.stringify(arquivosJson,null,2),"application/json",lista);
+    addArquivo(pasta,"registros/pesos.json",JSON.stringify((conta&&conta.registros)||[],null,2),"application/json",lista);
+    addArquivo(pasta,"registros/evolucao.json",JSON.stringify({
+      resumo:conta?evolucaoResumo(conta,new Date().getFullYear()):null,
+      missao:(conta&&conta.missao)||{},missaoHistorico:(conta&&conta.missaoHistorico)||{},
+      treino:(conta&&conta.treino)||{},posesFase:(conta&&conta.posesFase)||[]
+    },null,2),"application/json",lista);
+    addArquivo(pasta,"registros/atividades.json",JSON.stringify((conta&&conta.atividades)||[],null,2),"application/json",lista);
+    addArquivo(pasta,"registros/conversas.json",JSON.stringify((conta&&conta.chat)||[],null,2),"application/json",lista);
+    if(conta)addArquivo(pasta,"registros/conta.json",JSON.stringify(conta,null,2),"application/json",lista);
+    ["assets/fotos/","assets/gifs/","assets/videos/","assets/arquivos/"].forEach(function(sub){
+      var tem=lista.some(function(x){return x.caminho.indexOf(pasta+sub)===0;});
+      if(!tem)addArquivo(pasta,sub+".gitkeep","","text/plain",lista);
+    });
+    pastas.push({aluno:a.nome,modalidade:a.modalidade,status:statusAluno(a),caminho:pasta,arquivos:lista});
+  }
+  todos.forEach(function(a){
+    var dc=dadosContaDeAluno(a);
+    if(dc.dados)dadosUsados.push(dc.dados);
+    montarPasta(a,dc.dados,a.userKey||null);
+  });
+  /* contas/registros deste aparelho que nao casaram com a lista: pasta propria */
+  Object.keys(db.users||{}).forEach(function(key){
+    var u=db.users[key];
+    if(!u||u.tipo==="adm"||dadosUsados.indexOf(u)>=0)return;
+    var plano=planoById(u.orientacao&&u.orientacao.plano);
+    montarPasta({nome:u.nome||"Aluno",modalidade:plano?plano.modalidade:"presencial",
+      campos:{Nome:u.nome||"",Status:u.tipo==="id"?"ATIVO":"Conta no aparelho","E-mail":u.email||""},
+      userKey:key,idHash:key.indexOf("id:")===0?key.split(":")[1]:""},u,key);
+    dadosUsados.push(u);
+  });
+  var registrosVistos=[];
+  Object.keys(registrosImportados||{}).forEach(function(k){
+    var reg=registrosImportados[k];
+    if(!reg||dadosUsados.indexOf(reg)>=0||registrosVistos.indexOf(reg)>=0)return;
+    registrosVistos.push(reg);
+    var plano=planoById(reg.orientacao&&reg.orientacao.plano);
+    montarPasta({nome:reg.nome||"Aluno",modalidade:plano?plano.modalidade:"presencial",
+      campos:{Nome:reg.nome||"",Status:"Registro importado","E-mail":reg.email||""},
+      idHash:reg.idHash||""},reg,null);
+    dadosUsados.push(reg);
+  });
+  return{entradas:entradas,pastas:pastas,chavesUsadas:chavesUsadas};
 }
 function exportarBackupCompleto(){
   if(!isAdmOficial())return;
   interacted=true;persist();persistCronograma();
-  toast("💾 Preparando o backup completo: dados, registros e todos os arquivos…");
+  toast("💾 Preparando o backup completo: pasta de cada aluno, dados, registros e todos os arquivos…");
   midiaListarTudo().then(function(blobs){
-    var chaves=Object.keys(blobs),midia={};
-    return Promise.all(chaves.map(function(c){
-      return blobParaDataUrl(blobs[c]).then(function(d){if(d)midia[c]=d;});
-    })).then(function(){return midia;});
-  }).then(function(midia){
+    var montado=montarEntradasPastasAlunos(blobs);
+    var entradas=montado.entradas.slice();
+    /* arquivos guardados sem dono conhecido: nada se perde */
+    Object.keys(blobs).forEach(function(chave){
+      if(montado.chavesUsadas[chave])return;
+      var blob=blobs[chave];
+      entradas.push({caminho:"projetos/"+EDITION.ano+"/arquivos-sem-pasta/"+slugPasta(chave)+"."+extDoMime(blob.type),
+        blob:blob,tipo:blob.type||"application/octet-stream"});
+    });
     var copiaDb=JSON.parse(JSON.stringify(db));
     delete copiaDb.chaveAlunos; /* chave derivada do ID ADM nunca sai no backup */
     copiaDb.session=null;       /* sessao nao viaja: quem importa ja esta logado */
     var backup={
-      tipo:"backup-completo-projeto-transformacao",versao:1,
+      tipo:"backup-completo-projeto-transformacao",versao:2,
       exportadoEm:new Date().toISOString(),
       edicao:{versao:EDITION.versao,ano:EDITION.ano},
       aviso:"Dados de alunos: guardar SOMENTE em repositorio PRIVADO. Nunca no korvil-app/ktp, que e publico.",
       db:copiaDb,
       cronogramaImportado:cronogramaImportado||null,
       registrosImportados:registrosImportados||{},
-      midia:midia
+      midia:{} /* binarios vao nas pastas assets/ de cada aluno */
     };
-    var texto=JSON.stringify(backup);
+    entradas.push({caminho:"projetos/"+EDITION.ano+"/backup-completo.json",
+      dados:JSON.stringify(backup,null,2),tipo:"application/json"});
+    entradas.push({caminho:"projetos/"+EDITION.ano+"/manifesto.json",
+      dados:JSON.stringify({tipo:"manifesto-pastas-alunos",exportadoEm:backup.exportadoEm,
+        edicao:backup.edicao,totalPastas:montado.pastas.length,pastas:montado.pastas},null,2),
+      tipo:"application/json"});
+    entradas.push({caminho:"LEIA-ME.txt",tipo:"text/plain",dados:
+      "BACKUP COMPLETO — PROJETO TRANSFORMACAO "+EDITION.versao+" ("+EDITION.ano+")\n"+
+      "Guardado SOMENTE no repositorio PRIVADO de dados. Nunca no korvil-app/ktp (publico).\n\n"+
+      "Estrutura: projetos/"+EDITION.ano+"/alunos/presencial/<numero-id>/ e .../online/<numero-id>/\n"+
+      "Cada pasta de aluno: arquivos.json (ficha, objetivos, plano, mensalidades, status),\n"+
+      "registros/ (pesos, evolucao, atividades, conversas, conta) e assets/fotos/, assets/gifs/,\n"+
+      "assets/videos/, assets/arquivos/ com os arquivos dele.\n"+
+      "Para restaurar: no app, logado como ADM, Cronograma > Importar backup completo > este ZIP.\n"});
+    return Promise.all(entradas.map(function(e){
+      if(e.blob)return e.blob.arrayBuffer().then(function(ab){
+        return{caminho:e.caminho,dados:new Uint8Array(ab),tipo:e.tipo};
+      });
+      return Promise.resolve(e);
+    })).then(function(prontas){return{zip:criarZipBlob(prontas),backup:backup,pastas:montado.pastas.length,total:prontas.length};});
+  }).then(function(resultado){
     var hoje=new Date(),data=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
-    downloadBlob(new Blob([texto],{type:"application/json;charset=utf-8"}),
-      "backup-completo-projeto-transformacao-"+data+".json");
+    downloadBlob(resultado.zip,"backup-projeto-transformacao-"+EDITION.ano+"-pastas-alunos-"+data+".zip");
     try{localStorage.setItem("projeto_transformacao_ultimo_backup",new Date().toISOString());}catch(e){}
-    var mb=(texto.length/1048576).toFixed(1).replace(".",",");
+    var mb=(resultado.zip.size/1048576).toFixed(1).replace(".",",");
     var st=$("backupAdmStatus");
-    if(st)st.innerHTML="✅ Backup completo gerado ("+mb+" MB): "+esc(resumoBackup(backup))+
-      ". Guarde esse arquivo no <b>repositório privado de dados</b> — nunca no ktp público.";
-    logAtividade("backup-exportado","Exportou o backup completo para o repositório privado ("+mb+" MB)");
-    toast("💾 Backup completo baixado. Guarde no repositório PRIVADO.");
-    speak("Backup completo gerado, dono, com todos os dados, registros e arquivos dos alunos. Guarde no repositório privado de dados, nunca no repositório público do K-TP.");
+    if(st)st.innerHTML="✅ Backup completo gerado ("+mb+" MB, ZIP com <b>"+resultado.pastas+" pasta(s) de aluno</b> em projetos/"+EDITION.ano+"/alunos/presencial e online, "+resultado.total+" arquivos): "+
+      esc(resumoBackup(resultado.backup))+". Guarde esse ZIP no <b>repositório privado de dados</b> — nunca no ktp público.";
+    logAtividade("backup-exportado","Exportou o backup completo em ZIP com a pasta de cada aluno ("+mb+" MB)");
+    toast("💾 Backup completo baixado: pasta de cada aluno no ZIP. Guarde no repositório PRIVADO.");
+    speak("Backup completo gerado, dono, com a pasta de cada aluno organizada: ficha, registros, fotos, gifs e vídeos. Guarde o ZIP no repositório privado de dados, nunca no repositório público do K-TP.");
   });
+}
+function montarBackupDasPastas(itens,nomeArquivo){
+  /* le o ZIP das pastas e devolve o backup no formato de restauracao */
+  var decoder=new TextDecoder("utf-8"),porCaminho={};
+  itens.forEach(function(item){porCaminho[item.caminho]=item;});
+  function jsonDe(caminho){
+    var item=porCaminho[caminho];
+    if(!item)return null;
+    try{return JSON.parse(decoder.decode(item.dados));}catch(e){return null;}
+  }
+  function dataUrlDe(caminho){
+    var item=porCaminho[caminho];
+    return item?dataUrlDeBytes(item.dados,item.tipo):null;
+  }
+  var raiz=null;
+  Object.keys(porCaminho).forEach(function(caminho){
+    if(/(^|\/)backup-completo\.json$/.test(caminho)&&!raiz)raiz=jsonDe(caminho);
+  });
+  var backup=raiz&&raiz.db?raiz:{
+    tipo:"backup-completo-projeto-transformacao",versao:2,
+    exportadoEm:new Date().toISOString(),edicao:{versao:EDITION.versao,ano:EDITION.ano},
+    db:{accounts:{},users:{},session:null,settings:{voiceOn:true},savedAt:0},
+    cronogramaImportado:null,registrosImportados:{},midia:{}
+  };
+  backup.midia=backup.midia||{};
+  backup.registrosImportados=backup.registrosImportados||{};
+  if(!backup.db.users)backup.db.users={};
+  if(!backup.db.accounts)backup.db.accounts={};
+  var alunosDasPastas=[],pastas=0;
+  Object.keys(porCaminho).forEach(function(caminho){
+    var m=caminho.match(/^(.*projetos\/\d+\/alunos\/(presencial|online)\/[^/]+\/)arquivos\.json$/);
+    if(!m)return;
+    var pasta=m[1],modalidade=m[2];
+    var arquivos=jsonDe(caminho);if(!arquivos)return;
+    pastas++;
+    var alunoInfo=arquivos.aluno||{};
+    var campos=(arquivos.ficha&&arquivos.ficha.cronograma)||{};
+    alunosDasPastas.push({nome:alunoInfo.nome||campos.Nome||"Aluno",modalidade:modalidade,
+      campos:campos,fonte:"backup-pastas",idHash:alunoInfo.idHash||""});
+    var conta=jsonDe(pasta+"registros/conta.json");
+    if(!conta)return;
+    ensureUserData(conta);
+    if(conta.fotoArquivo){conta.foto=dataUrlDe(pasta+conta.fotoArquivo);delete conta.fotoArquivo;}
+    (conta.registros||[]).forEach(function(r){
+      if(r.fotoArquivo){r.foto=dataUrlDe(pasta+r.fotoArquivo);delete r.fotoArquivo;}
+    });
+    (conta.posesFase||[]).forEach(function(r){
+      (r.poses||[]).forEach(function(pose){
+        if(pose.fotoArquivo){
+          var foto=dataUrlDe(pasta+pose.fotoArquivo);
+          if(foto){pose.fotoData=foto;if(pose.fotoChave)backup.midia[pose.fotoChave]=foto;}
+          delete pose.fotoArquivo;
+        }
+        if(pose.videoArquivo){
+          var video=dataUrlDe(pasta+pose.videoArquivo);
+          if(video){pose.videoData=video;if(pose.videoChave)backup.midia[pose.videoChave]=video;}
+          delete pose.videoArquivo;
+        }
+      });
+      if(r.gifArquivo){
+        var gif=dataUrlDe(pasta+r.gifArquivo);
+        if(gif){r.gifData=gif;if(r.gifChave)backup.midia[r.gifChave]=gif;}
+        delete r.gifArquivo;
+      }
+    });
+    var key=alunoInfo.contaKey||
+      (alunoInfo.idHash?"id:"+alunoInfo.idHash:
+      (alunoInfo.email?"conta:"+String(alunoInfo.email).toLowerCase():null));
+    if(key)backup.db.users[key]=conta;
+    else if(conta.nome)backup.registrosImportados[normTxt(conta.nome)]=conta;
+    if(conta.nome&&!backup.registrosImportados[normTxt(conta.nome)]&&!key)
+      backup.registrosImportados[normTxt(conta.nome)]=conta;
+  });
+  if(alunosDasPastas.length){
+    var existentes=(backup.cronogramaImportado&&backup.cronogramaImportado.alunos)||[];
+    backup.cronogramaImportado={
+      importadoEm:new Date().toISOString(),arquivo:nomeArquivo||"backup-pastas.zip",
+      alunos:dedupeAlunos(existentes.concat(alunosDasPastas))
+    };
+  }
+  backup.pastas=pastas;
+  return backup;
 }
 function lerBackupCompleto(file){
   if(!isAdmOficial()||!file)return;
-  var r=new FileReader();
-  r.onload=function(){
-    var b=null;
-    try{b=JSON.parse(String(r.result||""));}catch(e){}
-    var st=$("backupAdmStatus"),btn=$("btnRestaurarBackup");
+  var st=$("backupAdmStatus"),btn=$("btnRestaurarBackup");
+  function aceitar(b){
     if(!b||b.tipo!=="backup-completo-projeto-transformacao"||!b.db||!b.db.users){
       backupPendente=null;if(btn)btn.classList.add("hidden");
-      if(st)st.innerHTML='<span class="bad">⚠️ Esse arquivo não é um backup completo do app. Escolha o arquivo gerado no botão Exportar backup completo.</span>';
+      if(st)st.innerHTML='<span class="bad">⚠️ Esse arquivo não é um backup completo do app. Escolha o ZIP das pastas dos alunos ou o JSON gerado no botão Exportar backup completo.</span>';
       return;
     }
     backupPendente=b;
     if(st)st.innerHTML="📦 Backup de "+esc(new Date(b.exportadoEm).toLocaleString("pt-BR"))+": "+esc(resumoBackup(b))+
-      ". Restaurar <b>substitui os dados deste aparelho</b> pelos do backup. Se quiser, exporte um backup do estado atual antes.";
+      ". Restaurar <b>substitui os dados deste aparelho</b> pelos do backup, cada aluno de volta no lugar certo. Se quiser, exporte um backup do estado atual antes.";
     if(btn)btn.classList.remove("hidden");
+  }
+  var ehZip=/\.zip$/i.test(file.name||"")||/zip/.test(file.type||"");
+  if(ehZip){
+    lerZipBlob(file).then(function(itens){
+      aceitar(montarBackupDasPastas(itens,file.name));
+    }).catch(function(){
+      backupPendente=null;if(btn)btn.classList.add("hidden");
+      if(st)st.innerHTML='<span class="bad">⚠️ Não consegui abrir esse ZIP. Confira se é o backup completo com as pastas dos alunos.</span>';
+    });
+    return;
+  }
+  var r=new FileReader();
+  r.onload=function(){
+    var b=null;
+    try{b=JSON.parse(String(r.result||""));}catch(e){}
+    aceitar(b);
   };
   r.readAsText(file);
 }
@@ -3084,16 +3715,15 @@ function renderBackupAdm(){
   box.innerHTML=
     '<div class="warn" style="margin:12px 0">🔐 <b>Backup para o repositório — só privado.</b> '+
     'O repositório <b>korvil-app/ktp é público</b> (é a página do app): login, inscrição, CPF, saúde, contato, pagamento, foto e vídeo de aluno <b>nunca</b> vão para lá. '+
-    'Aqui você gera <b>um arquivo de backup completo</b> com todos os dados e registros dos alunos (inscrições/fichas, objetivos, pesos, evolução, mensalidades, atividades e conversas) '+
-    'e <b>todos os arquivos anexados</b> (fotos de perfil e de peso, vídeos e GIFs das poses e qualquer outro tipo guardado no aparelho), '+
-    'para guardar no seu <b>repositório privado de dados</b>. Depois é só importar esse arquivo aqui para restaurar tudo. '+
+    'Aqui você gera <b>um ZIP de backup completo organizado na pasta de cada aluno</b>: <b>projetos/'+EDITION.ano+'/alunos/presencial/&lt;numero-id&gt;/</b> e <b>online/&lt;numero-id&gt;/</b>, cada pasta com <b>arquivos.json</b> (ficha de inscrição completa, objetivos, plano, mensalidades, status), <b>registros/</b> (pesos, evolução, atividades, conversas) e <b>assets/fotos/, assets/gifs/, assets/videos/</b> e qualquer outro tipo de arquivo dele. '+
+    'Guarde esse ZIP no seu <b>repositório privado de dados</b> — é lá que as pastas dos alunos moram. Depois é só importar o ZIP aqui para restaurar cada aluno no lugar certo. '+
     'Nenhum token do GitHub fica dentro do app: quem sobe o arquivo no repositório privado é você, fora do app.</div>'+
     '<div class="row">'+
-    '<button class="btn primary" id="btnExportarBackup">💾 Exportar backup completo (dados + arquivos)</button>'+
+    '<button class="btn primary" id="btnExportarBackup">💾 Exportar backup completo (ZIP com a pasta de cada aluno)</button>'+
     '<button class="btn" id="btnImportarBackup">📥 Importar backup completo</button>'+
     '<button class="btn danger hidden" id="btnRestaurarBackup">♻️ Restaurar este backup agora</button>'+
     '</div>'+
-    '<input type="file" id="backupFile" accept=".json,.txt" class="hidden" aria-label="Arquivo de backup completo">'+
+    '<input type="file" id="backupFile" accept=".zip,.json,.txt" class="hidden" aria-label="Arquivo de backup completo">'+
     '<p class="note" id="backupAdmStatus" style="margin-top:10px">'+
     (ultimo?"Último backup exportado neste aparelho: "+esc(new Date(ultimo).toLocaleString("pt-BR"))+".":"Nenhum backup exportado ainda neste aparelho.")+
     '</p>';
@@ -3233,7 +3863,10 @@ function abrirAluno(a){
   var st=statusAluno(a);
   var videoAluno=videoCronogramaDe(a);
   var html=(videoAluno?videoCronogramaHtml(videoAluno):"")+
-    '<div class="card"><span class="tag">'+(a.modalidade==="online"?"🌐 ONLINE":"🏋️ PRESENCIAL")+" · "+esc(st.toUpperCase())+'</span><h3>📋 Dados do cronograma</h3><div class="kv">'+
+    '<div class="card"><span class="tag">'+(a.modalidade==="online"?"🌐 ONLINE":"🏋️ PRESENCIAL")+" · "+esc(st.toUpperCase())+'</span><h3>📋 Dados do cronograma</h3>'+
+    '<p class="pasta-aluno">📁 Pasta deste aluno no repositório privado de dados:<br><code>'+esc(pastaAlunoCaminho(a))+'</code><br>'+
+    '<span class="note">arquivos.json · registros/ · assets/fotos/ · assets/gifs/ · assets/videos/ — sai assim no ZIP do backup completo, para o repositório privado (nunca no ktp público).</span></p>'+
+    '<div class="kv" style="margin-top:10px">'+
     Object.keys(a.campos||{}).map(function(k){return"<div><span>"+esc(k)+"</span><b>"+esc(a.campos[k])+"</b></div>";}).join("")+"</div></div>";
   /* dados da conta: neste aparelho ou registro importado */
   var dc=dadosContaDeAluno(a),dados=dc.dados,origem=dc.origem;
@@ -6752,7 +7385,7 @@ function iniciarAgendadorAlarmes(){
 function fullCode(copiaPronta){
   /* dados atuais embutidos; alunos reais codificados ja fazem parte do app; cronograma completo importado do adm NUNCA entra */
   var copia=copiaPronta||JSON.parse(JSON.stringify(db));
-  copia.session=null; /* a copia sempre abre no login: baixar/copiar so depois de logar como ADM oficial */
+  copia.session=null; /* a sessao nao viaja dentro do arquivo (baixar/copiar so logado como ADM oficial) e gerar a copia NAO apaga a sessao deste aparelho: abrindo a copia no mesmo navegador ja logado ela abre ja logada; numa copia/aparelho novo, loga uma vez e depois abre direto */
   delete copia.chaveAlunos; /* a chave dos alunos reais nunca vai no arquivo baixado */
   var json=JSON.stringify(copia).replace(/</g,"\\u003c");
   return SOURCE_HTML.replace(/(<script id="pt-data" type="application\/json">)[\s\S]*?(<\/script>)/,"$1"+json+"$2");
@@ -6823,11 +7456,28 @@ function init(){
     db.settings.voiceOn=false;renderVoiceButtons();
   }
   if(me()){
+    /* sessao salva restaurada antes de qualquer decisao: sem pop-up de login */
     closeLogin();
     go(isAdm()?"cronograma":(orientacaoOk(me())?"painel":"orientacao"),true);
   }else{
     go("painel",true);
-    openLogin();
+    /* reserva no IndexedDB: se o localStorage/cookie sumiu mas a sessao
+       continua guardada, restaura antes de mostrar o login (sem piscar).
+       Registro mais antigo que o atual nunca ressuscita sessao apos Sair. */
+    var espera=new Promise(function(resolve){setTimeout(function(){resolve(null);},600);});
+    Promise.race([lerAuthIdb(),espera]).then(function(registro){
+      if(me())return;
+      if(registro&&registro.session&&(registro.updatedAt||0)>(authSalvo.updatedAt||0)){
+        authSalvo=registro;
+        if(aplicarSessaoSalva()){
+          if(isAdmOficial())garantirFotoAdm(me());
+          persist();renderAll();closeLogin();
+          go(isAdm()?"cronograma":(orientacaoOk(me())?"painel":"orientacao"),true);
+          return;
+        }
+      }
+      openLogin();
+    });
   }
   /* janela do peso pode abrir/fechar com o app aberto */
   setInterval(function(){renderHeaderSide();if(currentView==="peso")renderPeso();},60000);
@@ -6843,6 +7493,11 @@ window.__ptTest={
   pesoWindow:pesoWindow,parseCronogramaText:parseCronogramaText,
   answer:function(q){return ktpAnswer(q);},
   isAdmOficial:function(){return isAdmOficial();},
+  sessaoAtual:function(){return db.session;},
+  contasSalvas:function(){return (authSalvo.contas||[]).map(function(c){return{key:c.key,tipo:c.tipo,nome:c.nome};});},
+  pastaAluno:function(a){return pastaAlunoCaminho(a);},
+  criarZip:function(entradas){return criarZipBlob(entradas);},
+  lerZip:function(blob){return lerZipBlob(blob);},
   videosCronograma:function(){return VIDEOS_CRONOGRAMA.map(function(v){return v.id;});},
   videoCronogramaDe:function(a){var v=videoCronogramaDe(a);return v?v.id:null;},
   alunosReaisResumo:function(){var l=alunosReais();return{total:l.length,presencial:l.filter(function(a){return a.modalidade==="presencial";}).length,online:l.filter(function(a){return a.modalidade==="online";}).length,ativos:l.filter(function(a){return statusAluno(a)==="ativo";}).length,desativados:l.filter(function(a){return statusAluno(a)==="desativado";}).length,semCronograma:l.filter(function(a){return statusAluno(a)==="sem cronograma";}).length};},
