@@ -1710,6 +1710,7 @@ function entrarAdm(nome,idDigitado){
   if(u.email&&sha256(String(u.email).trim().toLowerCase())===ADM_EMAIL_HASH)u.email="";
   if(u.perfil.email&&sha256(String(u.perfil.email).trim().toLowerCase())===ADM_EMAIL_HASH)delete u.perfil.email;
   if(idDigitado)db.chaveAlunos=sha256("alunos-reais:"+normId(idDigitado));
+  garantirFotoAdm(u); /* imagem de perfil do ADM = logo do K-TP, salva ja no login */
   db.session=keyAdm;persist();
   afterLogin("Bem-vindo, dono! Versão adm oficial liberada: Cronograma, baixar arquivo completo e copiar código completo, só para você.");
 }
@@ -1853,9 +1854,29 @@ function initials(nome){
 function safeFoto(v){
   return (typeof v==="string"&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))?v:null;
 }
+/* Logo oficial do K-TP (a mesma do icone do K-TP Instrutor, em --ktp):
+   e a imagem de perfil da conta ADM. Definida na abertura/login do adm e
+   salva automaticamente; ele pode trocar ou remover depois, e a escolha
+   dele passa a valer (fotoKtpDefinida impede sobrescrever de novo). */
+function ktpLogoDataUrl(){
+  try{
+    var v=getComputedStyle(document.documentElement).getPropertyValue("--ktp")||"";
+    var m=v.match(/url\(["']?(data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+)["']?\)/);
+    return m?safeFoto(m[1]):null;
+  }catch(e){return null;}
+}
+function garantirFotoAdm(u){
+  if(!u||u.tipo!=="adm"||u.fotoKtpDefinida)return false;
+  var logo=ktpLogoDataUrl();
+  if(!logo)return false;
+  u.foto=logo;u.fotoPadraoKtp=true;u.fotoKtpDefinida=true;
+  return true;
+}
 function avatarHtml(u,size){
   var f=u&&safeFoto(u.foto);
-  if(f)return'<img alt="Foto do perfil" src="'+esc(f)+'">';
+  if(f)return'<img alt="'+(u&&u.tipo==="adm"&&u.fotoPadraoKtp?"Logo do K-TP — foto de perfil do ADM":"Foto do perfil")+'" src="'+esc(f)+'">';
+  if(u&&u.tipo==="adm"&&!u.fotoKtpDefinida)
+    return '<span class="ktp-ic" style="width:100%;height:100%;border:0;box-shadow:none" role="img" aria-label="Logo do K-TP — foto de perfil do ADM"></span>';
   return esc(initials(u&&u.nome));
 }
 function renderHeaderSide(){
@@ -2560,7 +2581,7 @@ function trocarFotoPerfil(file){
       var lado=Math.min(img.width,img.height);
       var c=document.createElement("canvas");c.width=256;c.height=256;
       c.getContext("2d").drawImage(img,(img.width-lado)/2,(img.height-lado)/2,lado,lado,0,0,256,256);
-      var u=me();u.foto=c.toDataURL("image/jpeg",0.8);
+      var u=me();u.foto=c.toDataURL("image/jpeg",0.8);u.fotoPadraoKtp=false;u.fotoKtpDefinida=true;
       logAtividade("foto-perfil","Trocou a foto do perfil");
       persist();renderAll();toast("📷 Foto do perfil atualizada e salva!");
       speak("Foto do perfil atualizada, "+firstName()+". Já aparece no topo, no painel e no chat.");
@@ -2574,7 +2595,7 @@ $("perfilFotoBtn").addEventListener("click",function(){interacted=true;$("perfil
 $("perfilFotoTrocar").addEventListener("click",function(){interacted=true;$("perfilFotoInput").click();});
 $("perfilFotoInput").addEventListener("change",function(){trocarFotoPerfil(this.files&&this.files[0]);this.value="";});
 $("perfilFotoRemover").addEventListener("click",function(){
-  var u=me();if(!u)return;u.foto=null;logAtividade("foto-perfil","Removeu a foto do perfil");persist();renderAll();toast("Foto removida. Voltaram suas iniciais.");
+  var u=me();if(!u)return;u.foto=null;u.fotoPadraoKtp=false;u.fotoKtpDefinida=true;logAtividade("foto-perfil","Removeu a foto do perfil");persist();renderAll();toast("Foto removida. Voltaram suas iniciais.");
 });
 function exportarRegistroAluno(){
   var u=me();if(!u){openLogin();return;}
@@ -6620,6 +6641,7 @@ function renderAll(){
   atualizarBadgesMenu();
 }
 function init(){
+  if(isAdmOficial()&&garantirFotoAdm(me()))persist();
   migrarMidiaEmbutida();
   iniciarAgendadorAlarmes();
   renderAll();
