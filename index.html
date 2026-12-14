@@ -344,7 +344,17 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 .quad-hud span.ok{border-color:var(--green);color:#b8ffd9}
 .quad-hud span.bad{border-color:var(--red);color:#ffc4c4}
 .quad-hud span.ouvindo{border-color:var(--green);color:#b8ffd9;box-shadow:0 0 14px rgba(0,255,136,.55)}
-.quad-count{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:5}
+.quad-count{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:8}
+/* caixa K-TP ORIENTA A POSE sobreposta EM CIMA da camera ligada, legivel
+   enquanto a pessoa faz a pose (sem cobrir o corpo todo: faixa no topo) */
+.quad-orienta{position:absolute;left:10px;right:10px;top:10px;z-index:6;margin:0;padding:10px 12px;text-align:left;pointer-events:none;background:rgba(0,16,24,.84);border:1px solid rgba(0,245,255,.65);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.quad-orienta small{display:block;color:var(--acc);font-weight:900;letter-spacing:.12em;font-size:11px}
+.quad-orienta b{display:block;color:#fff;font-size:clamp(20px,5.6vw,30px);line-height:1.1;margin:3px 0}
+.quad-orienta p{color:#e8ffff;font-size:clamp(13px,3.6vw,15.5px);line-height:1.42;margin:0}
+.quad-orienta .progress{margin-top:8px;height:12px}
+.quad-orienta .quad-hud{position:static;margin-top:8px}
+#quadRegistros{width:100%;min-height:62px;font-size:18px;font-weight:900}
+#quadRegistros:disabled{opacity:.65}
 .quad-count.on{display:grid}
 .quad-count b{font-size:clamp(90px,26vw,170px);line-height:1;color:#fff;text-shadow:0 0 34px rgba(0,255,136,.95),0 4px 18px #000}
 .quad-pose-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
@@ -1362,7 +1372,7 @@ nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
 
     <section class="view" id="view-quadrante" aria-label="Quadrante holográfico de poses do corpo todo">
       <div class="panel-head"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button><h2 class="sec">🧍 Quadrante Holográfico — Poses</h2></div>
-      <p class="sub">O <b>vídeo de evolução da fase</b>, nas 4 posições de fisiculturismo: <b>frente, lado esquerdo, costas e lado direito</b>, corpo todo da cabeça aos pés. Eu reconheço os <b>pontos do seu corpo</b> e o quadrante holográfico se ajusta ao <b>seu tamanho e à sua largura</b> — alto, baixo, largo ou fino, o encaixe é nas suas proporções, <b>sem precisar ficar muito longe da câmera</b> e sem cobrança de perfeição. <b>Verde: certo. Vermelho: ajustar.</b> Quando encaixar tudo, eu falo para ficar parado <b>2 segundos</b>, salvo <b>foto e vídeo</b> da pose e chamo a próxima, girando igual ao exemplo. No fim, monto o <b>GIF 360</b> com as 4 poses.</p>
+      <p class="sub">O <b>vídeo de evolução da fase</b>, nas 4 posições de fisiculturismo: <b>frente, lado direito, costas e lado esquerdo</b>, corpo todo da cabeça aos pés. Eu reconheço os <b>pontos do seu corpo</b> e o quadrante holográfico se ajusta ao <b>seu tamanho e à sua largura</b> — alto, baixo, largo ou fino, o encaixe é nas suas proporções, <b>sem precisar ficar muito longe da câmera</b> e sem cobrança de perfeição. É só tocar em <b>Registros das poses</b>: esse único botão liga a câmera e já começa a sequência sozinho. Os <b>pontos azuis</b> são o molde fixo de como a pose deve ficar, ajustado ao seu tamanho e à sua largura; parte certa fica <b>verde</b> (os pontos prioritários — mãos, cotovelos e pés — piscam verde), parte errada fica <b>vermelha</b> e tudo certo fica tudo verde. Quando encaixar, fique parado <b>2 segundos</b> que eu registro e já mostro o próximo quadrante, na ordem frente, lado direito, costas e lado esquerdo. No fim, monto o <b>GIF 360</b> com as 4 poses.</p>
       <div class="coach-banner"><span class="ktp-ic" aria-hidden="true"></span><p id="quadCoach">Um vídeo por fase, só um: Off Season, Bulking, Maintenance e Cutting. Não se preocupe: <b>não precisa compartilhar</b> — é só para avaliação da sua evolução pelos profissionais. Sem o vídeo da fase, você não continua para a próxima.</p></div>
 
       <div class="card">
@@ -1373,39 +1383,26 @@ nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
 
       <div class="card">
         <h3>📷 Câmera frontal e quadrante</h3>
-        <p><b>Não precisa ficar muito longe:</b> a tela mostra o <b>quadro inteiro da câmera, sem cortar</b> cabeça, pés nem lados, com o campo mais aberto que o aparelho permite — efeito de zoom afastado para pegar o corpo inteiro de perto. Chegue só até aparecer <b>cabeça, tronco, pernas e pés</b>, com luz de frente e chão livre; eu vou falando e mostrando na tela se é para <b>chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar/levantar o celular</b>. O quadrante se <b>molda às suas medidas</b> — altura, largura dos ombros e do quadril, tronco, pernas e braços de cada pessoa — não é um molde fixo nem um corpo padrão. Toque em <b>Câmera grande</b> para ela tomar a tela toda, ainda sem cortar o quadro.</p>
+        <p><b>Não precisa ficar muito longe:</b> a tela mostra o <b>quadro inteiro da câmera, sem cortar</b> cabeça, pés nem lados, com o campo mais aberto que o aparelho permite — efeito de zoom afastado para pegar o corpo inteiro de perto. Chegue só até aparecer <b>cabeça, tronco, pernas e pés</b>, com luz de frente e chão livre; eu vou falando e mostrando na tela se é para <b>chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar/levantar o celular</b>. O quadrante se <b>molda às suas medidas</b> — altura, largura dos ombros e do quadril, tronco, pernas e braços de cada pessoa — não é um molde fixo nem um corpo padrão. A caixa <b>K-TP ORIENTA A POSE</b> fica sobreposta em cima da câmera ligada, mostrando a pose e a instrução enquanto você faz.</p>
         <div class="quad-pose-steps" id="quadSteps" aria-label="As quatro poses"></div>
         <div class="quad-stage" id="quadStage">
           <video id="quadVideo" autoplay muted playsinline aria-label="Câmera frontal do quadrante holográfico"></video>
           <canvas class="holo" id="quadCanvas" aria-hidden="true"></canvas>
-          <div class="quad-hud"><span id="quadCamStatus">Câmera desligada</span><span id="quadScore">Encaixe: –</span><span id="quadMicStatus">🎙️ Escuta KTP automática em todas as telas</span></div>
+          <div class="quad-orienta" aria-live="polite">
+            <small id="quadPoseTag">K-TP ORIENTA A POSE</small>
+            <b id="quadPoseNome">Pose 1 · Frente</b>
+            <p id="quadPoseDica">De frente para a câmera, corpo todo da cabeça aos pés: pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos e peito aberto.</p>
+            <div class="progress" aria-hidden="true"><i id="quadProgresso"></i></div>
+            <div class="quad-hud"><span id="quadCamStatus">Câmera desligada</span><span id="quadScore">Encaixe: –</span><span id="quadMicStatus">🎙️ Escuta KTP automática em todas as telas</span></div>
+          </div>
           <div class="quad-count" id="quadCount" aria-live="polite"><b id="quadCountNum">2</b></div>
-          <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em ligar a câmera frontal</b><br>O navegador vai pedir permissão. Mostro o quadro inteiro sem cortar, reconheço os pontos do corpo aqui no aparelho sem você precisar ficar longe, moldo o quadrante ao seu tamanho e largura e guio a distância e cada pose falando.</div></div>
-          <button id="quadFullExit" aria-label="Sair da câmera grande">✕ Sair da câmera grande</button>
-        </div>
-        <div class="command-box" aria-live="polite">
-          <small id="quadPoseTag">K-TP ORIENTA A POSE</small>
-          <b id="quadPoseNome">Pronto para começar</b>
-          <p id="quadPoseDica">Ligue a câmera e toque em começar. Não precisa ficar longe: eu oriento a distância até o corpo inteiro aparecer e, com o corpo todo certo, registro rápido em 2 segundos e já passo para a próxima pose, sem cobrar perfeição.</p>
-          <div class="progress" aria-hidden="true"><i id="quadProgresso"></i></div>
+          <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em Registros das poses</b><br>Um único botão liga a câmera e já começa as 4 poses sozinho, na ordem frente, lado direito, costas e lado esquerdo. O navegador vai pedir permissão. Mostro o quadro inteiro sem cortar, os pontos azuis do molde ajustados ao seu tamanho e largura, e guio cada pose falando.</div></div>
         </div>
         <div class="quad-checks" id="quadChecks"></div>
         <div class="row" style="margin-top:14px">
-          <button class="btn primary" id="quadCamBtn" style="flex:1;min-height:56px">📷 Ligar câmera frontal</button>
-          <button class="btn" id="quadFullBtn">⛶ Câmera grande</button>
-          <button class="btn" id="quadFlip">🔄 Virar câmera</button>
-          <button class="btn" id="quadMicBtn">🎙️ Ouvindo “KTP” · desligar</button>
+          <button class="btn primary" id="quadRegistros">📷 Registros das poses</button>
         </div>
-        <div class="row" style="margin-top:10px">
-          <button class="btn primary" id="quadStart" style="flex:1;min-height:58px;font-size:16px">▶ COMEÇAR AS 4 POSES</button>
-          <button class="btn" id="quadTreino">🧍 Só treinar as poses</button>
-        </div>
-        <div class="row" style="margin-top:10px">
-          <button class="btn hidden" id="quadManual">✅ Confirmar pose manualmente (2s)</button>
-          <button class="btn hidden" id="quadVoltar">↩ Refazer pose anterior</button>
-          <button class="btn danger hidden" id="quadCancel">⏹ Cancelar</button>
-        </div>
-        <p class="note" style="margin-top:11px">O microfone do K-TP fica <b>sempre automático, em todas as telas</b> (depois da primeira permissão): fale <b>“KTP”</b> que eu bipo, fico ativo ouvindo, espero você terminar, aguardo uns segundos e respondo falando e escrevendo no mini chat, sem você sair daqui e sem parar a câmera. O reconhecimento dos pontos roda <b>neste aparelho</b>. Foto, vídeo e GIF ficam salvos automaticamente na sua conta neste aparelho, para avaliação da evolução — nada é publicado. Para o instrutor ver de outro celular, use <b>Enviar meu registro ao instrutor</b>.</p>
+        <p class="note" style="margin-top:11px">O microfone do K-TP fica <b>sempre automático, em todas as telas</b> (depois da primeira permissão): fale <b>“KTP”</b> que eu bipo, fico ativo ouvindo, espero você terminar, aguardo uns segundos e respondo falando e escrevendo no mini chat, sem você sair daqui e sem parar a câmera. A escuta entende sons muito baixos, médios e altos (ganho automático e redução de ruído do aparelho) e as pronúncias dos nomes das IAs sem pontuação; o reconhecimento final depende do navegador e do aparelho. Durante as poses, fale <b>“KTP, confirmar”</b>, <b>“refazer”</b> ou <b>“cancelar”</b> se precisar — não precisa de outro botão. O reconhecimento dos pontos roda <b>neste aparelho</b>. Foto, vídeo e GIF ficam salvos automaticamente na sua conta neste aparelho, para avaliação da evolução — nada é publicado. Para o instrutor ver de outro celular, use <b>Enviar meu registro ao instrutor</b>.</p>
       </div>
 
       <div class="card hidden" id="quadResult"></div>
@@ -2250,6 +2247,95 @@ var KONVERSA={
   parar:function(){stopVoice();},
   vozLigada:function(){return voiceOn();}
 };
+/* ---- K-ONVERSA · pronúncias de todas as IAs, interpretação instantânea
+   e sons muito baixos/médios/altos (repositório konversa) ----
+   Nomes falados nunca levam "ponto"/"traço": cada IA é reconhecida pela
+   sigla e pelas pronúncias/variações comuns de erro do reconhecimento.
+   Sons baixos: pedimos o microfone com ganho automático, redução de
+   ruído e cancelamento de eco do aparelho, calibramos o ruído do
+   ambiente para um limiar de voz adaptativo e, quando a confiança do
+   reconhecimento vem baixa, confirmamos curto em vez de inventar
+   comando. Honesto: o reconhecimento final é do navegador/aparelho. */
+var PRONUNCIAS_IAS_KONVERSA=[
+ ["sistema k",["sistema ka","sistema ca","sistema que","sistemak"]],
+ ["kai",["k a i","ka i","ca i","caio","kaii","k ai","ca ai"]],
+ ["kbd",["k b d","ka be de","ca be de","cabide","kabe de","k b de"]],
+ ["kor",["k o r","ka o r","ca o r","core","korr","ka or"]],
+ ["ktp",["k t p","ka te pe","ca te pe","que te pe","katepe","catepe","ka tepe","ca tepe","ktpe","katep","catep"]],
+ ["kafortunado",["k afortunado","ka afortunado","ca afortunado","afortunado"]],
+ ["kalma",["k alma","ka alma","ca alma","alma"]],
+ ["sok",["s o k","esse o ka","sistema operacional korvil","sistema operacional"]],
+ ["alfa",["alpha","aufa","alfa ia"]],
+ ["omega",["omegaa","o mega","omega ia"]],
+ ["forja",["forjaa","forja ia"]],
+ ["kl",["k l","ka ele","ca ele","korvil loja","loja korvil"]],
+ ["komfome",["k omfome","com fome","kon fome","comfome","to com fome"]],
+ ["konversa",["k onversa","com versa","conversa","konversaa"]],
+ ["keditor",["k editor","ka editor","ca editor"]],
+ ["klone",["k lone","ka lone","clone","klone ia"]],
+ ["kod",["k o d","ka o de","codigo korvil","linguagem k","linguagem korvil"]]
+];
+function normalizarPronunciaKONVERSA(texto){
+  var norm=" "+normTxt(texto||"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()+" ";
+  if(norm.trim()==="")return "";
+  PRONUNCIAS_IAS_KONVERSA.forEach(function(par){
+    par[1].forEach(function(v){
+      norm=norm.split(" "+v+" ").join(" "+par[0]+" ");
+    });
+  });
+  return norm.trim();
+}
+/* comando curto e inequívoco: dá para executar já no resultado parcial,
+   sem esperar o fim da frase (interpretação instantânea) */
+function comandoClaroKONVERSA(texto){
+  var q=normalizarPronunciaKONVERSA(texto).replace(/^ktp\s+/,"").replace(/\s+por favor$/,"").trim();
+  if(/^(registros das poses|comecar as poses|comeca as poses|iniciar as poses|comecar o video|fazer as poses|vamos fazer as poses|comecar|iniciar|comeca|vamos la|pode comecar)$/.test(q))return"comecar";
+  if(/^(confirmar|confirma|confirma a pose|registra assim|pode registrar|registrar)$/.test(q))return"confirmar";
+  if(/^(refazer|volta a pose|pose anterior|voltar uma pose)$/.test(q))return"refazer";
+  if(/^(cancelar|cancela|para tudo|parar a sessao|desistir)$/.test(q))return"cancelar";
+  if(/^(repete|repetir|o que voce falou)$/.test(q))return"repete";
+  if(/^(desligar a escuta|desliga a escuta|para de escutar)$/.test(q))return"desligar-escuta";
+  if(/^(ligar a escuta|liga a escuta|volta a escutar)$/.test(q))return"ligar-escuta";
+  return null;
+}
+KONVERSA.normalizarPronuncia=normalizarPronunciaKONVERSA;
+KONVERSA.comandoClaro=comandoClaroKONVERSA;
+KONVERSA.restricoesAudio=function(){
+  /* sons muito baixos: ganho automático sobe a voz fraca, redução de
+     ruído limpa o ambiente e eco cancelado evita ouvir a própria voz */
+  return{autoGainControl:true,noiseSuppression:true,echoCancellation:true,channelCount:1};
+};
+KONVERSA.nivel={ruido:0,limiar:.012,ganhoSugerido:1};
+KONVERSA.calibrarNivel=function(stream){
+  /* mede o ruído do ambiente por ~0,5s e fixa o limiar de voz
+     adaptativo (baixo o bastante para sussurro, acima do ruído) */
+  return new Promise(function(resolve){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC||!stream){resolve(KONVERSA.nivel);return;}
+      var ctx=new AC(),fonte=ctx.createMediaStreamSource(stream);
+      var analisador=ctx.createAnalyser();analisador.fftSize=512;
+      fonte.connect(analisador);
+      var dados=new Uint8Array(analisador.fftSize),amostras=[],vezes=0;
+      var timer=setInterval(function(){
+        analisador.getByteTimeDomainData(dados);
+        var soma=0;
+        for(var i=0;i<dados.length;i++){var v=(dados[i]-128)/128;soma+=v*v;}
+        amostras.push(Math.sqrt(soma/dados.length));
+        if(++vezes>=10){
+          clearInterval(timer);
+          amostras.sort(function(a,b){return a-b;});
+          var ruido=amostras[Math.floor(amostras.length/2)]||0;
+          KONVERSA.nivel={ruido:ruido,
+            limiar:Math.max(.006,Math.min(.06,ruido*2.2)),
+            ganhoSugerido:Math.max(1,Math.min(8,.05/Math.max(ruido,.004)))};
+          try{fonte.disconnect();ctx.close();}catch(e){}
+          resolve(KONVERSA.nivel);
+        }
+      },50);
+    }catch(e){resolve(KONVERSA.nivel);}
+  });
+};
 if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}catch(e){}}
 function renderVoiceButtons(){
   var label=voiceOn()?"🔊 Voz do K-TP: ligada":"🔇 Voz do K-TP: desligada";
@@ -2289,7 +2375,7 @@ var SECTION_INTRO={
  jogo:"Jogo K-TP, fitness run com câmera do corpo todo. Ligue a câmera, afaste até aparecer cabeça, tronco, pernas e pés, e siga meus comandos: correr no lugar, pular, agachar, desviar e socar. Eu ensino, conto, motivo pelo seu objetivo e salvo tudo na sua evolução.",
  despertador:"Despertador K-TP. Programe horário, dias, exercício e repetições. Na hora eu toco, chamo você pelo nome e só desligo quando cumprir o exercício com o corpo todo na câmera. Tudo fica registrado na evolução.",
  evolucao:"Sua evolução completa, do dia da inscrição em diante, janeiro a dezembro de cada ano: peso, jogo, despertador, missão e atividades. Se sair e voltar outro mês, o histórico continua na sua conta.",
- quadrante:"Quadrante holográfico de poses, o vídeo de evolução da fase. Câmera frontal com o quadro inteiro na tela, sem cortar, e sem precisar ficar muito longe: eu oriento a distância falando, reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, sem cobrar perfeição. Frente, lado esquerdo, costas e lado direito, cada parte verde quando certa e vermelha quando fora do lugar. Quando encaixar, fique parado dois segundos que eu salvo foto e vídeo e já chamo a próxima pose, sem demora. No fim monto o GIF trezentos e sessenta. Um vídeo por fase, só avaliação, sem precisar compartilhar.",
+ quadrante:"Quadrante holográfico de poses, o vídeo de evolução da fase. Câmera frontal com o quadro inteiro na tela, sem cortar, e sem precisar ficar muito longe: eu oriento a distância falando, reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, sem cobrar perfeição. Frente, lado direito, costas e lado esquerdo, cada parte verde quando certa e vermelha quando fora do lugar. Quando encaixar, fique parado dois segundos que eu salvo foto e vídeo e já chamo a próxima pose, sem demora. No fim monto o GIF trezentos e sessenta. Um vídeo por fase, só avaliação, sem precisar compartilhar.",
  avisos:"Avisos dos alunos para você, dono: perguntas, evolução, jogo, despertador, peso, missão e tudo que eles ficam mexendo no app. Eu marco o que merece atenção."
 };
 var currentView="painel";
@@ -4769,7 +4855,7 @@ function ktpAnswer(qRaw){
   }
   if(has("quadrante","pose","poses","video da fase","gif 360","fisiculturismo","panturrilha","biceps")){
     var stQ=u?statusPosesFase(u):null;
-    return "O Quadrante Holográfico fica no menu da esquerda e é onde você faz o vídeo de evolução da fase: câmera frontal mostrando o quadro inteiro sem cortar, sem precisar ficar muito longe — eu falo se é para chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar e levantar o celular — corpo todo da cabeça aos pés, nas quatro poses de fisiculturismo — frente com mãos na cintura, cotovelos abertos e peito aberto; lado esquerdo com uma perna na frente, a outra atrás na ponta do pé mostrando a panturrilha, um braço flexionado mostrando o bíceps e a outra mão na barriga; costas com mãos na cintura e cotovelos abertos; e lado direito, espelho. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, com tolerância para cada corpo: verde está bom, vermelho é só o que está bem fora, e eu falo só o que falta, sem cobrar perfeição. Quando encaixar tudo, fique parado dois segundos que eu salvo foto e vídeo e já chamo a próxima pose, sem demora; no fim monto o GIF trezentos e sessenta girando. Um vídeo por fase, só um, entre o começo e o fim dela — quem entra no meio faz já na fase em que entrou. Não se preocupe: não precisa compartilhar, é só avaliação da evolução pelos profissionais. Sem o vídeo da fase, não continua para a próxima. "+(stQ?resumoPosesTxt(u):"Entre na sua conta para eu cobrar a sua fase.");
+    return "O Quadrante Holográfico fica no menu da esquerda e é onde você faz o vídeo de evolução da fase: câmera frontal mostrando o quadro inteiro sem cortar, sem precisar ficar muito longe — eu falo se é para chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar e levantar o celular — corpo todo da cabeça aos pés, nas quatro poses de fisiculturismo — frente com mãos na cintura, cotovelos abertos e peito aberto; lado direito com a perna direita na frente, a esquerda atrás na ponta do pé mostrando a panturrilha, um braço flexionado mostrando o bíceps e a outra mão na barriga; costas com mãos na cintura e cotovelos abertos; e lado esquerdo, contrário, com a perna esquerda na frente e a direita atrás. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, com tolerância para cada corpo: verde está bom, vermelho é só o que está bem fora, e eu falo só o que falta, sem cobrar perfeição. Quando encaixar tudo, fique parado dois segundos que eu salvo foto e vídeo e já chamo a próxima pose, sem demora; no fim monto o GIF trezentos e sessenta girando. Um vídeo por fase, só um, entre o começo e o fim dela — quem entra no meio faz já na fase em que entrou. Não se preocupe: não precisa compartilhar, é só avaliação da evolução pelos profissionais. Sem o vídeo da fase, não continua para a próxima. "+(stQ?resumoPosesTxt(u):"Entre na sua conta para eu cobrar a sua fase.");
   }
   if(has("jogo ktp","jogo k-tp","fitness run","jogar","corrida do jogo","camera do corpo","câmera do corpo")){
     var coachJ=coachDoAluno(u),recJ=(u&&u.treino&&u.treino.recordes)||{};
@@ -4930,7 +5016,7 @@ function askKtp(text){
   logAtividade("pergunta-ktp",t.slice(0,140));
   $("chatInput").value="";
   var mi=$("ktpMiniInput");if(mi)mi.value="";
-  var ans=ktpAnswer(t);
+  var ans=ktpAnswer(normalizarPronunciaKONVERSA(t));
   u.chat.push({who:"ktp",text:ans});
   if(u.chat.length>200)u.chat=u.chat.slice(-200);
   persist();renderChat();
@@ -4958,10 +5044,24 @@ function ouvirKtp(btn,note){
   if(!SR){toast("Microfone não disponível neste navegador — escreva para o K-TP.");KONVERSA.falar("Este navegador não tem microfone para mim. Escreva sua pergunta que eu respondo escrevendo e falando.");return;}
   if(!me()){closeKtpMini();openLogin();toast("Entre na sua conta para conversar com o K-TP.");return;}
   KONVERSA.parar();
-  var rec=new SR();rec.lang="pt-BR";rec.interimResults=false;rec.maxAlternatives=1;
+  var rec=new SR();rec.lang="pt-BR";rec.interimResults=true;rec.maxAlternatives=5;
+  var entregue=false;
   btn.classList.add("listening");btn.textContent="🔴";
-  if(note)note.textContent="Estou ouvindo, pode falar…";
-  rec.onresult=function(e){var t=e.results[0][0].transcript;if(note)note.textContent="Você disse: “"+t+"”";askKtp(t);};
+  if(note)note.textContent="Estou ouvindo, pode falar… (pode falar baixinho)";
+  rec.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      var resultado=e.results[i],melhor=resultado[0];
+      for(var a=1;a<resultado.length;a++)
+        if((resultado[a].confidence||0)>(melhor.confidence||0))melhor=resultado[a];
+      var t=(melhor.transcript||"").trim();if(!t)continue;
+      if(note)note.textContent=(resultado.isFinal?"Você disse: “":"Ouvindo: “")+t+"”";
+      /* comando claro já no parcial: responde sem esperar o fim */
+      if(!entregue&&(resultado.isFinal||comandoClaroKONVERSA(t))){
+        entregue=true;askKtp(t);
+        try{rec.stop();}catch(err){}
+      }
+    }
+  };
   rec.onerror=function(e){if(note)note.textContent="Não consegui ouvir ("+e.error+"). Confira a permissão do microfone ou escreva a pergunta.";};
   rec.onend=function(){btn.classList.remove("listening");btn.textContent="🎤";};
   try{rec.start();}catch(e){btn.classList.remove("listening");btn.textContent="🎤";}
@@ -5634,16 +5734,16 @@ $("evolucaoEnviarRegistro").addEventListener("click",function(){interacted=true;
 var POSES_QUAD=[
  {id:"frente",nome:"Pose 1 · Frente",curto:"Frente",
   instrucao:"De frente para a câmera, corpo todo da cabeça aos pés: pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos e peito aberto.",
-  fala:"Pose um, de frente. Pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos e peito aberto. Encaixe cada parte nos pontos: verde é certo, vermelho é ajustar."},
- {id:"lado-esquerdo",nome:"Pose 2 · Lado esquerdo",curto:"Lado esquerdo",
-  instrucao:"Gire e mostre o lado esquerdo para a câmera: uma perna na frente, firme; a outra atrás, na ponta do pé, mostrando a panturrilha. Um braço flexionado mostrando o bíceps e a outra mão na barriga, na cintura.",
-  fala:"Pose dois, lado esquerdo. Gire de lado: uma perna na frente firme, a outra atrás na ponta do pé mostrando a panturrilha. Um braço flexionado mostrando o bíceps, a outra mão na barriga, na cintura."},
+  fala:"Pose um, de frente. Pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos e peito aberto. Encaixe mãos, cotovelos e pés nos pontos azuis: verde é certo e pisca, vermelho é ajustar."},
+ {id:"lado-direito",nome:"Pose 2 · Lado direito",curto:"Lado direito",
+  instrucao:"Gire e mostre o lado direito para a câmera: perna direita na frente, firme; perna esquerda atrás, na ponta do pé, mostrando a panturrilha. Mãos e cotovelos nos pontos: um braço flexionado mostrando o bíceps e a outra mão na barriga, na cintura.",
+  fala:"Pose dois, lado direito. Gire de lado: perna direita na frente, firme; perna esquerda atrás, na ponta do pé, mostrando a panturrilha. Um braço flexionado mostrando o bíceps, a outra mão na barriga, na cintura. Mãos, cotovelos e pés nos pontos azuis."},
  {id:"costas",nome:"Pose 3 · Costas",curto:"Costas",
   instrucao:"De costas para a câmera, corpo todo: pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos, costas abertas e largas.",
-  fala:"Pose três, de costas. Pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos e costas abertas, mostrando as costas inteiras."},
- {id:"lado-direito",nome:"Pose 4 · Lado direito",curto:"Lado direito",
-  instrucao:"Gire e mostre o lado direito para a câmera, espelho da pose 2: uma perna na frente, firme; a outra atrás, na ponta do pé, mostrando a panturrilha. Um braço flexionado mostrando o bíceps e a outra mão na barriga, na cintura.",
-  fala:"Pose quatro, lado direito, espelho da pose dois. Uma perna na frente firme, a outra atrás na ponta do pé mostrando a panturrilha. Um braço flexionado mostrando o bíceps, a outra mão na barriga, na cintura."}
+  fala:"Pose três, de costas. Pernas firmes e afastadas, mãos na cintura, cotovelos bem abertos e costas abertas, mostrando as costas inteiras. Mãos, cotovelos e pés nos pontos azuis."},
+ {id:"lado-esquerdo",nome:"Pose 4 · Lado esquerdo",curto:"Lado esquerdo",
+  instrucao:"Gire e mostre o lado esquerdo para a câmera, contrário da pose 2: perna esquerda na frente, firme; perna direita atrás, na ponta do pé, mostrando a panturrilha. Mãos e cotovelos nos pontos: um braço flexionado mostrando o bíceps e a outra mão na barriga, na cintura.",
+  fala:"Pose quatro, lado esquerdo, contrário da pose dois. Perna esquerda na frente, firme; perna direita atrás, na ponta do pé, mostrando a panturrilha. Um braço flexionado mostrando o bíceps, a outra mão na barriga, na cintura."}
 ];
 /* molde holográfico em unidades da altura da própria pessoa (x a partir do
    centro do corpo, y a partir do topo da cabeça): escala com o corpo real */
@@ -5683,11 +5783,16 @@ function distQuad(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
    uma parte do corpo; a parte só fica verde com todos os itens dela certos. */
 function avaliarPose(poseId,lm){
   var itens=[];
+  /* pontos prioritários: mãos, cotovelos e pés — cada um com estado
+     próprio para piscar verde quando estiver certo, mesmo se outra
+     parte do mesmo braço/perna ainda estiver ajustando */
+  var pontos={pulsoE:false,pulsoD:false,cotoveloE:false,cotoveloD:false,
+    tornozeloE:false,tornozeloD:false};
   function item(parte,label,ok,dica){itens.push({parte:parte,label:label,ok:!!ok,dica:dica||""});}
   if(!lm||lm.length<33){
     var dicaSem="Entre no quadro, de frente para a câmera, até eu reconhecer cabeça, tronco, pernas e pés. Não precisa ficar longe: chega só até o corpo inteiro aparecer, com luz de frente.";
     item("enquadramento","Corpo todo no quadro",false,dicaSem);
-    var semCorpo=finalizarAvaliacao(itens,null);
+    var semCorpo=finalizarAvaliacao(itens,null,pontos);
     semCorpo.quadro={ok:false,codigo:"nao-vejo",dica:dicaSem,altura:0,centroX:.5,topoY:0,baseY:1};
     return semCorpo;
   }
@@ -5747,23 +5852,25 @@ function avaliarPose(poseId,lm){
     item("tronco",costas?"Costas abertas e tronco firme":"Peito aberto e tronco firme",
       largOmbro>.36*tronco&&Math.abs(ombroMeio.x-quadrilMeio.x)<.55*Math.max(largOmbro,.1),
       costas?"Abra as costas: ombros para trás, tronco firme e reto.":"Peito aberto, ombros para trás e tronco firme e reto.");
-    [["bracoEsquerdo",oE,cE,pE,qE,"esquerdo"],["bracoDireito",oD,cD,pD,qD,"direito"]].forEach(function(lado){
-      var parte=lado[0],ombro=lado[1],cotovelo=lado[2],pulso=lado[3],quadril=lado[4],nome=lado[5];
-      item(parte,"Mão "+nome+" na cintura",
-        distQuad(pulso,quadril)<.9*tronco&&pulso.y>quadrilMeio.y-.8*tronco&&pulso.y<quadrilMeio.y+.65*tronco,
+    [["bracoEsquerdo",oE,cE,pE,qE,"esquerdo","E"],["bracoDireito",oD,cD,pD,qD,"direito","D"]].forEach(function(lado){
+      var parte=lado[0],ombro=lado[1],cotovelo=lado[2],pulso=lado[3],quadril=lado[4],nome=lado[5],suf=lado[6];
+      var maoOk=distQuad(pulso,quadril)<.9*tronco&&pulso.y>quadrilMeio.y-.8*tronco&&pulso.y<quadrilMeio.y+.65*tronco;
+      var cotOk=Math.abs(cotovelo.x-ombroMeio.x)>Math.abs(ombro.x-ombroMeio.x)*.75&&
+        cotovelo.y>ombroMeio.y+.02*tronco&&cotovelo.y<quadrilMeio.y+.5*tronco;
+      pontos["pulso"+suf]=maoOk;pontos["cotovelo"+suf]=cotOk;
+      item(parte,"Mão "+nome+" na cintura",maoOk,
         "Coloque a mão "+nome+" na cintura, firme no quadril.");
-      item(parte,"Cotovelo "+nome+" aberto",
-        Math.abs(cotovelo.x-ombroMeio.x)>Math.abs(ombro.x-ombroMeio.x)*.75&&
-        cotovelo.y>ombroMeio.y+.02*tronco&&cotovelo.y<quadrilMeio.y+.5*tronco,
+      item(parte,"Cotovelo "+nome+" aberto",cotOk,
         "Abra o cotovelo "+nome+" para fora, longe do corpo, mostrando o braço.");
     });
     var sepTornozelo=Math.abs(tE.x-tD.x);
-    [["pernaEsquerda",qE,jE,tE,"esquerda"],["pernaDireita",qD,jD,tD,"direita"]].forEach(function(lado){
-      var parte=lado[0],quadril=lado[1],joelho=lado[2],tornozelo=lado[3],nome=lado[4];
-      item(parte,"Perna "+nome+" afastada e firme",
-        sepTornozelo>.5*largQuadril&&sepTornozelo>.2*largOmbro&&
-        Math.abs(tornozelo.x-quadrilMeio.x)>.2*largQuadril,
-        "Afaste a perna "+nome+", firme, na largura dos ombros ou um pouco mais.");
+    [["pernaEsquerda",qE,jE,tE,"esquerda","E"],["pernaDireita",qD,jD,tD,"direita","D"]].forEach(function(lado){
+      var parte=lado[0],quadril=lado[1],joelho=lado[2],tornozelo=lado[3],nome=lado[4],suf=lado[5];
+      var peOk=sepTornozelo>.5*largQuadril&&sepTornozelo>.2*largOmbro&&
+        Math.abs(tornozelo.x-quadrilMeio.x)>.2*largQuadril;
+      pontos["tornozelo"+suf]=peOk;
+      item(parte,"Pé "+nome+" um pouco afastado, perna firme",peOk,
+        "Afaste um pouco o pé "+nome+", firme, pernas um pouco afastadas.");
       item(parte,"Joelho "+nome+" firme, perna esticada",
         anguloQuad(quadril,joelho,tornozelo)>126,
         "Estique a perna "+nome+", joelho firme, sem dobrar.");
@@ -5813,27 +5920,36 @@ function avaliarPose(poseId,lm){
     var outroBraco=bracos[0]===bracoBiceps?bracos[1]:bracos[0];
     item(outroBraco.parte,"Outra mão na barriga, na cintura",!!bracoBarriga&&bracoBarriga===outroBraco,
       "A outra mão vai na barriga, apoiada na cintura, com o cotovelo para trás.");
+    bracos.forEach(function(b){
+      var suf=b.parte==="bracoEsquerdo"?"E":"D";
+      var bracoOk=(b===bracoBiceps&&b.flexionado)||(b===outroBraco&&!!bracoBarriga&&bracoBarriga===b);
+      pontos["pulso"+suf]=bracoOk;pontos["cotovelo"+suf]=bracoOk;
+    });
     /* pernas: uma na frente firme, outra atrás na ponta do pé (panturrilha) */
     var pernas=[
       {parte:"pernaEsquerda",nome:"esquerda",quadril:qE,joelho:jE,tornozelo:tE,calcanhar:calcE,pe:peE},
       {parte:"pernaDireita",nome:"direita",quadril:qD,joelho:jD,tornozelo:tD,calcanhar:calcD,pe:peD}
     ];
     pernas.forEach(function(p){p.avanco=(p.tornozelo.x-quadrilMeio.x)*frente;});
-    var pernaFrente=pernas[0].avanco>=pernas[1].avanco?pernas[0]:pernas[1];
-    var pernaTras=pernaFrente===pernas[0]?pernas[1]:pernas[0];
+    /* perna certa na frente: lado direito = direita na frente e esquerda
+       atrás; lado esquerdo = o contrário */
+    var pernaFrente=querEsquerdo?pernas[0]:pernas[1];
+    var pernaTras=querEsquerdo?pernas[1]:pernas[0];
     var sepPernas=Math.abs(tE.x-tD.x);
-    item(pernaFrente.parte,"Uma perna na frente, firme",
-      pernaFrente.avanco>.06*tronco&&sepPernas>.26*tronco&&
-      anguloQuad(pernaFrente.quadril,pernaFrente.joelho,pernaFrente.tornozelo)>126,
-      "Coloque uma perna na frente, firme e esticada, como no exemplo.");
-    item(pernaTras.parte,"Outra perna atrás, mostrando a panturrilha",
-      pernaTras.avanco<-.06*tronco&&sepPernas>.26*tronco&&
-      pernaTras.calcanhar.y<pernaTras.pe.y-.003&&pernaTras.pe.y>pernaTras.tornozelo.y-.035,
-      "A outra perna vai para trás, na ponta do pé, calcanhar levantado, mostrando a panturrilha da perna de trás.");
+    var frenteOk=pernaFrente.avanco>.06*tronco&&sepPernas>.26*tronco&&
+      anguloQuad(pernaFrente.quadril,pernaFrente.joelho,pernaFrente.tornozelo)>126;
+    var trasOk=pernaTras.avanco<-.06*tronco&&sepPernas>.26*tronco&&
+      pernaTras.calcanhar.y<pernaTras.pe.y-.003&&pernaTras.pe.y>pernaTras.tornozelo.y-.035;
+    pontos[pernaFrente.parte==="pernaEsquerda"?"tornozeloE":"tornozeloD"]=frenteOk;
+    pontos[pernaTras.parte==="pernaEsquerda"?"tornozeloE":"tornozeloD"]=trasOk;
+    item(pernaFrente.parte,"Perna "+pernaFrente.nome+" na frente, firme",frenteOk,
+      "Coloque a perna "+pernaFrente.nome+" na frente, firme e esticada, como nos pontos azuis.");
+    item(pernaTras.parte,"Perna "+pernaTras.nome+" atrás, mostrando a panturrilha",trasOk,
+      "A perna "+pernaTras.nome+" vai para trás, na ponta do pé, calcanhar levantado, mostrando a panturrilha.");
   }
-  var resultado=finalizarAvaliacao(itens,medidas);resultado.quadro=quadro;return resultado;
+  var resultado=finalizarAvaliacao(itens,medidas,pontos);resultado.quadro=quadro;return resultado;
 }
-function finalizarAvaliacao(itens,medidas){
+function finalizarAvaliacao(itens,medidas,pontos){
   var partes={cabeca:true,tronco:true,bracoEsquerdo:true,bracoDireito:true,
     pernaEsquerda:true,pernaDireita:true,enquadramento:true};
   itens.forEach(function(it){if(!it.ok)partes[it.parte]=false;});
@@ -5855,7 +5971,7 @@ function finalizarAvaliacao(itens,medidas){
     dica=(partesCertas.length?"Certo: "+partesCertas.join(", ")+". Agora ajuste: ":"")+primeiroErro.dica;
   }
   return{ok:ok,quase:ok&&erros.length>0,itens:itens,partes:partes,score:scoreItens,
-    dica:dica,medidas:medidas};
+    dica:dica,medidas:medidas,pontos:pontos||{}};
 }
 
 /* ===== MÓDULO K-TP · cobrança: um vídeo por fase (repositório ktp) ===== */
@@ -6208,11 +6324,12 @@ var quad={stream:null,modelo:null,modeloEstado:"parado",raf:0,enviando:false,ult
   checksAssinatura:"",ultimoCheckRender:0,ligando:null,suave:null,envioInicio:0,
   infMs:0,fps:0,resultadosJanela:0,janelaFps:0,ultimoDesenho:0,ultimoStatusFps:0,
   hudAssinatura:"",passosAssinatura:"",ctxQuad:null,stageW:0,stageH:0,stageCheck:0,
-  progressoAtual:-1,quadroCodigo:"",quadroFalaEm:0,okFalhaDesde:0,campoAberto:""};
+  progressoAtual:-1,quadroCodigo:"",quadroFalaEm:0,okFalhaDesde:0,campoAberto:"",
+  vozIdx:0,marcosFalados:{}};
 function poseAtualQuad(){return POSES_QUAD[Math.min(quad.poseIdx,3)];}
 function falarQuad(texto,prioridade){
   var agora=Date.now();
-  if(!prioridade&&agora-quad.ultimaFala<3500)return false;
+  if(!prioridade&&agora-quad.ultimaFala<2600)return false;
   quad.ultimaFala=agora;
   KONVERSA.falar(texto);
   return true;
@@ -6400,15 +6517,14 @@ function iniciarCameraQuadrante(){
       $("quadCamStatus").textContent=quad.modeloEstado==="pronto"?
         "📷 Câmera frontal · reconhecendo os pontos":
         "📷 Câmera frontal ligada · corpo todo no quadro";
-      $("quadCamBtn").textContent="📷 Câmera frontal ligada";
       quad.quadroCodigo="";quad.quadroFalaEm=Date.now();
       pedirWakeLock();
       loopQuadrante();
       iniciarEscutaKtp();
       return modeloPromise.then(function(ok){
         if(!ok&&quad.stream){
-          toast("🧍 Reconhecimento dos pontos não carregou (internet?). Você ainda registra confirmando cada pose manualmente.");
-          falarQuad(firstName()+", o reconhecimento dos pontos não carregou agora. Sem problema: encaixe na pose do exemplo e toque em confirmar pose manualmente, que eu registro os dois segundos do mesmo jeito.",true);
+          toast("🧍 Reconhecimento dos pontos não carregou (internet?). Fale “KTP, confirmar” em cada pose para registrar manualmente.");
+          falarQuad(firstName()+", o reconhecimento dos pontos não carregou agora. Sem problema: encaixe nos pontos azuis e fale KTP, confirmar, que eu registro os dois segundos do mesmo jeito.",true);
         }
         return true;
       });
@@ -6419,7 +6535,7 @@ function iniciarCameraQuadrante(){
     $("quadCamEmpty").classList.remove("hidden");
     logAtividade("camera-negada","Quadrante: permissão da câmera negada ou câmera ocupada");
     toast("📷 Não consegui abrir a câmera frontal. Permita o acesso para fazer as poses.");
-    falarQuad("Não consegui abrir a câmera frontal, "+firstName()+". Confira a permissão do navegador e toque em ligar a câmera de novo.",true);
+    falarQuad("Não consegui abrir a câmera frontal, "+firstName()+". Confira a permissão do navegador e toque em Registros das poses de novo.",true);
     return false;
   });
   return quad.ligando;
@@ -6448,7 +6564,6 @@ function pararQuadrante(){
   var status=$("quadCamStatus");
   if(status)status.textContent=quad.modeloEstado==="pronto"?
     "Câmera desligada · reconhecimento pronto":"Câmera desligada";
-  var btn=$("quadCamBtn");if(btn)btn.textContent="📷 Ligar câmera frontal";
   liberarWakeLock();
 }
 function loopQuadrante(){
@@ -6515,9 +6630,16 @@ function desenharQuadrante(t){
   var ctx=quad.ctxQuad;
   ctx.clearRect(0,0,w,h);
   var av=quad.avaliacao,partes=av?av.partes:null;
+  /* pontos AZUIS primeiro: azul é a orientação; parte certa fica verde,
+     parte errada fica vermelha e, encaixando tudo, fica tudo verde */
   function corParte(parte){
-    if(!partes)return"rgba(0,245,255,.9)";
+    if(!partes||!quad.landmarks)return"#2f7bff";
+    if(av.ok)return"#00ff88";
     return partes[parte]?"#00ff88":"#ff3b3b";
+  }
+  var PRIORITARIOS={pulsoE:1,pulsoD:1,cotoveloE:1,cotoveloD:1,tornozeloE:1,tornozeloD:1};
+  function pontoPrioritarioCerto(k){
+    return !!(PRIORITARIOS[k]&&av&&av.pontos&&av.pontos[k]);
   }
   /* Quadro exibido = quadro INTEIRO da camera (contain, nunca cover):
      mesma transformacao do video na tela, entao pontos e linhas caem
@@ -6577,7 +6699,7 @@ function desenharQuadrante(t){
       ombroY:aOmbroY,quadrilY:aQuadrilY,joelhoY:aJoelhoY,tornozeloY:aTornozeloY,
       bracoSup:aBracoSup,cabecaR:aCabecaR};
   }else{
-    var A0=quad.anchor,f=.16;
+    var A0=quad.anchor,f=.34; /* ajusta tamanhos/larguras quase instantâneo às formas da pessoa */
     A0.cx+=(aCx-A0.cx)*f;A0.top+=(aTop-A0.top)*f;A0.h+=(aH-A0.h)*f;
     A0.ombroMeia+=(aOmbroMeia-A0.ombroMeia)*f;A0.quadrilMeia+=(aQuadrilMeia-A0.quadrilMeia)*f;
     A0.ombroY+=(aOmbroY-A0.ombroY)*f;A0.quadrilY+=(aQuadrilY-A0.quadrilY)*f;
@@ -6592,16 +6714,20 @@ function desenharQuadrante(t){
     var espelhoMolde=(pts&&pts.nariz.x<A.cx)?-1:1;
     var perna=Math.max(A.h*.3,A.tornozeloY-A.quadrilY);
     function mp(nome,dx,dy){moldePts[nome].x=A.cx+dx*espelhoMolde;moldePts[nome].y=A.ombroY+dy;}
+    /* lado direito: perna direita na frente, esquerda atrás (e o braço
+       do bíceps é o direito); lado esquerdo: o contrário */
+    var sufFrente=pose.id==="lado-direito"?"D":"E";
+    var sufTras=sufFrente==="D"?"E":"D";
     mp("nariz",.035*A.h,0);mp("ombroE",0,0);mp("ombroD",-.025*A.h,.005*A.h);
-    mp("cotoveloE",.015*A.h,.165*A.h);mp("cotoveloD",-.07*A.h,.175*A.h);
-    mp("pulsoE",.07*A.h,.025*A.h);mp("pulsoD",.045*A.h,.28*A.h);
+    mp("cotovelo"+sufFrente,.015*A.h,.165*A.h);mp("cotovelo"+sufTras,-.07*A.h,.175*A.h);
+    mp("pulso"+sufFrente,.07*A.h,.025*A.h);mp("pulso"+sufTras,.045*A.h,.28*A.h);
     mp("quadrilE",0,.30*A.h);mp("quadrilD",-.02*A.h,.305*A.h);
-    mp("joelhoE",.16*perna,.555*A.h);mp("joelhoD",-.22*perna,.535*A.h);
-    mp("tornozeloE",.16*perna,.825*A.h);mp("tornozeloD",-.42*perna,.78*A.h);
+    mp("joelho"+sufFrente,.16*perna,.555*A.h);mp("joelho"+sufTras,-.22*perna,.535*A.h);
+    mp("tornozelo"+sufFrente,.16*perna,.825*A.h);mp("tornozelo"+sufTras,-.42*perna,.78*A.h);
     moldePts.nariz.y=A.top+A.h*.02;
     moldePts.quadrilE.y=A.quadrilY;moldePts.quadrilD.y=A.quadrilY;
-    moldePts.joelhoE.y=A.joelhoY;moldePts.joelhoD.y=A.joelhoY-A.h*.02;
-    moldePts.tornozeloE.y=A.tornozeloY;moldePts.tornozeloD.y=A.tornozeloY-A.h*.045;
+    moldePts["joelho"+sufFrente].y=A.joelhoY;moldePts["joelho"+sufTras].y=A.joelhoY-A.h*.02;
+    moldePts["tornozelo"+sufFrente].y=A.tornozeloY;moldePts["tornozelo"+sufTras].y=A.tornozeloY-A.h*.045;
   }else{
     /* frente/costas: cada ponto na largura e altura reais da pessoa */
     var cotX=A.ombroMeia+A.bracoSup*.62,cotY=(A.ombroY+A.quadrilY)/2;
@@ -6616,8 +6742,9 @@ function desenharQuadrante(t){
     fp("joelhoE",A.cx-joelhoX,A.joelhoY);fp("joelhoD",A.cx+joelhoX,A.joelhoY);
     fp("tornozeloE",A.cx-tornozeloX,A.tornozeloY);fp("tornozeloD",A.cx+tornozeloX,A.tornozeloY);
   }
-  /* molde holográfico: linhas ciano tracejadas num caminho só */
-  ctx.strokeStyle="rgba(0,245,255,.34)";ctx.lineWidth=1.6*dpr;
+  /* molde holográfico AZUL: orientação fixa de como a pose deve ficar,
+     nas medidas da pessoa (forma do holograma mantida) */
+  ctx.strokeStyle="rgba(47,123,255,.55)";ctx.lineWidth=1.8*dpr;
   ctx.setLineDash([5*dpr,6*dpr]);
   ctx.beginPath();
   for(var li=0;li<LIGACOES_QUAD.length;li++){
@@ -6629,19 +6756,26 @@ function desenharQuadrante(t){
   ctx.setLineDash([]);
   for(var mi=0;mi<CHAVES_PTS_QUAD.length;mi++){
     var mk=CHAVES_PTS_QUAD[mi],mponto=moldePts[mk];
-    ctx.strokeStyle=corParte(PARTE_DO_PONTO_QUAD[mk]);ctx.lineWidth=2.4*dpr;
-    ctx.beginPath();ctx.arc(mponto.x,mponto.y,8*dpr,0,7);ctx.stroke();
-    ctx.fillStyle="rgba(0,245,255,.25)";
-    ctx.beginPath();ctx.arc(mponto.x,mponto.y,3*dpr,0,7);ctx.fill();
+    var prio=!!PRIORITARIOS[mk];
+    ctx.strokeStyle="#2f7bff";ctx.lineWidth=(prio?3.2:2.4)*dpr;
+    ctx.beginPath();ctx.arc(mponto.x,mponto.y,(prio?10:8)*dpr,0,7);ctx.stroke();
+    ctx.fillStyle="rgba(47,123,255,.45)";
+    ctx.beginPath();ctx.arc(mponto.x,mponto.y,3.2*dpr,0,7);ctx.fill();
+    /* ponto prioritário certo: anel VERDE PISCANDO sobre o molde */
+    if(pontoPrioritarioCerto(mk)){
+      var pisca=.55+.45*Math.sin(t/170);
+      ctx.strokeStyle="rgba(0,255,136,"+pisca.toFixed(2)+")";ctx.lineWidth=3.6*dpr;
+      ctx.beginPath();ctx.arc(mponto.x,mponto.y,(13+3*Math.sin(t/170))*dpr,0,7);ctx.stroke();
+    }
   }
   /* cabeça do molde */
-  ctx.strokeStyle=corParte("cabeca");ctx.lineWidth=2.4*dpr;
+  ctx.strokeStyle="#2f7bff";ctx.lineWidth=2.4*dpr;
   ctx.beginPath();ctx.arc(moldePts.nariz.x,moldePts.nariz.y+A.cabecaR*.7,A.cabecaR,0,7);ctx.stroke();
   if(pts){
     /* esqueleto reconhecido: cada parte na sua cor, verde certo, vermelho
        fora. Brilho = linha larga translucida embaixo (sem shadowBlur). */
     ctx.lineCap="round";
-    var cores=partes?["#00ff88","#ff3b3b"]:["rgba(0,245,255,.9)"];
+    var cores=["#2f7bff","#00ff88","#ff3b3b"];
     for(var ci=0;ci<cores.length;ci++){
       var cor=cores[ci];
       for(var passe=0;passe<2;passe++){
@@ -6660,10 +6794,16 @@ function desenharQuadrante(t){
     ctx.globalAlpha=1;
     for(var pi=0;pi<CHAVES_PTS_QUAD.length;pi++){
       var pk=CHAVES_PTS_QUAD[pi],pp=pts[pk];
-      ctx.fillStyle=corParte(PARTE_DO_PONTO_QUAD[pk]);
-      ctx.beginPath();ctx.arc(pp.x,pp.y,5.5*dpr,0,7);ctx.fill();
+      var prioCerto=pontoPrioritarioCerto(pk);
+      ctx.fillStyle=prioCerto?"#00ff88":corParte(PARTE_DO_PONTO_QUAD[pk]);
+      ctx.beginPath();ctx.arc(pp.x,pp.y,(PRIORITARIOS[pk]?7:5.5)*dpr,0,7);ctx.fill();
       ctx.fillStyle="#fff";
       ctx.beginPath();ctx.arc(pp.x,pp.y,2*dpr,0,7);ctx.fill();
+      if(prioCerto){
+        var pisca2=.5+.5*Math.sin(t/170);
+        ctx.strokeStyle="rgba(0,255,136,"+pisca2.toFixed(2)+")";ctx.lineWidth=3*dpr;
+        ctx.beginPath();ctx.arc(pp.x,pp.y,(11+3*Math.sin(t/170))*dpr,0,7);ctx.stroke();
+      }
     }
     /* cantos do enquadramento do corpo */
     var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
@@ -6738,13 +6878,13 @@ function renderChecksQuad(av){
 }
 function atualizarHudQuad(){
   var pose=poseAtualQuad(),av=quad.avaliacao;
-  var tag=quad.sessao?
-    ("POSE "+(quad.poseIdx+1)+" DE 4"+(quad.treino?" · TREINO":" · VÍDEO DA FASE")):"K-TP ORIENTA A POSE";
+  var tag="K-TP ORIENTA A POSE"+(quad.sessao?
+    (" · POSE "+(quad.poseIdx+1)+" DE 4"+(quad.treino?" · TREINO":" · VÍDEO DA FASE")):"");
   var nome=quad.estado==="gravando"?"Fique parado…":pose.nome;
   var dica;
-  if(quad.estado==="gravando")dica="Não se mexa, tá certo. Registrando em 2 segundos: foto e vídeo da pose.";
-  else if(av&&quad.stream&&av.quadro&&!av.quadro.ok)dica=av.quadro.dica;
-  else if(av&&quad.stream)dica=av.ok?(av.quase?"Isso, tá bom! Encaixou o suficiente. Não se mexa.":"Isso! Encaixou tudo. Não se mexa."):av.dica;
+  if(quad.estado==="gravando")dica=pose.instrucao+" Não se mexa, tá certo: registrando em 2 segundos, foto e vídeo da pose.";
+  else if(av&&quad.stream&&av.quadro&&!av.quadro.ok)dica=pose.instrucao+" Agora: "+av.quadro.dica;
+  else if(av&&quad.stream&&quad.sessao)dica=pose.instrucao+" "+(av.ok?(av.quase?"Isso, tá bom! Encaixou o suficiente. Não se mexa.":"Isso! Tudo verde, encaixou tudo. Não se mexa."):av.dica);
   else dica=pose.instrucao;
   var scoreTxt=(av&&quad.stream)?"Encaixe: "+av.score+"%":"Encaixe: –";
   var scoreCls=(av&&quad.stream)?(av.ok?"ok":(av.score>=60?"":"bad")):"";
@@ -6765,9 +6905,14 @@ function atualizarHudQuad(){
       return '<div class="quad-step '+cls+'"><b>'+(i<quad.capturas.length?"✅":(i+1))+'</b>'+esc(p.curto)+'</div>';
     }).join("");
   }
-  $("quadManual").classList.toggle("hidden",!(quad.sessao&&quad.estado==="alinhando"));
-  $("quadVoltar").classList.toggle("hidden",!(quad.sessao&&quad.capturas.length&&quad.estado==="alinhando"));
-  $("quadCancel").classList.toggle("hidden",!quad.sessao);
+  /* um único botão: durante a sequência ele só mostra o andamento */
+  var btnReg=$("quadRegistros");
+  if(btnReg){
+    btnReg.disabled=!!quad.sessao;
+    btnReg.textContent=quad.sessao?
+      ("📷 Registrando… Pose "+(quad.poseIdx+1)+" de 4 · "+pose.curto):
+      "📷 Registros das poses";
+  }
 }
 /* voz que orienta de verdade, sem ficar chata: avisa a parte que saiu do
    lugar, elogia a que encaixou e cobra só o que está vermelho */
@@ -6782,22 +6927,24 @@ function orientarVozQuad(av){
     if(parte==="enquadramento")return; /* distancia: orientarDistanciaQuad */
     if(av.partes[parte]===quad.partesEstaveis[parte]){quad.partesContagem[parte]=0;return;}
     quad.partesContagem[parte]=(quad.partesContagem[parte]||0)+1;
-    if(quad.partesContagem[parte]<4)return; /* confirma antes de falar */
+    if(quad.partesContagem[parte]<3)return; /* confirma rápido antes de falar */
     var antes=quad.partesEstaveis[parte];
     quad.partesEstaveis[parte]=av.partes[parte];
     quad.partesContagem[parte]=0;
-    if(agora-(quad.falaParte[parte]||0)<12000)return;
+    if(agora-(quad.falaParte[parte]||0)<6000)return;
     var erro=av.itens.filter(function(it){return it.parte===parte&&!it.ok;})[0];
     if(antes&&!av.partes[parte]){
       quad.marcadorParte=parte;quad.marcadorAte=agora+6000;
-      if(falarQuad("Opa, você mexeu "+(parte==="enquadramento"?"e saiu do enquadramento":"o "+NOMES_PARTES[parte])+
-        ", estava certo. Volte à posição de antes. "+(erro?erro.dica+" ":"")+
-        "Mexa só o que está vermelho, o verde não mexe.")){
+      var avisos=["Opa, você mexeu ","Ei, saiu do lugar: ","Quase: mexeu "];
+      if(falarQuad(avisos[quad.vozIdx++%avisos.length]+(parte==="enquadramento"?"e saiu do enquadramento":"o "+NOMES_PARTES[parte])+
+        ", estava verde. Volte à posição de antes. "+(erro?erro.dica+" ":"")+
+        "Mexa só o que está vermelho; o verde piscando não mexe.")){
         quad.falaParte[parte]=agora;
       }
     }else if(!antes&&av.partes[parte]&&!av.ok){
       var faltam=av.itens.filter(function(it){return !it.ok;})[0];
-      if(falarQuad("Isso, "+NOMES_PARTES[parte]+" certo, não mexa. Agora só ajuste: "+
+      var elogios=["Isso! ","Boa! ","Perfeito! ","É assim! "];
+      if(falarQuad(elogios[quad.vozIdx++%elogios.length]+NOMES_PARTES[parte]+" verde, não mexa. Agora só ajuste: "+
         (faltam?faltam.dica:"o que está vermelho."))){
         quad.falaParte[parte]=agora;
       }
@@ -6807,9 +6954,19 @@ function orientarVozQuad(av){
   /* dica principal de tempos em tempos, sem repetir sem parar
      (enquadramento fica com a orientacao de distancia) */
   var primeiroErroVoz=av.itens.filter(function(it){return !it.ok;})[0];
+  /* marcos de encaixe: incentiva conforme a pessoa vai acertando */
+  [60,80].forEach(function(marco){
+    if(!av.ok&&av.score>=marco&&!quad.marcosFalados[marco]&&
+       agora-quad.ultimaFala>3000){
+      var fraseMarco=marco===60?
+        "Você já encaixou mais da metade, continua assim. "+av.dica:
+        "Quase lá, "+av.score+" por cento! Só falta o que está vermelho. "+av.dica;
+      if(falarQuad(fraseMarco))quad.marcosFalados[marco]=true;
+    }
+  });
   if(!av.ok&&(!primeiroErroVoz||primeiroErroVoz.parte!=="enquadramento")&&
-     av.dica!==quad.ultimaDica&&agora-quad.ultimaFala>9000){
-    if(falarQuad(av.score>=70?"Quase lá, não se mexa no que está verde. "+av.dica:av.dica)){
+     av.dica!==quad.ultimaDica&&agora-quad.ultimaFala>6500){
+    if(falarQuad(av.score>=70?"Quase lá, não se mexa no que está verde piscando. "+av.dica:av.dica)){
       quad.ultimaDica=av.dica;
     }
   }
@@ -6831,7 +6988,7 @@ function orientarDistanciaQuad(av){
     return;
   }
   var mudou=q.codigo!==quad.quadroCodigo;
-  if((mudou&&agora-quad.quadroFalaEm>6000)||agora-quad.quadroFalaEm>16000){
+  if((mudou&&agora-quad.quadroFalaEm>4500)||agora-quad.quadroFalaEm>12000){
     if(falarQuad(q.dica)){quad.quadroCodigo=q.codigo;quad.quadroFalaEm=agora;}
   }
 }
@@ -6987,7 +7144,7 @@ function concluirGravacaoPose(mime){
       });
     quad.capturas.push(captura);
     quad.poseIdx++;
-    quad.okDesde=0;quad.partesEstaveis=null;quad.ultimaDica="";
+    quad.okDesde=0;quad.partesEstaveis=null;quad.ultimaDica="";quad.marcosFalados={};
     if(quad.poseIdx<POSES_QUAD.length){
       quad.estado="alinhando";
       var proxima=poseAtualQuad();
@@ -7059,7 +7216,7 @@ function finalizarSessaoQuad(){
     persist();
     logAtividade(registro.treino?"quadrante-treino":"video-fase-concluido",
       registro.treino?"Treinou as 4 poses no quadrante holográfico":
-      "Fez o vídeo da fase "+registro.fase+" nas 4 poses (frente, lado esquerdo, costas, lado direito) com GIF 360");
+      "Fez o vídeo da fase "+registro.fase+" nas 4 poses (frente, lado direito, costas, lado esquerdo) com GIF 360");
     quad.estado="parado";quad.capturas=[];quad.poseIdx=0;quad.partesEstaveis=null;
     renderQuadrante();
     mostrarResultadoQuad(registro);
@@ -7116,7 +7273,7 @@ function historicoPosesHtml(u,limite){
   ensureUserData(u);
   var lista=(u.posesFase||[]).map(function(r,i){return{r:r,i:i};}).reverse();
   if(limite)lista=lista.slice(0,limite);
-  if(!lista.length)return '<p class="note">Nenhum vídeo de fase nem treino de poses ainda. Ligue a câmera frontal aqui em cima e faça as 4 poses comigo orientando.</p>';
+  if(!lista.length)return '<p class="note">Nenhum vídeo de fase nem treino de poses ainda. Toque em Registros das poses aqui em cima e faça as 4 poses comigo orientando.</p>';
   return lista.map(function(x){
     var r=x.r;
     return '<div class="row" style="border-top:1px solid var(--line);padding-top:11px;margin-top:11px">'+
@@ -7143,10 +7300,8 @@ function renderFasesQuad(){
       (st.atrasada?"Ele está <b>atrasado</b>: sem esse vídeo você não continua para a próxima fase. ":"")+
       "Quem entrou no meio da fase faz o primeiro vídeo já nesta fase e segue nas próximas enquanto estiver ativo.":
       "Nenhuma fase cobrando agora. O próximo vídeo é cobrado quando a próxima fase começar; até lá, treine as poses quando quiser.");
-  var btn=$("quadStart");
-  if(u.tipo==="adm")btn.textContent="▶ TESTAR AS 4 POSES (ADM)";
-  else if(st.cobrada)btn.textContent="▶ FAZER O VÍDEO DA FASE "+st.cobrada.fase.curto.toUpperCase();
-  else btn.textContent="▶ TREINAR AS 4 POSES";
+  /* botão único, nome fixo: Registros das poses (ele decide sozinho se
+     é o vídeo da fase cobrada ou treino, conforme a cobrança) */
 }
 function renderQuadrante(){
   var u=me();if(!u)return;
@@ -7171,67 +7326,49 @@ function renderPainelPoses(){
 }
 function iniciarSessaoQuad(treino){
   var u=me();if(!u){openLogin();return;}
+  if(quad.sessao||quad.iniciandoSessao)return;
+  quad.iniciandoSessao=true;
+  var btnReg0=$("quadRegistros");
+  if(btnReg0){btnReg0.disabled=true;btnReg0.textContent="📷 Abrindo a câmera…";}
   interacted=true;
   var st=statusPosesFase(u);
   quad.treino=!!treino||u.tipo==="adm"||!st.cobrada;
   iniciarCameraQuadrante().then(function(ok){
-    if(!ok)return;
+    quad.iniciandoSessao=false;
+    if(!ok){quad.hudAssinatura="";atualizarHudQuad();return;}
     quad.sessao=true;quad.estado="alinhando";quad.poseIdx=0;quad.capturas=[];
     var stgQ=$("quadStage");if(stgQ&&stgQ.scrollIntoView)stgQ.scrollIntoView({block:"center",behavior:"smooth"});
-    quad.okDesde=0;quad.partesEstaveis=null;quad.ultimaDica="";
+    quad.okDesde=0;quad.partesEstaveis=null;quad.ultimaDica="";quad.marcosFalados={};
     $("quadResult").classList.add("hidden");
     renderChecksQuad(null);atualizarHudQuad();
     falarQuad((quad.treino?"Treino de poses, "+firstName()+". ":
       "Vídeo da fase "+st.cobrada.fase.curto+", "+firstName()+". ")+
-      "Não precisa ficar muito longe: a câmera mostra o quadro inteiro, sem cortar, e eu vou falando a distância — se é para chegar um pouco para trás, se pode chegar mais perto ou centralizar. O quadrante se molda ao seu tamanho e à sua largura, sem cobrar perfeição: verde está bom, vermelho é só o que ajustar. Com o corpo todo certo, registro rápido em dois segundos e já chamo a próxima pose. "+POSES_QUAD[0].fala,true);
+      "A câmera já ligou e a sequência começou sozinha: frente, lado direito, costas e lado esquerdo. Não precisa ficar muito longe: o quadro está inteiro, sem cortar, e eu vou falando a distância e o que ajustar em tempo real. Os pontos azuis são o molde, ajustado ao seu tamanho e à sua largura: parte certa fica verde e os pontos prioritários piscam verde; vermelho é só o que ajustar. Encaixou por dois segundos, eu registro e já mostro o próximo quadrante. "+POSES_QUAD[0].fala,true);
     logAtividade(quad.treino?"quadrante-treino-iniciado":"video-fase-iniciado",
       quad.treino?"Começou treino de poses no quadrante":
       "Começou o vídeo da fase "+st.cobrada.fase.curto+" no quadrante holográfico");
   });
 }
-$("quadCamBtn").addEventListener("click",function(){
-  interacted=true;
-  iniciarCameraQuadrante().then(function(ok){
-    if(ok)falarQuad("Câmera frontal ligada, "+firstName()+". O quadro está inteiro na tela, sem cortar, e não precisa ficar longe. Chega só até aparecer cabeça, tronco, pernas e pés, que eu vou falando a distância e o quadrante se molda ao seu tamanho e largura.",true);
-  });
-});
-$("quadFlip").addEventListener("click",function(){
-  interacted=true;
-  cameraFacing=cameraFacing==="user"?"environment":"user";
-  var estava=!!quad.stream;
-  pararQuadrante();
-  $("quadCamEmpty").classList.remove("hidden");
-  $("quadCamBtn").textContent="📷 Ligar câmera frontal";
-  if(estava)iniciarCameraQuadrante();
-  toast(cameraFacing==="user"?"📷 Câmera frontal.":"📷 Câmera traseira.");
-});
-$("quadFullBtn").addEventListener("click",function(){
-  interacted=true;
-  var stg=$("quadStage");stg.classList.toggle("quad-full");
-  if(stg.classList.contains("quad-full")){
-    iniciarCameraQuadrante();
-    falarQuad("Câmera grande, tela toda, com o quadro inteiro sem cortar. Não precisa ficar longe: eu vou falando a distância até o corpo inteiro aparecer.",true);
-  }
-});
-$("quadFullExit").addEventListener("click",function(){
-  interacted=true;$("quadStage").classList.remove("quad-full");
+/* UM ÚNICO botão: Registros das poses liga a câmera e já começa a
+   sequência inteira sozinho (frente, lado direito, costas, lado
+   esquerdo), registrando em 2 segundos e passando para a próxima.
+   Confirmar/refazer/cancelar continuam por voz: "KTP, confirmar",
+   "KTP, refazer", "KTP, cancelar". */
+$("quadRegistros").addEventListener("click",function(){
+  if(quad.sessao)return;
+  iniciarSessaoQuad(false);
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){var stg=$("quadStage");if(stg)stg.classList.remove("quad-full");}
 });
-$("quadStart").addEventListener("click",function(){iniciarSessaoQuad(false);});
-$("quadTreino").addEventListener("click",function(){iniciarSessaoQuad(true);});
-$("quadManual").addEventListener("click",function(){interacted=true;iniciarGravacaoPose(true);});
-$("quadVoltar").addEventListener("click",function(){
-  interacted=true;
-  if(!quad.capturas.length||quad.estado!=="alinhando")return;
+function refazerPoseAnteriorQuad(){
+  if(!quad.capturas.length||quad.estado!=="alinhando")return false;
   quad.capturas.pop();quad.poseIdx=Math.max(0,quad.poseIdx-1);
-  quad.partesEstaveis=null;quad.okDesde=0;
-  falarQuad("Vamos refazer. "+poseAtualQuad().fala,true);
+  quad.partesEstaveis=null;quad.okDesde=0;quad.marcosFalados={};
   renderChecksQuad(null);atualizarHudQuad();
-});
-$("quadCancel").addEventListener("click",function(){
-  interacted=true;
+  return true;
+}
+function cancelarSessaoQuad(){
   if(quad.recorder&&quad.recorder.state!=="inactive"){
     quad.recCancelando=true;try{quad.recorder.stop();}catch(e){}
   }
@@ -7239,10 +7376,9 @@ $("quadCancel").addEventListener("click",function(){
   quad.sessao=false;quad.estado="parado";quad.capturas=[];quad.poseIdx=0;
   $("quadCount").classList.remove("on");
   setProgressoQuad(0);
-  falarQuad("Parei por aqui, "+firstName()+". Nada foi registrado desta vez; quando quiser, começamos de novo.",true);
   logAtividade("quadrante-cancelado","Cancelou a sessão de poses no quadrante");
   atualizarHudQuad();
-});
+}
 $("quadEnviarRegistro").addEventListener("click",function(){interacted=true;exportarRegistroAluno();});
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-baixar-midia]");
@@ -7268,14 +7404,15 @@ document.addEventListener("click",function(e){
    A voz continua sendo cuidada atras das cenas, sem travar a camera. */
 quad.escuta={ligada:true,rec:null,ativo:false,pergunta:"",silencioTimer:null,
   esperaTimer:null,ignorarAte:0,ackIdx:0,reiniciando:false,permissao:"desconhecida",
-  falhas:0,parando:false,watchdog:null};
+  falhas:0,parando:false,watchdog:null,comandoInstantaneo:false,confirmacaoPendente:""};
 var VARIANTES_KTP=[
   "k t p","ktp","katepe","catepe","ka te pe","ca te pe","que te pe","kate pe",
   "cate pe","ka tepe","ca tepe","ktpe","katep","catep","k t pe","ca t p","ka t p",
   "que tepe","ka tepe","cate pe","katepe","ei ktp","oi ktp","o ktp"
 ];
 function detectarChamadaKtp(texto){
-  var norm=normTxt(texto||"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+  /* K-ONVERSA normaliza as pronúncias antes: katepe/ca te pe viram ktp */
+  var norm=normalizarPronunciaKONVERSA(texto);
   if(!norm)return{chamou:false,resto:""};
   for(var i=0;i<VARIANTES_KTP.length;i++){
     var v=VARIANTES_KTP[i];
@@ -7322,9 +7459,6 @@ function indicadorEscutaKtp(){
 function statusEscutaQuad(texto,classe){
   var el=$("quadMicStatus");
   if(el){el.textContent=texto;el.className=classe||"";}
-  var btn=$("quadMicBtn");
-  if(btn)btn.textContent=quad.escuta.ligada?
-    "🎙️ Escuta automática “KTP” ligada · desligar":"🎙️ Ligar escuta automática “KTP”";
   indicadorEscutaKtp();
 }
 function ackChamadaKtp(){
@@ -7368,7 +7502,7 @@ function ativarEscutaKtp(resto){
     if(resto)registrarFalaKtp(resto,true);
     return;
   }
-  escuta.ativo=true;escuta.pergunta="";
+  escuta.ativo=true;escuta.pergunta="";escuta.comandoInstantaneo=false;escuta.confirmacaoPendente="";
   biparKtp();
   KONVERSA.parar();
   statusEscutaQuad("🎙️ Ouvindo você… pode falar","ouvindo");
@@ -7390,10 +7524,43 @@ function ativarEscutaKtp(resto){
     }
   },9000);
 }
-function registrarFalaKtp(texto,final){
+function registrarFalaKtp(texto,final,confianca){
   var escuta=quad.escuta;
   if(!escuta.ativo)return;
   var limpo=String(texto||"").trim();
+  if(final&&escuta.confirmacaoPendente){
+    var respConf=normalizarPronunciaKONVERSA(limpo);
+    if(/^(sim|isso|e isso|confirma|confirmo|aham|uhum)\b/.test(respConf)){
+      var pendente=escuta.confirmacaoPendente;escuta.confirmacaoPendente="";
+      responderChamadaKtp(pendente);return;
+    }
+    if(/^(nao|nada|errado)\b/.test(respConf)){
+      escuta.confirmacaoPendente="";escuta.pergunta="";
+      statusEscutaQuad("🎙️ Ouvindo você… pode falar","ouvindo");
+      var falaConf="Tudo bem, não era isso. Repete um pouco mais alto, por favor, que eu entendo.";
+      escuta.ignorarAte=Date.now()+700+falaConf.length*52;
+      KONVERSA.falar(falaConf);return;
+    }
+    escuta.confirmacaoPendente=""; /* falou outra coisa: segue normal */
+  }
+  /* som muito baixo / confiança baixa: confirma curto, sem inventar */
+  if(final&&confianca>0&&confianca<.35&&limpo.length>2&&!escuta.pergunta&&
+     !comandoClaroKONVERSA(limpo)){
+    escuta.confirmacaoPendente=limpo;
+    statusEscutaQuad("🎙️ Ouvi baixinho: “"+limpo.slice(0,48)+"” — é isso?","ouvindo");
+    var falaBaixa="Ouvi baixinho: "+limpo+". É isso? Fala sim, ou repete um pouco mais alto.";
+    escuta.ignorarAte=Date.now()+700+falaBaixa.length*52;
+    quad.ultimaFala=Date.now();
+    KONVERSA.falar(falaBaixa);
+    clearTimeout(escuta.esperaTimer);
+    escuta.esperaTimer=setTimeout(function(){
+      if(escuta.ativo&&escuta.confirmacaoPendente){
+        var pend=escuta.confirmacaoPendente;escuta.confirmacaoPendente="";
+        responderChamadaKtp(pend);
+      }
+    },9000);
+    return;
+  }
   if(limpo){
     if(final)escuta.pergunta=(escuta.pergunta+" "+limpo).trim();
     statusEscutaQuad("🎙️ Ouvindo: “"+(escuta.pergunta||limpo).slice(0,64)+"”","ouvindo");
@@ -7402,10 +7569,12 @@ function registrarFalaKtp(texto,final){
   }
   clearTimeout(escuta.esperaTimer);
   clearTimeout(escuta.silencioTimer);
-  /* espera a pessoa terminar e aguarda uns segundos antes de responder */
+  /* interpretação instantânea: comando claro responde quase na hora;
+     pergunta comum espera a pessoa terminar (silêncio curto) */
+  var esperaResposta=comandoClaroKONVERSA(escuta.pergunta||limpo)?650:1600;
   escuta.silencioTimer=setTimeout(function(){
     if(escuta.ativo&&escuta.pergunta)responderChamadaKtp(escuta.pergunta);
-  },2200);
+  },esperaResposta);
 }
 function lugarDaPergunta(q){
   var mapa=[
@@ -7442,9 +7611,9 @@ function responderChamadaKtp(pergunta){
   var escuta=quad.escuta;
   escuta.ativo=false;escuta.pergunta="";
   statusEscutaQuad("🎙️ Sempre escutando: fale “KTP”","");
-  var q=normTxt(pergunta),pose=poseAtualQuad(),av=quad.avaliacao,resposta=null;
+  var q=normalizarPronunciaKONVERSA(pergunta),pose=poseAtualQuad(),av=quad.avaliacao,resposta=null;
   function tem(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>=0)return true;return false;}
-  if(tem("comecar as poses","comecar o video","iniciar as poses","vamos fazer as poses")&&!quad.sessao){
+  if(tem("registros das poses","comecar as poses","comecar o video","iniciar as poses","vamos fazer as poses","fazer as poses")&&!quad.sessao){
     resposta="Vamos, "+firstName()+"! Abrindo o quadrante: não precisa ficar longe, eu oriento a distância até o corpo inteiro aparecer.";
     setTimeout(function(){go("quadrante");iniciarSessaoQuad(false);},600);
   }else if(tem("comecar","iniciar","comeca","vamos la","pode comecar")&&!quad.sessao&&currentView==="quadrante"){
@@ -7458,11 +7627,10 @@ function responderChamadaKtp(pergunta){
     setTimeout(function(){iniciarGravacaoPose(true);},700);
   }else if(tem("refazer","voltar","volta a pose","pose anterior")&&quad.sessao&&quad.capturas.length){
     resposta="Voltando uma pose, "+firstName()+". "+POSES_QUAD[Math.max(0,quad.poseIdx-1)].fala;
-    quad.capturas.pop();quad.poseIdx=Math.max(0,quad.poseIdx-1);
-    quad.partesEstaveis=null;quad.okDesde=0;atualizarHudQuad();
+    refazerPoseAnteriorQuad();
   }else if(tem("cancelar","para tudo","parar a sessao","desistir")&&quad.sessao){
     resposta="Parei a sessão, "+firstName()+". Nada foi registrado desta vez; quando quiser, chame e a gente recomeça.";
-    $("quadCancel").click();
+    cancelarSessaoQuad();
   }else if(tem("que pose","qual pose","como faco","como e a pose","me ensina","explica a pose")){
     resposta=pose.nome+". "+pose.instrucao+
       " Cada parte verde está certa e não mexe; vermelha, ajusta. Eu vou falando o que está certo e o que falta.";
@@ -7474,6 +7642,24 @@ function responderChamadaKtp(pergunta){
     resposta="Não pulo pose, "+firstName()+": é uma de cada vez, girando igual ao exemplo. Encaixa essa no verde, segura dois segundos, e eu mesmo chamo a próxima na hora.";
   }else if(tem("repete","repetir","o que voce falou")){
     resposta=pose.fala;
+  }else if(comandoClaroKONVERSA(pergunta)==="desligar-escuta"){
+    resposta="Escuta desligada, "+firstName()+". Continuo respondendo por texto e falando as orientações; para voltar, toque no microfone do mini chat.";
+    setTimeout(function(){alternarEscutaKtp(false);},900);
+  }else if(comandoClaroKONVERSA(pergunta)==="ligar-escuta"){
+    resposta="Escuta ligada, "+firstName()+". É só falar KTP em qualquer tela.";
+    setTimeout(function(){alternarEscutaKtp(true);},600);
+  }else if(/^(kai|kbd|kor|sistema k|kafortunado|kalma|sok|alfa|omega|forja|kl|komfome|konversa|keditor|klone|kod)\b/.test(q)){
+    var donos={kai:"o Kai, dono dos prompts e das ideias",kbd:"o KBD, da lógica e dos comandos",
+      kor:"o KOR, das câmeras, imagens e do visual","sistema k":"o Sistema K, dos documentos e serviços",
+      kafortunado:"o Kafortunado, de finanças e empreendedorismo",kalma:"a Kalma, de saúde e beleza",
+      sok:"o SOK, o sistema operacional que controla tudo",alfa:"a Alfa, a fonte e o backup de tudo",
+      omega:"o Ômega, que executa e conclui",forja:"a Forja, que gera e monta",
+      kl:"a KL, a Korvil Loja",komfome:"o Komfome, da comida",
+      konversa:"a Konversa, dona da voz e das conversas",keditor:"o Keditor, de imagem e vídeo",
+      klone:"o Klone, que clona e recria",kod:"o Kod, a linguagem Korvil"};
+    var iaChamada=q.split(" ")[0]==="sistema"?"sistema k":q.split(" ")[0];
+    resposta="Você chamou "+(donos[iaChamada]||"outra IA do Korvil")+", "+firstName()+
+      ". Aqui neste app quem te atende sou eu, o KTP, usando o funcionamento deles por trás: o KOR nas câmeras e a Konversa na voz. Quer que eu ajude com o treino, as poses ou o projeto?";
   }else if(quad.sessao){
     /* durante a sincronização o foco é a pose: outro assunto espera,
        com o lugar certo indicado para depois */
@@ -7538,7 +7724,23 @@ function iniciarEscutaKtp(){
         var melhor=resultado[0];
         for(var b=1;b<resultado.length;b++)
           if((resultado[b].confidence||0)>(melhor.confidence||0))melhor=resultado[b];
-        registrarFalaKtp(melhor.transcript||"",resultado.isFinal);
+        var textoOuvido=melhor.transcript||"";
+        /* interpretação instantânea: comando claro já no resultado
+           parcial executa sem esperar o fim da frase */
+        var cmdInstantaneo=!resultado.isFinal&&!escuta.comandoInstantaneo?
+          comandoClaroKONVERSA(textoOuvido):null;
+        var cmdAplicavel=cmdInstantaneo&&(
+          (cmdInstantaneo==="comecar"&&!quad.sessao)||
+          ((cmdInstantaneo==="confirmar"||cmdInstantaneo==="refazer"||
+            cmdInstantaneo==="cancelar")&&quad.sessao)||
+          cmdInstantaneo==="repete"||cmdInstantaneo==="desligar-escuta"||
+          cmdInstantaneo==="ligar-escuta");
+        if(cmdAplicavel){
+          escuta.comandoInstantaneo=true;
+          responderChamadaKtp(textoOuvido);
+        }else{
+          registrarFalaKtp(textoOuvido,resultado.isFinal,melhor.confidence||0);
+        }
       }
     }
   };
@@ -7600,9 +7802,16 @@ function pedirPermissaoMic(){
     falarQuad("Pronto, "+firstName()+"! Microfone liberado uma vez só: de agora em diante eu ligo sozinho ao abrir o app. É só falar KTP em qualquer tela que eu bipo e escuto.",true);
   }
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
-      ligar();
+    /* K-ONVERSA: áudio preparado para sons muito baixos, médios e
+       altos — ganho automático, redução de ruído e eco cancelado;
+       calibra o limiar de voz do ambiente antes de ligar a escuta */
+    navigator.mediaDevices.getUserMedia({audio:KONVERSA.restricoesAudio()})
+    .catch(function(){return navigator.mediaDevices.getUserMedia({audio:true});})
+    .then(function(stream){
+      return KONVERSA.calibrarNivel(stream).then(function(){
+        try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
+        ligar();
+      });
     }).catch(function(){
       quad.escuta.permissao="negada";esconderTelinhaMic();indicadorEscutaKtp();
       toast("🎙️ Sem permissão do microfone, não consigo ouvir a chamada KTP. Libere nas permissões do navegador quando quiser.");
@@ -7662,22 +7871,20 @@ $("micPermNao").addEventListener("click",function(){
   indicadorEscutaKtp();
   toast("Tudo bem: quando quiser falar comigo por voz, toque no microfone do mini chat e permita uma vez. Depois eu ligo sozinho.");
 });
-$("quadMicBtn").addEventListener("click",function(){
+function alternarEscutaKtp(ligar){
   interacted=true;
-  quad.escuta.ligada=!quad.escuta.ligada;
+  quad.escuta.ligada=typeof ligar==="boolean"?ligar:!quad.escuta.ligada;
   if(db.settings){db.settings.escutaKtp=quad.escuta.ligada;persist();}
   if(quad.escuta.ligada){
     if(quad.escuta.permissao==="concedida"||(db.settings&&db.settings.micPermitido)){
       iniciarEscutaKtp();
-      falarQuad("Escuta automática ligada, "+firstName()+". Em qualquer tela, é só falar KTP que eu bipo e fico ouvindo você.",true);
     }else pedirPermissaoMic();
   }else{
     pararEscutaKtp();esconderTelinhaMic();
     statusEscutaQuad("🎙️ Escuta KTP desligada","");
-    falarQuad("Escuta desligada. Continuo respondendo por texto e falando as orientações.",true);
   }
   indicadorEscutaKtp();
-});
+}
 
 /* ===== MÓDULO K-O.R · câmera do corpo todo: leitura de movimento =====
    Câmera e reconhecimento são do K-O.R; Jogo K-TP e Despertador (conteúdo
