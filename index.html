@@ -562,10 +562,11 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
       <div class="card">
         <h3>✏️ Dados pessoais e endereço (editar)</h3>
         <div id="perfilCampos"></div>
-        <p class="note" style="margin-top:10px">Estes dados ficam só neste aparelho, salvos automaticamente. Nenhum outro aluno vê os seus dados.</p>
+        <p class="note" style="margin-top:10px">Estes dados ficam só neste aparelho, salvos automaticamente. Nenhum outro aluno vê os seus dados. <b>Seu login fica salvo neste aparelho:</b> ao abrir o app você entra direto na sua conta, sem digitar de novo. Só pede login outra vez se você tocar em <b>Trocar de conta</b> ou <b>Sair da conta</b>.</p>
         <div class="row" style="margin-top:12px">
           <button class="btn" data-go="orientacao">🧭 Editar orientação, objetivos e plano</button>
           <button class="btn primary" id="btnEnviarRegistro">📤 Enviar meu registro ao instrutor</button>
+          <button class="btn" id="btnTrocarPerfil">🔁 Trocar de conta</button>
           <button class="btn danger" id="btnSairPerfil">Sair da conta</button>
         </div>
       </div>
@@ -997,6 +998,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
         <input type="file" id="registroFile" accept=".json,.txt" class="hidden" aria-label="Arquivo de registro do aluno">
         <p class="note" id="cronogramaInfo" style="margin-top:10px"></p>
         <div class="row" id="cronogramaArquivoCompleto" style="margin-top:10px"></div>
+        <div id="backupAdmBox"></div>
         <p class="note">Como acompanhar quem usa outro aparelho: no painel do aluno existe o botão <b>“Enviar meu registro ao instrutor”</b>, que gera o arquivo de registro dele (sem senha). Você importa esse arquivo aqui e as atividades, pesos e evolução aparecem no cadastro dele. Sincronização automática entre aparelhos exigiria um servidor — aqui é honesto, sem fingir.</p>
       </div>
       <div class="chips" id="cronogramaTabs" role="group" aria-label="Presencial ou online">
@@ -1167,7 +1169,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
     <div class="row">
       <button class="btn hidden" id="btnFecharLogin">Fechar</button>
     </div>
-    <p class="note" style="margin-top:10px;text-align:center">Sem servidor, conta e dados ficam neste aparelho. A senha nunca fica escrita: só um código protegido dela.</p>
+    <p class="note" style="margin-top:10px;text-align:center">Depois de entrar uma vez, <b>seu login fica salvo neste aparelho</b> e o app abre já na sua conta. Só pede de novo se você tocar em Sair ou Trocar de conta no perfil. A senha nunca fica escrita: só um código protegido dela.</p>
   </div>
 </div>
 <!-- ===== IA K-TP FLUTUANTE + MINI CHAT: todas as paginas, telas e contas ===== -->
@@ -1438,15 +1440,28 @@ var TOPICS=[
 ];
 
 /* ============ BANCO LOCAL (salvamento automático) ============ */
-var DB_KEY="projeto_transformacao_db_v2",CRONO_KEY="projeto_transformacao_cronograma_adm",REG_KEY="projeto_transformacao_registros_alunos";
+var DB_KEY="projeto_transformacao_db_v2",CRONO_KEY="projeto_transformacao_cronograma_adm",REG_KEY="projeto_transformacao_registros_alunos",SESSION_KEY="projeto_transformacao_sessao_salva";
 function emptyDb(){return{accounts:{},users:{},session:null,settings:{voiceOn:true,selectedWeek:null},savedAt:0};}
 var db=emptyDb();
 (function loadDb(){
   var embedded=null,local=null;
   try{embedded=JSON.parse(document.getElementById("pt-data").textContent||"{}");}catch(e){}
   try{local=JSON.parse(localStorage.getItem(DB_KEY)||"null");}catch(e){}
-  if(local&&local.users&&(!embedded||!embedded.users||(local.savedAt||0)>=(embedded.savedAt||0)))db=local;
+  var usouLocal=false;
+  if(local&&local.users&&(!embedded||!embedded.users||(local.savedAt||0)>=(embedded.savedAt||0))){db=local;usouLocal=true;}
   else if(embedded&&embedded.users)db=embedded;
+  /* LOGIN SALVO: a sessao mora tambem numa chave propria e leve. Mesmo se o
+     banco inteiro (com fotos) estourar o espaco do aparelho e nao salvar, o
+     login continua salvo e o app abre ja na conta da pessoa. So volta a
+     pedir login se a pessoa tocar em Sair ou Trocar de conta. A copia
+     baixada do arquivo completo (dados embutidos novos) continua abrindo
+     no login, como sempre. */
+  if(usouLocal&&!db.session&&db.users){
+    try{
+      var sessaoSalva=localStorage.getItem(SESSION_KEY);
+      if(sessaoSalva&&db.users[sessaoSalva])db.session=sessaoSalva;
+    }catch(e){}
+  }
   if(!db.accounts)db.accounts={};if(!db.users)db.users={};if(!db.settings)db.settings={voiceOn:true};
   /* migração da versão anterior (um aluno só) */
   try{
@@ -1458,8 +1473,17 @@ var cronogramaImportado=null,registrosImportados={};
 try{cronogramaImportado=JSON.parse(localStorage.getItem(CRONO_KEY)||"null");}catch(e){}
 try{registrosImportados=JSON.parse(localStorage.getItem(REG_KEY)||"{}")||{};}catch(e){}
 var saveFlashT=null;
+function salvarSessao(){
+  /* grava a sessao ANTES do banco inteiro: ela e leve e nunca se perde,
+     mesmo com o espaco do aparelho cheio de fotos e videos */
+  try{
+    if(db.session)localStorage.setItem(SESSION_KEY,db.session);
+    else localStorage.removeItem(SESSION_KEY);
+  }catch(e){}
+}
 function persist(){
   db.savedAt=Date.now();
+  salvarSessao();
   var ok=true;
   try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){ok=false;}
   var n=$("savedNote");
@@ -1775,16 +1799,17 @@ $("btnEntrarId").addEventListener("click",function(){
 });
 $("loginSenha").addEventListener("keydown",function(e){if(e.key==="Enter")$("btnEntrarNovo").click();});
 $("loginIdInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("btnEntrarId").click();});
-function sair(){
+function sair(trocando){
   interacted=true;stopVoice();
   if(typeof closeKtpMini==="function")closeKtpMini();
   if(typeof pararTudoCameraAlarme==="function")pararTudoCameraAlarme();
   if(me())logAtividade("logout","Saiu da conta");
   db.session=null;delete db.chaveAlunos;persist();renderAll();openLogin();
-  toast("Você saiu. Seus dados continuam salvos neste aparelho.");
+  toast(trocando?"Trocar de conta: entre com a outra conta. A anterior continua salva neste aparelho.":"Você saiu. Seus dados continuam salvos neste aparelho; ao entrar de novo, o login volta a ficar salvo.");
 }
-$("btnSairSide").addEventListener("click",sair);
-$("btnSairPerfil").addEventListener("click",sair);
+$("btnSairSide").addEventListener("click",function(){sair(false);});
+$("btnSairPerfil").addEventListener("click",function(){sair(false);});
+$("btnTrocarPerfil").addEventListener("click",function(){sair(true);});
 
 /* ============ PERSONALIZAÇÃO E MENSALIDADE ============ */
 function personalizacaoTxt(u){
@@ -2948,8 +2973,139 @@ function videoCronogramaHtml(v){
     '<video class="aluno-video" controls playsinline loop preload="metadata" src="'+esc(v.url)+'"></video>'+
     '<p class="note" style="margin-top:9px">'+esc(v.pasta)+'/assets/gifs/'+esc(v.arquivo)+' · toca aqui dentro do app. Se não carregar, <a href="'+esc(v.pagina)+'" target="_blank" rel="noopener">abrir o MP4 original</a>.</p></div>';
 }
+
+/* ============ BACKUP COMPLETO PARA O REPOSITÓRIO PRIVADO (só ADM) ============
+   O repositório korvil-app/ktp é PÚBLICO: dado de aluno NUNCA vai para lá.
+   Este painel gera UM arquivo de backup com TODOS os dados e registros
+   (inscrições/fichas, objetivos, pesos, evolução, mensalidades, atividades,
+   conversas) e TODOS os arquivos anexados (fotos, vídeos, GIFs e outros
+   tipos), para o dono guardar no repositório PRIVADO de dados e importar
+   de volta quando precisar. Nenhum token fica no app: o envio ao GitHub é
+   feito pelo dono, fora do app. Senha nunca entra: só o código protegido
+   (hash com salt) que já existe, para o login continuar funcionando. */
+var backupPendente=null;
+function resumoBackup(b){
+  var usuarios=b&&b.db&&b.db.users?Object.keys(b.db.users).length:0;
+  var arquivos=b&&b.midia?Object.keys(b.midia).length:0;
+  var registros=b&&b.registrosImportados?Object.keys(b.registrosImportados).length:0;
+  return usuarios+" conta(s) neste aparelho · "+arquivos+" arquivo(s) anexado(s) · "+
+    registros+" registro(s) de aluno importado(s)"+(b&&b.cronogramaImportado?" · cronograma completo importado junto":"");
+}
+function exportarBackupCompleto(){
+  if(!isAdmOficial())return;
+  interacted=true;persist();persistCronograma();
+  toast("💾 Preparando o backup completo: dados, registros e todos os arquivos…");
+  midiaListarTudo().then(function(blobs){
+    var chaves=Object.keys(blobs),midia={};
+    return Promise.all(chaves.map(function(c){
+      return blobParaDataUrl(blobs[c]).then(function(d){if(d)midia[c]=d;});
+    })).then(function(){return midia;});
+  }).then(function(midia){
+    var copiaDb=JSON.parse(JSON.stringify(db));
+    delete copiaDb.chaveAlunos; /* chave derivada do ID ADM nunca sai no backup */
+    copiaDb.session=null;       /* sessao nao viaja: quem importa ja esta logado */
+    var backup={
+      tipo:"backup-completo-projeto-transformacao",versao:1,
+      exportadoEm:new Date().toISOString(),
+      edicao:{versao:EDITION.versao,ano:EDITION.ano},
+      aviso:"Dados de alunos: guardar SOMENTE em repositorio PRIVADO. Nunca no korvil-app/ktp, que e publico.",
+      db:copiaDb,
+      cronogramaImportado:cronogramaImportado||null,
+      registrosImportados:registrosImportados||{},
+      midia:midia
+    };
+    var texto=JSON.stringify(backup);
+    var hoje=new Date(),data=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+    downloadBlob(new Blob([texto],{type:"application/json;charset=utf-8"}),
+      "backup-completo-projeto-transformacao-"+data+".json");
+    try{localStorage.setItem("projeto_transformacao_ultimo_backup",new Date().toISOString());}catch(e){}
+    var mb=(texto.length/1048576).toFixed(1).replace(".",",");
+    var st=$("backupAdmStatus");
+    if(st)st.innerHTML="✅ Backup completo gerado ("+mb+" MB): "+esc(resumoBackup(backup))+
+      ". Guarde esse arquivo no <b>repositório privado de dados</b> — nunca no ktp público.";
+    logAtividade("backup-exportado","Exportou o backup completo para o repositório privado ("+mb+" MB)");
+    toast("💾 Backup completo baixado. Guarde no repositório PRIVADO.");
+    speak("Backup completo gerado, dono, com todos os dados, registros e arquivos dos alunos. Guarde no repositório privado de dados, nunca no repositório público do K-TP.");
+  });
+}
+function lerBackupCompleto(file){
+  if(!isAdmOficial()||!file)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var b=null;
+    try{b=JSON.parse(String(r.result||""));}catch(e){}
+    var st=$("backupAdmStatus"),btn=$("btnRestaurarBackup");
+    if(!b||b.tipo!=="backup-completo-projeto-transformacao"||!b.db||!b.db.users){
+      backupPendente=null;if(btn)btn.classList.add("hidden");
+      if(st)st.innerHTML='<span class="bad">⚠️ Esse arquivo não é um backup completo do app. Escolha o arquivo gerado no botão Exportar backup completo.</span>';
+      return;
+    }
+    backupPendente=b;
+    if(st)st.innerHTML="📦 Backup de "+esc(new Date(b.exportadoEm).toLocaleString("pt-BR"))+": "+esc(resumoBackup(b))+
+      ". Restaurar <b>substitui os dados deste aparelho</b> pelos do backup. Se quiser, exporte um backup do estado atual antes.";
+    if(btn)btn.classList.remove("hidden");
+  };
+  r.readAsText(file);
+}
+function restaurarBackupCompleto(){
+  if(!isAdmOficial()||!backupPendente)return;
+  var b=backupPendente;backupPendente=null;
+  var sessaoAtual=db.session,chaveAtual=db.chaveAlunos;
+  db=b.db;
+  if(!db.accounts)db.accounts={};
+  if(!db.users)db.users={};
+  if(!db.settings)db.settings={voiceOn:true};
+  /* continua logado como ADM neste aparelho; a chave dos alunos reais e a
+     deste aparelho (ela nunca viaja no backup) */
+  db.session=(sessaoAtual&&db.users[sessaoAtual])?sessaoAtual:null;
+  if(chaveAtual)db.chaveAlunos=chaveAtual;else delete db.chaveAlunos;
+  cronogramaImportado=b.cronogramaImportado||null;
+  registrosImportados=b.registrosImportados||{};
+  salvarMidiaImportada(b.midia||{}).then(function(){
+    return migrarMidiaEmbutida();
+  }).then(function(){
+    persist();persistCronograma();renderAll();
+    var btn=$("btnRestaurarBackup");if(btn)btn.classList.add("hidden");
+    var st=$("backupAdmStatus");
+    if(st)st.innerHTML="✅ Backup restaurado neste aparelho: "+esc(resumoBackup(b))+". Tudo de volta, salvo automaticamente.";
+    if(me())logAtividade("backup-restaurado","Restaurou o backup completo do repositório privado");
+    toast("✅ Backup completo restaurado: dados e arquivos de volta.");
+    speak("Backup restaurado, dono. Dados, registros e arquivos dos alunos estão de volta neste aparelho.");
+    if(me())go("cronograma",true);else openLogin();
+  });
+}
+function renderBackupAdm(){
+  var box=$("backupAdmBox");
+  if(!box)return;
+  if(!isAdmOficial()){box.innerHTML="";return;}
+  if(box.innerHTML)return;
+  var ultimo="";
+  try{ultimo=localStorage.getItem("projeto_transformacao_ultimo_backup")||"";}catch(e){}
+  box.innerHTML=
+    '<div class="warn" style="margin:12px 0">🔐 <b>Backup para o repositório — só privado.</b> '+
+    'O repositório <b>korvil-app/ktp é público</b> (é a página do app): login, inscrição, CPF, saúde, contato, pagamento, foto e vídeo de aluno <b>nunca</b> vão para lá. '+
+    'Aqui você gera <b>um arquivo de backup completo</b> com todos os dados e registros dos alunos (inscrições/fichas, objetivos, pesos, evolução, mensalidades, atividades e conversas) '+
+    'e <b>todos os arquivos anexados</b> (fotos de perfil e de peso, vídeos e GIFs das poses e qualquer outro tipo guardado no aparelho), '+
+    'para guardar no seu <b>repositório privado de dados</b>. Depois é só importar esse arquivo aqui para restaurar tudo. '+
+    'Nenhum token do GitHub fica dentro do app: quem sobe o arquivo no repositório privado é você, fora do app.</div>'+
+    '<div class="row">'+
+    '<button class="btn primary" id="btnExportarBackup">💾 Exportar backup completo (dados + arquivos)</button>'+
+    '<button class="btn" id="btnImportarBackup">📥 Importar backup completo</button>'+
+    '<button class="btn danger hidden" id="btnRestaurarBackup">♻️ Restaurar este backup agora</button>'+
+    '</div>'+
+    '<input type="file" id="backupFile" accept=".json,.txt" class="hidden" aria-label="Arquivo de backup completo">'+
+    '<p class="note" id="backupAdmStatus" style="margin-top:10px">'+
+    (ultimo?"Último backup exportado neste aparelho: "+esc(new Date(ultimo).toLocaleString("pt-BR"))+".":"Nenhum backup exportado ainda neste aparelho.")+
+    '</p>';
+  $("btnExportarBackup").addEventListener("click",exportarBackupCompleto);
+  $("btnImportarBackup").addEventListener("click",function(){interacted=true;$("backupFile").click();});
+  $("backupFile").addEventListener("change",function(){lerBackupCompleto(this.files&&this.files[0]);this.value="";});
+  $("btnRestaurarBackup").addEventListener("click",function(){interacted=true;restaurarBackupCompleto();});
+}
+
 function renderCronograma(){
   if(!isAdm())return;
+  renderBackupAdm();
   var ac=$("cronogramaArquivoCompleto");
   if(ac&&!ac.innerHTML){
     ac.innerHTML='<button class="btn" id="cronogramaDownload">⬇ Baixar arquivo completo</button><button class="btn" id="cronogramaCopy">⧉ Copiar código completo</button>';
@@ -3390,7 +3546,7 @@ function ktpAnswer(qRaw){
   if(has("iniciante","sedentario","comecando","nunca treinei"))
     return"Iniciante ou sedentário: treino fácil e progressivo, técnica primeiro, cargas leves e constância. A Fase 1, Off Season, foi feita para construir sua base sem pressa e sem lesão.";
   if(has("login","entrar no app","ja tem conta","meu id","esqueci"))
-    return"Para entrar: aluno novo cria a conta no pop-up de login com nome, e-mail e senha, e toca Entrar. Aluno já inscrito toca em Já tem conta e digita só o ID — só entra quem está com status ATIVO. Sem servidor, a conta fica neste aparelho, salva automaticamente.";
+    return"Para entrar: aluno novo cria a conta no pop-up de login com nome, e-mail e senha, e toca Entrar. Aluno já inscrito toca em Já tem conta e digita só o ID — só entra quem está com status ATIVO. Depois de entrar uma vez, o login fica salvo neste aparelho e o app abre já na sua conta, sem digitar toda vez. Só pede de novo se você tocar em Sair ou Trocar de conta no perfil.";
   if(has("baixar","arquivo completo","copiar codigo","salvar"))
     return isAdmOficial()
       ?"Tudo que você faz aqui salva automaticamente neste aparelho, sem botão de salvar. E os botões Baixar arquivo completo e Copiar código completo, no topo, no painel e nos menus da esquerda e da direita, são só seus, dono: baixam o app inteiro num arquivo só, já com seus dados dentro, para abrir sozinho no celular quando quiser."
@@ -4445,6 +4601,24 @@ function midiaGet(chave){
         req.onsuccess=function(){resolve(req.result||null);};
         req.onerror=function(){resolve(null);};
       }catch(e){resolve(null);}
+    });
+  });
+}
+function midiaListarTudo(){
+  /* todos os arquivos guardados neste aparelho, de qualquer tipo */
+  return abrirMidiaDb().then(function(dbm){
+    if(!dbm)return{};
+    return new Promise(function(resolve){
+      var saida={};
+      try{
+        var req=dbm.transaction("arquivos","readonly").objectStore("arquivos").openCursor();
+        req.onsuccess=function(){
+          var cur=req.result;
+          if(cur){saida[cur.key]=cur.value;cur.continue();}
+          else resolve(saida);
+        };
+        req.onerror=function(){resolve(saida);};
+      }catch(e){resolve(saida);}
     });
   });
 }
@@ -6660,6 +6834,9 @@ function init(){
   setTimeout(verificarAlarmes,1200);
 }
 init();
+/* ao fechar ou minimizar, garante a sessao salva para abrir ja logado */
+window.addEventListener("pagehide",salvarSessao);
+document.addEventListener("visibilitychange",function(){if(document.hidden)salvarSessao();});
 /* ganchos de verificação (não expõem dado de aluno) */
 window.__ptTest={
   sha256:sha256,editionFor:editionFor,buildCalendar:buildCalendar,
