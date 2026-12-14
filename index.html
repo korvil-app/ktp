@@ -269,7 +269,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 .coach-banner .ktp-ic{width:52px;height:52px}
 .coach-banner p{color:#e8ffff;font-size:14.5px}
 .cam-stage{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#050505;aspect-ratio:4/3;max-height:62dvh;width:100%}
-.cam-stage video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1);background:#050505}
+.cam-stage video{width:100%;height:100%;object-fit:contain;display:block;transform:scaleX(-1);background:#050505}
 .cam-guide{position:absolute;inset:4% 18%;border:2px dashed rgba(0,245,255,.75);border-radius:46% 46% 18px 18px;pointer-events:none}
 .cam-guide:before{content:"";position:absolute;left:50%;top:3%;width:24%;aspect-ratio:1;transform:translateX(-50%);border:2px dashed rgba(255,255,255,.65);border-radius:50%}
 .cam-guide:after{content:"CORPO TODO NO QUADRO";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:900;letter-spacing:.12em;color:#fff;text-shadow:0 1px 5px #000}
@@ -331,9 +331,10 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 @media(max-width:560px){.cam-stage{aspect-ratio:3/4}.game-canvas{height:205px}.alarm-card{align-items:flex-start;flex-wrap:wrap}.alarm-time{font-size:30px}.month-row{grid-template-columns:38px 1fr}.month-row strong{grid-column:2;text-align:left}}
 /* ===== quadrante holográfico de poses ===== */
 .left-feature.quad{border-color:#00ff88;background:rgba(0,255,136,.07);box-shadow:0 0 16px rgba(0,255,136,.14)}
-.quad-stage{position:relative;left:50%;transform:translateX(-50%);border:1px solid var(--acc);border-radius:18px;overflow:hidden;background:#02080a;aspect-ratio:3/4;max-height:84dvh;width:min(calc(100vw - 14px),calc(84dvh*.75),640px);margin:0;box-shadow:0 0 26px rgba(0,245,255,.18)}
-.quad-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1);background:#02080a}
-.quad-stage.quad-full{position:fixed;inset:0;left:0;transform:none;width:100dvw;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;z-index:400}
+/* quadro da camera INTEIRO, sem cortar: palco menor, fundo preto nas sobras, video em contain (zoom afastado) */
+.quad-stage{position:relative;left:50%;transform:translateX(-50%);border:1px solid var(--acc);border-radius:18px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:78dvh;width:min(calc(100vw - 14px),calc(78dvh*.75),600px);margin:0;box-shadow:0 0 26px rgba(0,245,255,.18)}
+.quad-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;transform:scaleX(-1);background:#000}
+.quad-stage.quad-full{position:fixed;inset:0;left:0;transform:none;width:100dvw!important;height:100dvh!important;max-height:none;aspect-ratio:auto!important;border:0;border-radius:0;z-index:400}
 #quadFullExit{position:absolute;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:none;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:rgba(0,0,0,.78);color:#fff;font-weight:900}
 .quad-stage.quad-full #quadFullExit{display:block}
 .quad-stage canvas.holo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -368,11 +369,11 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 .pose-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 @media(min-width:720px){.pose-grid{grid-template-columns:repeat(4,1fr)}}
 .pose-cell{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#050505}
-.pose-cell img,.pose-cell video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
+.pose-cell img,.pose-cell video{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;background:#000}
 .pose-cell .pc{padding:8px 10px;font-size:12.5px;line-height:1.45;color:var(--mut)}
 .pose-cell .pc b{color:#fff;display:block;font-size:13px}
 .pose-cell .row{margin:0 10px 10px}
-.gif360{width:min(100%,330px);aspect-ratio:3/4;object-fit:cover;display:block;margin:10px auto;border:1px solid var(--acc);border-radius:16px;background:#000;box-shadow:0 0 22px rgba(0,245,255,.2)}
+.gif360{width:min(100%,330px);aspect-ratio:3/4;object-fit:contain;display:block;margin:10px auto;border:1px solid var(--acc);border-radius:16px;background:#000;box-shadow:0 0 22px rgba(0,245,255,.2)}
 /* ===== IA K-TP flutuante: todas as paginas/telas/contas ===== */
 .left-sep{font-size:12.5px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;margin:16px 0 9px}
 #ktpFab{position:fixed;right:14px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:68px;height:68px;border-radius:50%;background:var(--ktp) center/cover no-repeat #000;border:3px solid var(--acc);box-shadow:0 0 22px rgba(0,245,255,.55),0 8px 24px rgba(0,0,0,.7);z-index:520;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:0}
@@ -750,6 +751,55 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* ===== icones premium proprios (SVG linha fina, degrade ciano/azul/prata) ===== */
+.ic-svg{width:1.18em;height:1.18em;flex:0 0 auto;vertical-align:-.22em;margin-right:.38em;
+  filter:drop-shadow(0 0 5px rgba(0,200,255,.35))}
+.btn.primary .ic-svg,.chip[aria-pressed="true"] .ic-svg,nav.quickbar button.on .ic-svg,
+.subtabs button.on .ic-svg,.tbtn.hot .ic-svg,.day-picker button[aria-pressed="true"] .ic-svg{
+  filter:brightness(.32) saturate(1.4)}
+.tool-btn .ic .ic-svg,.left-feature .ic .ic-svg,.notice .nic .ic-svg{width:24px;height:24px;margin:0}
+nav.quickbar button .qic{display:grid;place-items:center;width:30px;height:27px}
+nav.quickbar button .qic .ic-svg{width:23px;height:23px;margin:0}
+nav.bottombar button .bic{display:grid;place-items:center;width:32px;height:28px}
+nav.bottombar button .bic .ic-svg{width:24px;height:24px;margin:0}
+nav.bottombar button.on .bic .ic-svg{filter:drop-shadow(0 0 8px rgba(0,245,255,.8))}
+h2.sec .ic-svg,.card h3 .ic-svg{width:1.05em;height:1.05em}
+.micbtn .ic-svg{width:24px;height:24px;margin:0}
+.micbtn.listening{background:linear-gradient(150deg,rgba(255,68,68,.35),rgba(120,10,10,.4));border-color:rgba(255,100,100,.7)}
+.avatar .ic-svg{width:58%;height:58%;margin:0}
+.top-btn .ic-svg{width:20px;height:20px;margin:0}
+.side-close .ic-svg,.ktp-mini-head button .ic-svg{width:19px;height:19px;margin:0}
+.quad-check .st .ic-svg{width:18px;height:18px;margin:0;vertical-align:-.1em}
+.quad-hud .ic-svg,.cam-hud .ic-svg{width:14px;height:14px;margin-right:.3em}
+/* vidro escuro + borda luminosa suave nos botoes (mesmo padrao em tudo) */
+.btn,.chip,.tbtn,.side-wide,.tool-btn,.left-feature,.top-btn,.side-close,.micbtn,
+nav.quickbar button,nav.bottombar button,.quad-step,.conta-salva{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35)}
+.btn{border-color:rgba(0,200,255,.28);background:linear-gradient(160deg,rgba(0,245,255,.09),rgba(0,60,100,.14) 55%,rgba(4,12,20,.9))}
+.btn.primary{background:linear-gradient(135deg,#7df9ff,#00c8ff 45%,#0084ff);box-shadow:0 8px 24px rgba(0,183,255,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.chip,.tbtn,.side-wide{border-color:rgba(0,200,255,.22)}
+.tool-btn .ic,.left-feature .ic,.notice .nic{
+  background:linear-gradient(150deg,rgba(0,245,255,.2),rgba(0,90,160,.12));
+  border:1px solid rgba(0,220,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 14px rgba(0,183,255,.16)}
+/* indicador discreto de escuta no icone do K-TP */
+#ktpFab .ktp-fab-dot{background:#5a6b76;transition:background .25s,box-shadow .25s}
+#ktpFab.escutando .ktp-fab-dot{background:#00ff88;box-shadow:0 0 10px rgba(0,255,136,.95)}
+#ktpFab.ouvindo-voce .ktp-fab-dot{background:#00f5ff;box-shadow:0 0 16px rgba(0,245,255,1);animation:pulse .8s ease-in-out infinite}
+#ktpFab.aguardando-mic .ktp-fab-dot{background:#ffaa00;box-shadow:0 0 10px rgba(255,170,0,.8)}
+/* telinha curta da primeira permissao do microfone */
+#micPerm{position:fixed;left:10px;right:10px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:540;display:none;max-width:520px;margin:0 auto}
+#micPerm.on{display:block;animation:viewIn .3s var(--ease)}
+.mic-perm-card{display:flex;gap:12px;align-items:flex-start;border-radius:20px;padding:15px 16px;
+  border:1px solid rgba(0,220,255,.55);background:linear-gradient(160deg,rgba(8,28,42,.97),rgba(3,10,18,.97));
+  box-shadow:0 22px 54px rgba(0,0,0,.85),0 0 34px rgba(0,183,255,.3)}
+.mic-perm-card .ktp-ic{width:52px;height:52px}
+.mic-perm-card>div>b{display:block;font-size:15.5px;color:#fff;margin-bottom:3px}
+.mic-perm-card p{font-size:13px;color:#b9d2df;line-height:1.5}
+.mic-perm-card .row{margin-top:11px}
+.mic-perm-card .btn{min-height:46px;flex:1}
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#050b14">
@@ -761,6 +811,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8fbff"/><stop offset=".45" stop-color="#00e5ff"/><stop offset=".78" stop-color="#0084ff"/><stop offset="1" stop-color="#c7d6e2"/></linearGradient></defs><symbol id="ic-home" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 4v16h16"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 15l4-5 3 3 5-7"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M15 6h4v4"/></symbol><symbol id="ic-scale" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4v13M7 20h10M12 7H5m7 0h7"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 7l-2.5 6a3.6 3.6 0 0 0 5 0L5 7zm14 0l-2.5 6a3.6 3.6 0 0 0 5 0L19 7z"/><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="4" r="1.4"/></symbol><symbol id="ic-target" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="url(#icGrad)"/></symbol><symbol id="ic-file" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l4 4v14H7z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14 3v4h4M10 12h5m-5 4h5"/></symbol><symbol id="ic-card" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="3" y="6" width="18" height="13" rx="2.5"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h4"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="4" y="6" width="16" height="15" rx="2.5"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 11h16M8 3v5m8-5v5"/><circle cx="8.5" cy="15" r="1.1" fill="url(#icGrad)"/><circle cx="12" cy="15" r="1.1" fill="url(#icGrad)"/><circle cx="15.5" cy="15" r="1.1" fill="url(#icGrad)"/></symbol><symbol id="ic-pin" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 4h6l-1 6 3 3H7l3-3z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 13v8"/></symbol><symbol id="ic-game" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.4 0-2.6-.6-3.5-1.6h-3C9.6 17.4 8.4 18 7 18c-2.8 0-5-2.2-5-5a5 5 0 0 1 5-5z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 11v4M6 13h4"/><circle cx="16" cy="11.5" r="1" fill="url(#icGrad)"/><circle cx="18.2" cy="14" r="1" fill="url(#icGrad)"/></symbol><symbol id="ic-alarm" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="13" r="7.5"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l3 2M5 3L3 5.5M19 3l2 2.5"/></symbol><symbol id="ic-pose" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="4.6" r="2.2"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 7v5M5 9.5c2.4 1 4.6 1.4 7 1.4s4.6-.4 7-1.4M12 12l-3.2 8M12 12l3.2 8"/></symbol><symbol id="ic-bell" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 3H4.4z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol><symbol id="ic-menu" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="9" y="3" width="6" height="11" rx="3"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol><symbol id="ic-user" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="8" r="4"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4.5 20.5c1.6-3.4 4.3-5 7.5-5s5.9 1.6 7.5 5"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4a1 1 0 0 1 1-1h13v16H6a1 1 0 0 0-1 1z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 19a1 1 0 0 1 1-1h13"/></symbol><symbol id="ic-calc" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="3" width="12" height="18" rx="2"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 7h6"/><circle cx="9" cy="12" r="1" fill="url(#icGrad)"/><circle cx="12" cy="12" r="1" fill="url(#icGrad)"/><circle cx="15" cy="12" r="1" fill="url(#icGrad)"/><circle cx="9" cy="16" r="1" fill="url(#icGrad)"/><circle cx="12" cy="16" r="1" fill="url(#icGrad)"/><circle cx="15" cy="16" r="1" fill="url(#icGrad)"/></symbol><symbol id="ic-edit" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14.5 6.5l3 3"/></symbol><symbol id="ic-ticket" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14 7v2m0 3v2m0 3v1"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2"/></symbol><symbol id="ic-location" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="10" r="2.6"/></symbol><symbol id="ic-send" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M21 3L10 14M21 3l-7 18-3.5-7.5L3 10z"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 20h15"/></symbol><symbol id="ic-upload" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 20h15"/></symbol><symbol id="ic-crown" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 18h16M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9z"/></symbol><symbol id="ic-volume" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3.5L13 19V5L7.5 10z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></symbol><symbol id="ic-volume-off" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3.5L13 19V5L7.5 10z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M16.5 10l5 5m0-5l-5 5"/></symbol><symbol id="ic-stop" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 5.5v13l11-6.5z"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="13.5" r="3.6"/></symbol><symbol id="ic-film" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="4" y="5" width="16" height="14" rx="2.5"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 5v14M16 5v14M4 10h4m-4 4h4m8-4h4m-4 4h4"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5.5"/></symbol><symbol id="ic-alert" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4L2.8 20h18.4z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="url(#icGrad)"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="11" width="12" height="9" rx="2"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 11V8a3 3 0 0 1 6 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="url(#icGrad)"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></symbol><symbol id="ic-clipboard" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="5" width="12" height="16" rx="2"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9.5 5a2.5 2.5 0 0 1 5 0M9.5 12h5m-5 4h5"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 13.5h5"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol><symbol id="ic-dumbbell" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/></symbol><symbol id="ic-flame" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.6 2.2-5 .4 1.2 1.1 2 2 2.4C11 8 11.4 5.4 12 3z"/></symbol><symbol id="ic-expand" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="7" y="3" width="10" height="18" rx="2.5"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M11 18h2"/></symbol><symbol id="ic-trash" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6m4-6v6"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7a1 1 0 0 1 1-1h4l2 2.5h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></symbol><symbol id="ic-spark" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol><symbol id="ic-leaf" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 11 10 5 20 4c-.5 10-5.5 15-13 15"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 19c2-5 5.5-8.5 10-10.5"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 4h8v5a4 4 0 0 1-8 0z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 5.5H5a3 3 0 0 0 3.2 3M16 5.5h3a3 3 0 0 1-3.2 3M12 13v4M8.5 20h7M10 17h4l.7 3H9.3z"/></symbol><symbol id="ic-gift" viewBox="0 0 24 24"><rect fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="4" y="10" width="16" height="4"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 14v6h12v-6M12 10v10M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></symbol><symbol id="ic-droplet" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol><symbol id="ic-box" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 8l8 4 8-4M12 12v8"/></symbol><symbol id="ic-recycle" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 19a6 6 0 0 1-1-11M17 5a6 6 0 0 1 1 11"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 4v4h4M18 20v-4h-4"/></symbol><symbol id="ic-ban" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12"/></symbol><symbol id="ic-run" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="15" cy="4.8" r="2"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M13 8l-3 4 3 3 1 6M10 12l-4 2M13 15l-4 1-2 5M13 8l4 2 3-1"/></symbol><symbol id="ic-activity" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-6 4 12L16 12h5"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4l2.3 4.9 5.2.7-3.8 3.6 1 5.3L12 15.9l-4.7 2.6 1-5.3L4.5 9.6l5.2-.7z"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M13 3L5 13.5h5L9.5 21 19 10h-5.5z"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="6.5"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M16 16l5 5"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 4h9l4 4v12H6z"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5h6V4M9 20v-6h6v6"/></symbol><symbol id="ic-dot-green" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#00e676"/><circle cx="9.5" cy="9.5" r="2.2" fill="#c9ffe4"/></symbol><symbol id="ic-dot-amber" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ffaa00"/><circle cx="9.5" cy="9.5" r="2.2" fill="#ffe9bd"/></symbol><symbol id="ic-dot-red" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ff4444"/><circle cx="9.5" cy="9.5" r="2.2" fill="#ffd2d2"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 21V4"/><path fill="none" stroke="url(#icGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 5c3-2 6 2 12 0v8c-6 2-9-2-12 0"/></symbol></svg>
 <header class="top">
   <button class="top-btn" id="btnLeft" aria-label="Abrir menu da esquerda" aria-expanded="false">☰<span class="lbl">Menu</span></button>
   <button class="top-btn" id="btnKtpTop" aria-label="Falar com o K-TP Instrutor"><span class="ktp-ic" aria-hidden="true"></span><span class="lbl">K-TP Instrutor</span></button>
@@ -1311,7 +1362,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 
     <section class="view" id="view-quadrante" aria-label="Quadrante holográfico de poses do corpo todo">
       <div class="panel-head"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button><h2 class="sec">🧍 Quadrante Holográfico — Poses</h2></div>
-      <p class="sub">O <b>vídeo de evolução da fase</b>, nas 4 posições de fisiculturismo: <b>frente, lado esquerdo, costas e lado direito</b>, corpo todo da cabeça aos pés. Eu reconheço os <b>pontos do seu corpo</b> e o quadrante holográfico se ajusta ao <b>seu tamanho</b> — alto, baixo, largo ou fino, o encaixe é nas suas proporções. <b>Verde: certo. Vermelho: ajustar.</b> Quando encaixar tudo, eu falo para ficar parado <b>5 segundos</b>, salvo <b>foto e vídeo</b> da pose e chamo a próxima, girando igual ao exemplo. No fim, monto o <b>GIF 360</b> com as 4 poses.</p>
+      <p class="sub">O <b>vídeo de evolução da fase</b>, nas 4 posições de fisiculturismo: <b>frente, lado esquerdo, costas e lado direito</b>, corpo todo da cabeça aos pés. Eu reconheço os <b>pontos do seu corpo</b> e o quadrante holográfico se ajusta ao <b>seu tamanho e à sua largura</b> — alto, baixo, largo ou fino, o encaixe é nas suas proporções, <b>sem precisar ficar muito longe da câmera</b> e sem cobrança de perfeição. <b>Verde: certo. Vermelho: ajustar.</b> Quando encaixar tudo, eu falo para ficar parado <b>5 segundos</b>, salvo <b>foto e vídeo</b> da pose e chamo a próxima, girando igual ao exemplo. No fim, monto o <b>GIF 360</b> com as 4 poses.</p>
       <div class="coach-banner"><span class="ktp-ic" aria-hidden="true"></span><p id="quadCoach">Um vídeo por fase, só um: Off Season, Bulking, Maintenance e Cutting. Não se preocupe: <b>não precisa compartilhar</b> — é só para avaliação da sua evolução pelos profissionais. Sem o vídeo da fase, você não continua para a próxima.</p></div>
 
       <div class="card">
@@ -1322,20 +1373,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 
       <div class="card">
         <h3>📷 Câmera frontal e quadrante</h3>
-        <p>Afaste o celular até aparecer <b>cabeça, tronco, pernas e pés</b>, com luz de frente e chão livre. O quadrante se <b>molda às suas medidas</b> reconhecidas na câmera — altura, largura dos ombros e do quadril, tronco e pernas de cada pessoa — não é um molde fixo. A câmera fica grande e visível enquanto você se enquadra; toque em <b>Câmera grande</b> para ela tomar a tela toda.</p>
+        <p><b>Não precisa ficar muito longe:</b> a tela mostra o <b>quadro inteiro da câmera, sem cortar</b> cabeça, pés nem lados, com o campo mais aberto que o aparelho permite — efeito de zoom afastado para pegar o corpo inteiro de perto. Chegue só até aparecer <b>cabeça, tronco, pernas e pés</b>, com luz de frente e chão livre; eu vou falando e mostrando na tela se é para <b>chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar/levantar o celular</b>. O quadrante se <b>molda às suas medidas</b> — altura, largura dos ombros e do quadril, tronco, pernas e braços de cada pessoa — não é um molde fixo nem um corpo padrão. Toque em <b>Câmera grande</b> para ela tomar a tela toda, ainda sem cortar o quadro.</p>
         <div class="quad-pose-steps" id="quadSteps" aria-label="As quatro poses"></div>
         <div class="quad-stage" id="quadStage">
           <video id="quadVideo" autoplay muted playsinline aria-label="Câmera frontal do quadrante holográfico"></video>
           <canvas class="holo" id="quadCanvas" aria-hidden="true"></canvas>
-          <div class="quad-hud"><span id="quadCamStatus">Câmera desligada</span><span id="quadScore">Encaixe: –</span><span id="quadMicStatus">🎙️ Escuta KTP pronta ao ligar a câmera</span></div>
+          <div class="quad-hud"><span id="quadCamStatus">Câmera desligada</span><span id="quadScore">Encaixe: –</span><span id="quadMicStatus">🎙️ Escuta KTP automática em todas as telas</span></div>
           <div class="quad-count" id="quadCount" aria-live="polite"><b id="quadCountNum">5</b></div>
-          <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em ligar a câmera frontal</b><br>O navegador vai pedir permissão. Eu reconheço os pontos do corpo aqui no aparelho, moldo o quadrante ao seu tamanho e guio cada pose falando.</div></div>
+          <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em ligar a câmera frontal</b><br>O navegador vai pedir permissão. Mostro o quadro inteiro sem cortar, reconheço os pontos do corpo aqui no aparelho sem você precisar ficar longe, moldo o quadrante ao seu tamanho e largura e guio a distância e cada pose falando.</div></div>
           <button id="quadFullExit" aria-label="Sair da câmera grande">✕ Sair da câmera grande</button>
         </div>
         <div class="command-box" aria-live="polite">
           <small id="quadPoseTag">K-TP ORIENTA A POSE</small>
           <b id="quadPoseNome">Pronto para começar</b>
-          <p id="quadPoseDica">Ligue a câmera e toque em começar. Eu ensino pose por pose, em voz, e só registro quando o encaixe ficar verde.</p>
+          <p id="quadPoseDica">Ligue a câmera e toque em começar. Não precisa ficar longe: eu oriento a distância até o corpo inteiro aparecer e registro quando o encaixe ficar bom, sem cobrar perfeição.</p>
           <div class="progress" aria-hidden="true"><i id="quadProgresso"></i></div>
         </div>
         <div class="quad-checks" id="quadChecks"></div>
@@ -1354,7 +1405,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
           <button class="btn hidden" id="quadVoltar">↩ Refazer pose anterior</button>
           <button class="btn danger hidden" id="quadCancel">⏹ Cancelar</button>
         </div>
-        <p class="note" style="margin-top:11px">Com a câmera aberta, o microfone fica <b>sempre ouvindo nesta tela</b>: fale <b>“KTP”</b> que eu bipo, fico ativo ouvindo, espero você terminar, aguardo uns segundos e respondo sem você sair daqui. O reconhecimento dos pontos roda <b>neste aparelho</b>. Foto, vídeo e GIF ficam salvos automaticamente na sua conta neste aparelho, para avaliação da evolução — nada é publicado. Para o instrutor ver de outro celular, use <b>Enviar meu registro ao instrutor</b>.</p>
+        <p class="note" style="margin-top:11px">O microfone do K-TP fica <b>sempre automático, em todas as telas</b> (depois da primeira permissão): fale <b>“KTP”</b> que eu bipo, fico ativo ouvindo, espero você terminar, aguardo uns segundos e respondo falando e escrevendo no mini chat, sem você sair daqui e sem parar a câmera. O reconhecimento dos pontos roda <b>neste aparelho</b>. Foto, vídeo e GIF ficam salvos automaticamente na sua conta neste aparelho, para avaliação da evolução — nada é publicado. Para o instrutor ver de outro celular, use <b>Enviar meu registro ao instrutor</b>.</p>
       </div>
 
       <div class="card hidden" id="quadResult"></div>
@@ -1612,7 +1663,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 <section id="ktpMini" role="dialog" aria-label="Mini tela do chat do K-TP Instrutor">
   <div class="ktp-mini-head">
     <span class="ktp-ic" aria-hidden="true"></span>
-    <div class="grow"><b>K-TP Instrutor</b><span>Pergunte por voz ou texto — respondo falando e escrevendo. Segure e arraste o ícone para mover.</span></div>
+    <div class="grow"><b>K-TP Instrutor</b><span>Fale “KTP” em qualquer tela que eu escuto e respondo falando e escrevendo aqui. Segure e arraste o ícone para mover.</span></div>
     <button id="ktpMiniExpand" aria-label="Abrir a tela cheia do chat do K-TP" title="Tela cheia do chat">⛶</button>
     <button id="ktpMiniClose" aria-label="Fechar a mini tela do chat">✕</button>
   </div>
@@ -1630,6 +1681,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
     </div>
   </div>
 </section>
+
+<div id="micPerm" role="dialog" aria-label="Permitir o microfone do K-TP">
+  <div class="mic-perm-card"><span class="ktp-ic" aria-hidden="true"></span>
+    <div style="flex:1;min-width:0"><b>Fale “KTP” e eu escuto você</b>
+    <p>Só na <b>primeiríssima vez</b> o navegador pede para tocar em <b>Permitir</b>. Depois disso, o microfone liga <b>sozinho ao abrir o app</b>, em todas as telas, sem botão: é só falar <b>KTP</b> (sem traço) que eu bipo, escuto e respondo falando e escrevendo.</p>
+    <div class="row"><button class="btn primary" id="micPermSim">🎙️ Permitir microfone</button>
+    <button class="btn" id="micPermNao">Agora não</button></div></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script id="pt-data" type="application/json">{}</script>
 <script>
@@ -2206,7 +2266,7 @@ var SECTION_INTRO={
  jogo:"Jogo K-TP, fitness run com câmera do corpo todo. Ligue a câmera, afaste até aparecer cabeça, tronco, pernas e pés, e siga meus comandos: correr no lugar, pular, agachar, desviar e socar. Eu ensino, conto, motivo pelo seu objetivo e salvo tudo na sua evolução.",
  despertador:"Despertador K-TP. Programe horário, dias, exercício e repetições. Na hora eu toco, chamo você pelo nome e só desligo quando cumprir o exercício com o corpo todo na câmera. Tudo fica registrado na evolução.",
  evolucao:"Sua evolução completa, do dia da inscrição em diante, janeiro a dezembro de cada ano: peso, jogo, despertador, missão e atividades. Se sair e voltar outro mês, o histórico continua na sua conta.",
- quadrante:"Quadrante holográfico de poses, o vídeo de evolução da fase. Câmera frontal, corpo todo da cabeça aos pés: eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho. Frente, lado esquerdo, costas e lado direito, cada parte verde quando certa e vermelha quando fora do lugar. Quando encaixar, fique parado cinco segundos que eu salvo foto e vídeo e chamo a próxima pose. No fim monto o GIF trezentos e sessenta. Um vídeo por fase, só avaliação, sem precisar compartilhar.",
+ quadrante:"Quadrante holográfico de poses, o vídeo de evolução da fase. Câmera frontal com o quadro inteiro na tela, sem cortar, e sem precisar ficar muito longe: eu oriento a distância falando, reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, sem cobrar perfeição. Frente, lado esquerdo, costas e lado direito, cada parte verde quando certa e vermelha quando fora do lugar. Quando encaixar, fique parado cinco segundos que eu salvo foto e vídeo e chamo a próxima pose. No fim monto o GIF trezentos e sessenta. Um vídeo por fase, só avaliação, sem precisar compartilhar.",
  avisos:"Avisos dos alunos para você, dono: perguntas, evolução, jogo, despertador, peso, missão e tudo que eles ficam mexendo no app. Eu marco o que merece atenção."
 };
 var currentView="painel";
@@ -4683,7 +4743,7 @@ function ktpAnswer(qRaw){
   }
   if(has("quadrante","pose","poses","video da fase","gif 360","fisiculturismo","panturrilha","biceps")){
     var stQ=u?statusPosesFase(u):null;
-    return "O Quadrante Holográfico fica no menu da esquerda e é onde você faz o vídeo de evolução da fase: câmera frontal, corpo todo da cabeça aos pés, nas quatro poses de fisiculturismo — frente com mãos na cintura, cotovelos abertos e peito aberto; lado esquerdo com uma perna na frente, a outra atrás na ponta do pé mostrando a panturrilha, um braço flexionado mostrando o bíceps e a outra mão na barriga; costas com mãos na cintura e cotovelos abertos; e lado direito, espelho. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho: cada parte verde está certa, vermelha precisa ajustar, e eu falo o que mexer. Quando encaixar tudo, fique parado cinco segundos que eu salvo foto e vídeo e chamo a próxima pose; no fim monto o GIF trezentos e sessenta girando. Um vídeo por fase, só um, entre o começo e o fim dela — quem entra no meio faz já na fase em que entrou. Não se preocupe: não precisa compartilhar, é só avaliação da evolução pelos profissionais. Sem o vídeo da fase, não continua para a próxima. "+(stQ?resumoPosesTxt(u):"Entre na sua conta para eu cobrar a sua fase.");
+    return "O Quadrante Holográfico fica no menu da esquerda e é onde você faz o vídeo de evolução da fase: câmera frontal mostrando o quadro inteiro sem cortar, sem precisar ficar muito longe — eu falo se é para chegar um pouco para trás, poder chegar mais perto, centralizar ou abaixar e levantar o celular — corpo todo da cabeça aos pés, nas quatro poses de fisiculturismo — frente com mãos na cintura, cotovelos abertos e peito aberto; lado esquerdo com uma perna na frente, a outra atrás na ponta do pé mostrando a panturrilha, um braço flexionado mostrando o bíceps e a outra mão na barriga; costas com mãos na cintura e cotovelos abertos; e lado direito, espelho. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho e à sua largura, com tolerância para cada corpo: verde está bom, vermelho é só o que está bem fora, e eu falo só o que falta, sem cobrar perfeição. Quando encaixar tudo, fique parado cinco segundos que eu salvo foto e vídeo e chamo a próxima pose; no fim monto o GIF trezentos e sessenta girando. Um vídeo por fase, só um, entre o começo e o fim dela — quem entra no meio faz já na fase em que entrou. Não se preocupe: não precisa compartilhar, é só avaliação da evolução pelos profissionais. Sem o vídeo da fase, não continua para a próxima. "+(stQ?resumoPosesTxt(u):"Entre na sua conta para eu cobrar a sua fase.");
   }
   if(has("jogo ktp","jogo k-tp","fitness run","jogar","corrida do jogo","camera do corpo","câmera do corpo")){
     var coachJ=coachDoAluno(u),recJ=(u&&u.treino&&u.treino.recordes)||{};
@@ -4860,6 +4920,14 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR)$("micNote").textContent="🎤 Este navegador não tem reconhecimento de voz — sem problema: escreva sua pergunta que eu respondo escrevendo e falando do mesmo jeito. (No Chrome do celular o microfone costuma funcionar.)";
 function ouvirKtp(btn,note){
   interacted=true;
+  if(typeof quad!=="undefined"&&quad.escuta&&
+     (quad.escuta.rec||(quad.escuta.ligada&&quad.escuta.permissao==="concedida"))){
+    iniciarEscutaKtp();ativarEscutaKtp("");return; /* escuta automatica ja esta ouvindo */
+  }
+  if(typeof quad!=="undefined"&&quad.escuta&&quad.escuta.ligada&&
+     typeof pedirPermissaoMic==="function"&&quad.escuta.permissao!=="concedida"){
+    pedirPermissaoMic();return;
+  }
   if(!SR){toast("Microfone não disponível neste navegador — escreva para o K-TP.");speak("Este navegador não tem microfone para mim. Escreva sua pergunta que eu respondo escrevendo e falando.");return;}
   if(!me()){closeKtpMini();openLogin();toast("Entre na sua conta para conversar com o K-TP.");return;}
   stopVoice();
@@ -5587,8 +5655,11 @@ function avaliarPose(poseId,lm){
   var itens=[];
   function item(parte,label,ok,dica){itens.push({parte:parte,label:label,ok:!!ok,dica:dica||""});}
   if(!lm||lm.length<33){
-    item("enquadramento","Corpo todo no quadro",false,"Entre no quadro até eu reconhecer cabeça, tronco, pernas e pés.");
-    return finalizarAvaliacao(itens,null);
+    var dicaSem="Entre no quadro, de frente para a câmera, até eu reconhecer cabeça, tronco, pernas e pés. Não precisa ficar longe: chega só até o corpo inteiro aparecer, com luz de frente.";
+    item("enquadramento","Corpo todo no quadro",false,dicaSem);
+    var semCorpo=finalizarAvaliacao(itens,null);
+    semCorpo.quadro={ok:false,codigo:"nao-vejo",dica:dicaSem,altura:0,centroX:.5,topoY:0,baseY:1};
+    return semCorpo;
   }
   /* espelho da câmera frontal: x invertido para casar com a tela;
      os nomes esquerdo/direito continuam sendo os do corpo da pessoa */
@@ -5603,18 +5674,33 @@ function avaliarPose(poseId,lm){
   var altura=Math.max(.1,tornozeloY-nariz.y);
   var largOmbro=Math.abs(oE.x-oD.x),largQuadril=Math.abs(qE.x-qD.x);
   var visMin=Math.min(oE.v,oD.v,qE.v,qD.v,tE.v,tD.v);
-  var medidas={altura:altura,tronco:tronco,largOmbro:largOmbro,centroX:quadrilMeio.x,
-    topoY:nariz.y,baseY:tornozeloY};
+  var medidas={altura:altura,tronco:tronco,largOmbro:largOmbro,largQuadril:largQuadril,
+    centroX:quadrilMeio.x,topoY:nariz.y,baseY:tornozeloY};
 
-  /* enquadramento do corpo todo, no tamanho da pessoa */
-  var dicaQuadro="";
-  if(visMin<.4)dicaQuadro="Não estou enxergando o corpo todo: afaste até aparecer cabeça, tronco, pernas e pés, com luz de frente.";
-  else if(nariz.y<.015)dicaQuadro="A cabeça está cortada no topo: afaste um pouco a câmera.";
-  else if(tornozeloY>.985)dicaQuadro="Os pés estão cortados embaixo: afaste um pouco a câmera.";
-  else if(altura<.5)dicaQuadro="Você está longe: chegue mais perto até o corpo todo encher o quadro, da cabeça aos pés.";
-  else if(altura>.97)dicaQuadro="Você está perto demais: afaste até sobrar um respiro acima da cabeça e abaixo dos pés.";
-  else if(quadrilMeio.x<.3||quadrilMeio.x>.7)dicaQuadro="Venha para o centro do quadrante.";
+  /* Enquadramento do corpo todo SEM exigir distancia fixa nem corpo
+     padrao: aceita cabeca/pes perto das bordas e qualquer largura.
+     So orienta a distancia quando algo realmente sai do quadro. */
+  var xsQuadro=[nariz.x,oE.x,oD.x,cE.x,cD.x,qE.x,qD.x,tE.x,tD.x];
+  var minXQuadro=Math.min.apply(null,xsQuadro),maxXQuadro=Math.max.apply(null,xsQuadro);
+  var codigoQuadro="ok",dicaQuadro="";
+  if(visMin<.25){codigoQuadro="nao-vejo";
+    dicaQuadro="Ainda não estou enxergando o corpo todo. Chega um pouco para trás, com luz de frente, até aparecer cabeça, tronco, pernas e pés — só o necessário, sem ir longe.";}
+  else if((quadrilMeio.x<.18||quadrilMeio.x>.82)&&altura<=1.0){codigoQuadro="centro";
+    dicaQuadro="Centraliza no meio do quadrante, o corpo inteiro dentro do quadro.";}
+  else if((nariz.y<.005&&tornozeloY>.93)||altura>1.0||minXQuadro<-.05||maxXQuadro>1.05){
+    codigoQuadro="tras";
+    dicaQuadro="Chega um pouco para trás, só um passo, até caber o corpo inteiro: cabeça, pés e cotovelos dentro do quadro.";}
+  else if(nariz.y<.01&&tornozeloY<.9){codigoQuadro="levanta-celular";
+    dicaQuadro="A cabeça está encostando no topo e sobra espaço embaixo: levanta um pouco o celular ou inclina ele para cima, sem precisar ir para trás.";}
+  else if(tornozeloY>.995&&nariz.y>.1){codigoQuadro="abaixa-celular";
+    dicaQuadro="Os pés estão encostando embaixo e sobra espaço em cima: abaixa um pouco o celular ou inclina ele para baixo, sem precisar ir para trás.";}
+  else if(altura<.4){codigoQuadro="perto";
+    dicaQuadro="Pode chegar mais perto, o corpo está pequeno no quadro. Chega até a cabeça e os pés encherem bem a tela.";}
+  else if(quadrilMeio.x<.2||quadrilMeio.x>.8){codigoQuadro="centro";
+    dicaQuadro="Centraliza no meio do quadrante, o corpo inteiro dentro do quadro.";}
   item("enquadramento","Corpo todo enquadrado, cabeça aos pés",!dicaQuadro,dicaQuadro);
+  var quadro={ok:!dicaQuadro,codigo:codigoQuadro,dica:dicaQuadro,altura:altura,
+    centroX:quadrilMeio.x,topoY:nariz.y,baseY:tornozeloY,largOmbro:largOmbro,largQuadril:largQuadril};
 
   var deLado=(poseId==="lado-esquerdo"||poseId==="lado-direito");
   if(!deLado){
@@ -5626,30 +5712,30 @@ function avaliarPose(poseId,lm){
       costas?!narizAFrente:!narizAtras,
       costas?"Vire de costas para a câmera, mostrando as costas inteiras.":"Vire de frente para a câmera.");
     item("cabeca","Cabeça alta e centrada",
-      Math.abs(nariz.x-ombroMeio.x)<.45*Math.max(largOmbro,.08)&&nariz.y<ombroMeio.y-.25*tronco,
+      Math.abs(nariz.x-ombroMeio.x)<.7*Math.max(largOmbro,.1)&&nariz.y<ombroMeio.y-.14*tronco,
       "Cabeça alta, olhando para a câmera, centrada sobre os ombros.");
     item("tronco",costas?"Costas abertas e tronco firme":"Peito aberto e tronco firme",
-      largOmbro>.55*tronco&&Math.abs(ombroMeio.x-quadrilMeio.x)<.35*Math.max(largOmbro,.08),
+      largOmbro>.36*tronco&&Math.abs(ombroMeio.x-quadrilMeio.x)<.55*Math.max(largOmbro,.1),
       costas?"Abra as costas: ombros para trás, tronco firme e reto.":"Peito aberto, ombros para trás e tronco firme e reto.");
     [["bracoEsquerdo",oE,cE,pE,qE,"esquerdo"],["bracoDireito",oD,cD,pD,qD,"direito"]].forEach(function(lado){
       var parte=lado[0],ombro=lado[1],cotovelo=lado[2],pulso=lado[3],quadril=lado[4],nome=lado[5];
       item(parte,"Mão "+nome+" na cintura",
-        distQuad(pulso,quadril)<.62*tronco&&pulso.y>quadrilMeio.y-.55*tronco&&pulso.y<quadrilMeio.y+.45*tronco,
+        distQuad(pulso,quadril)<.9*tronco&&pulso.y>quadrilMeio.y-.8*tronco&&pulso.y<quadrilMeio.y+.65*tronco,
         "Coloque a mão "+nome+" na cintura, firme no quadril.");
       item(parte,"Cotovelo "+nome+" aberto",
-        Math.abs(cotovelo.x-ombroMeio.x)>Math.abs(ombro.x-ombroMeio.x)*1.02&&
-        cotovelo.y>ombroMeio.y+.1*tronco&&cotovelo.y<quadrilMeio.y+.25*tronco,
+        Math.abs(cotovelo.x-ombroMeio.x)>Math.abs(ombro.x-ombroMeio.x)*.75&&
+        cotovelo.y>ombroMeio.y+.02*tronco&&cotovelo.y<quadrilMeio.y+.5*tronco,
         "Abra o cotovelo "+nome+" para fora, longe do corpo, mostrando o braço.");
     });
     var sepTornozelo=Math.abs(tE.x-tD.x);
     [["pernaEsquerda",qE,jE,tE,"esquerda"],["pernaDireita",qD,jD,tD,"direita"]].forEach(function(lado){
       var parte=lado[0],quadril=lado[1],joelho=lado[2],tornozelo=lado[3],nome=lado[4];
       item(parte,"Perna "+nome+" afastada e firme",
-        sepTornozelo>.8*largQuadril&&sepTornozelo>.32*largOmbro&&
-        Math.abs(tornozelo.x-quadrilMeio.x)>.35*largQuadril,
+        sepTornozelo>.5*largQuadril&&sepTornozelo>.2*largOmbro&&
+        Math.abs(tornozelo.x-quadrilMeio.x)>.2*largQuadril,
         "Afaste a perna "+nome+", firme, na largura dos ombros ou um pouco mais.");
       item(parte,"Joelho "+nome+" firme, perna esticada",
-        anguloQuad(quadril,joelho,tornozelo)>142,
+        anguloQuad(quadril,joelho,tornozelo)>126,
         "Estique a perna "+nome+", joelho firme, sem dobrar.");
     });
   }else{
@@ -5658,16 +5744,16 @@ function avaliarPose(poseId,lm){
     var querEsquerdo=(poseId==="lado-esquerdo");
     var ombroPerto=querEsquerdo?oE:oD,ombroLonge=querEsquerdo?oD:oE;
     item("tronco","De lado para a câmera (perfil)",
-      largOmbro<.58*tronco,
+      largOmbro<.8*tronco,
       "Gire o corpo de lado, perfil para a câmera, sem mostrar o peito de frente.");
     item("tronco",querEsquerdo?"Lado esquerdo virado para a câmera":"Lado direito virado para a câmera",
-      ombroPerto.v>=ombroLonge.v-.08&&ombroPerto.z<=ombroLonge.z+.04,
+      ombroPerto.v>=ombroLonge.v-.2&&ombroPerto.z<=ombroLonge.z+.09,
       querEsquerdo?"Esse é o outro lado: gire até mostrar o lado esquerdo.":"Esse é o outro lado: gire até mostrar o lado direito.");
     item("cabeca","Cabeça alta, olhando para frente",
-      nariz.y<ombroMeio.y-.25*tronco,
+      nariz.y<ombroMeio.y-.14*tronco,
       "Cabeça alta, queixo firme, olhando para frente.");
     item("tronco","Tronco firme e reto de lado",
-      Math.abs(ombroMeio.x-quadrilMeio.x)<.5*tronco,
+      Math.abs(ombroMeio.x-quadrilMeio.x)<.68*tronco,
       "Tronco firme e reto, sem inclinar para frente nem para trás.");
     /* direção para onde a pessoa olha (na tela espelhada) */
     var frente=Math.sign(nariz.x-quadrilMeio.x)||Math.sign(((peE.x-tE.x)+(peD.x-tD.x)))||1;
@@ -5678,9 +5764,9 @@ function avaliarPose(poseId,lm){
     ];
     bracos.forEach(function(b){
       b.angulo=anguloQuad(b.ombro,b.cotovelo,b.pulso);
-      b.flexionado=b.angulo<78&&b.pulso.y<ombroMeio.y+.5*tronco&&b.cotovelo.y>ombroMeio.y;
-      b.naBarriga=distQuad(b.pulso,quadrilMeio)<.85*tronco&&
-        b.pulso.y>quadrilMeio.y-.75*tronco&&b.pulso.y<quadrilMeio.y+.4*tronco&&b.angulo>55;
+      b.flexionado=b.angulo<98&&b.pulso.y<ombroMeio.y+.68*tronco&&b.cotovelo.y>ombroMeio.y-.1*tronco;
+      b.naBarriga=distQuad(b.pulso,quadrilMeio)<1.1*tronco&&
+        b.pulso.y>quadrilMeio.y-.95*tronco&&b.pulso.y<quadrilMeio.y+.6*tronco&&b.angulo>38;
     });
     var bracoBiceps=bracos[0].flexionado?bracos[0]:(bracos[1].flexionado?bracos[1]:null);
     var bracoBarriga=null;
@@ -5707,32 +5793,38 @@ function avaliarPose(poseId,lm){
     var pernaTras=pernaFrente===pernas[0]?pernas[1]:pernas[0];
     var sepPernas=Math.abs(tE.x-tD.x);
     item(pernaFrente.parte,"Uma perna na frente, firme",
-      pernaFrente.avanco>.12*tronco&&sepPernas>.42*tronco&&
-      anguloQuad(pernaFrente.quadril,pernaFrente.joelho,pernaFrente.tornozelo)>140,
+      pernaFrente.avanco>.06*tronco&&sepPernas>.26*tronco&&
+      anguloQuad(pernaFrente.quadril,pernaFrente.joelho,pernaFrente.tornozelo)>126,
       "Coloque uma perna na frente, firme e esticada, como no exemplo.");
     item(pernaTras.parte,"Outra perna atrás, mostrando a panturrilha",
-      pernaTras.avanco<-.12*tronco&&sepPernas>.42*tronco&&
-      pernaTras.calcanhar.y<pernaTras.pe.y-.012&&pernaTras.pe.y>pernaTras.tornozelo.y-.01,
+      pernaTras.avanco<-.06*tronco&&sepPernas>.26*tronco&&
+      pernaTras.calcanhar.y<pernaTras.pe.y-.003&&pernaTras.pe.y>pernaTras.tornozelo.y-.035,
       "A outra perna vai para trás, na ponta do pé, calcanhar levantado, mostrando a panturrilha da perna de trás.");
   }
-  return finalizarAvaliacao(itens,medidas);
+  var resultado=finalizarAvaliacao(itens,medidas);resultado.quadro=quadro;return resultado;
 }
 function finalizarAvaliacao(itens,medidas){
   var partes={cabeca:true,tronco:true,bracoEsquerdo:true,bracoDireito:true,
     pernaEsquerda:true,pernaDireita:true,enquadramento:true};
   itens.forEach(function(it){if(!it.ok)partes[it.parte]=false;});
   var certos=itens.filter(function(it){return it.ok;}).length;
-  var ok=itens.length>0&&certos===itens.length;
+  var erros=itens.filter(function(it){return !it.ok;});
+  var scoreItens=itens.length?Math.round(certos/itens.length*100):0;
+  /* sincronizar facil, sem muita cobranca: verde quando estiver bom o
+     suficiente. Um item menor fora do lugar nao trava a pose; o corpo
+     inteiro no quadro (enquadramento) continua sendo exigido. */
+  var ok=itens.length>0&&(erros.length===0||
+    (erros.length===1&&erros[0].parte!=="enquadramento"&&scoreItens>=80));
   var primeiroErro=null;
   for(var i=0;i<itens.length;i++)if(!itens[i].ok){primeiroErro=itens[i];break;}
   var partesCertas=Object.keys(partes).filter(function(k){return partes[k]&&k!=="enquadramento";})
     .map(function(k){return NOMES_PARTES[k];});
   var dica="";
-  if(ok)dica="Isso! Encaixou tudo, cada parte no lugar.";
+  if(ok)dica=erros.length?"Isso, tá bom! Encaixou o suficiente, sem precisar perfeição.":"Isso! Encaixou tudo, cada parte no lugar.";
   else if(primeiroErro){
     dica=(partesCertas.length?"Certo: "+partesCertas.join(", ")+". Agora ajuste: ":"")+primeiroErro.dica;
   }
-  return{ok:ok,itens:itens,partes:partes,score:itens.length?Math.round(certos/itens.length*100):0,
+  return{ok:ok,quase:ok&&erros.length>0,itens:itens,partes:partes,score:scoreItens,
     dica:dica,medidas:medidas};
 }
 
@@ -6086,7 +6178,7 @@ var quad={stream:null,modelo:null,modeloEstado:"parado",raf:0,enviando:false,ult
   checksAssinatura:"",ultimoCheckRender:0,ligando:null,suave:null,envioInicio:0,
   infMs:0,fps:0,resultadosJanela:0,janelaFps:0,ultimoDesenho:0,ultimoStatusFps:0,
   hudAssinatura:"",passosAssinatura:"",ctxQuad:null,stageW:0,stageH:0,stageCheck:0,
-  progressoAtual:-1};
+  progressoAtual:-1,quadroCodigo:"",quadroFalaEm:0,okFalhaDesde:0,campoAberto:""};
 function poseAtualQuad(){return POSES_QUAD[Math.min(quad.poseIdx,3)];}
 function falarQuad(texto,prioridade){
   var agora=Date.now();
@@ -6118,6 +6210,41 @@ var KOR={
     }
     KOR.ctxAnalise.drawImage(video,0,0,w,h);
     return KOR.canvasAnalise;
+  },
+  /* Campo mais aberto que o aparelho permitir (efeito zoom afastado):
+     se a camera tiver zoom ajustavel, vai para o MENOR zoom, para pegar
+     o corpo inteiro sem a pessoa precisar ir muito longe. Se o aparelho
+     nao tiver zoom menor, vale o quadro inteiro sem corte (contain) +
+     a orientacao de distancia do K-TP. Nunca inventa campo que nao tem. */
+  abrirCampoCamera:function(stream){
+    try{
+      var track=stream&&stream.getVideoTracks&&stream.getVideoTracks()[0];
+      if(!track||!track.getCapabilities)return Promise.resolve("");
+      var caps=track.getCapabilities()||{};
+      var ajustes=[];
+      if(caps.zoom&&typeof caps.zoom.min==="number"){
+        var atual=(track.getSettings&&track.getSettings().zoom);
+        if(atual==null||atual>caps.zoom.min)ajustes.push({zoom:caps.zoom.min});
+      }
+      if(caps.resizeMode&&caps.resizeMode.indexOf&&caps.resizeMode.indexOf("none")>=0)
+        ajustes.push({resizeMode:"none"});
+      if(!ajustes.length||!track.applyConstraints)return Promise.resolve("");
+      return track.applyConstraints({advanced:ajustes}).then(function(){
+        var z=track.getSettings&&track.getSettings().zoom;
+        return z!=null?("zoom afastado "+z+"x"):"campo aberto";
+      }).catch(function(){return "";});
+    }catch(e){return Promise.resolve("");}
+  },
+  /* palco menor, no formato exato do quadro da camera: o video inteiro
+     cabe sem cortar cabeca, pes ou lados (fundo preto so se sobrar) */
+  ajustarPalcoQuad:function(video){
+    var stage=$("quadStage");
+    if(!stage||!video||!video.videoWidth||!video.videoHeight)return;
+    var vw=video.videoWidth,vh=video.videoHeight;
+    var ratio=Math.max(.45,Math.min(1.4,vw/vh));
+    stage.style.aspectRatio=vw+" / "+vh;
+    stage.style.width="min(calc(100vw - 14px),calc(78dvh * "+ratio.toFixed(3)+"),600px)";
+    quad.stageW=0; /* canvas redesenha no tamanho novo */
   }
 };
 function preCarregarModeloPose(){
@@ -6147,8 +6274,10 @@ function carregarModeloPose(){
         /* modelo LEVE (lite): o completo era o maior gargalo no celular.
            A solucao classica usa GPU/WebGL quando o aparelho oferece e
            cai para CPU sozinha quando nao oferece. */
+        /* confianca menor: reconhece o corpo mesmo perto da camera, perto
+           das bordas e em larguras diferentes, sem exigir ficar longe */
         modelo.setOptions({modelComplexity:0,smoothLandmarks:true,
-          minDetectionConfidence:.5,minTrackingConfidence:.5});
+          minDetectionConfidence:.35,minTrackingConfidence:.35});
         modelo.onResults(function(resultados){
           quad.enviando=false;
           var agora=performance.now();
@@ -6217,18 +6346,29 @@ function iniciarCameraQuadrante(){
   /* modelo e camera em PARALELO: um nao espera o outro */
   var modeloPromise=carregarModeloPose();
   quad.ligando=navigator.mediaDevices.getUserMedia({
-    /* captura menor e suficiente: corpo todo nitido sem exigir HD */
-    video:{facingMode:cameraFacing,width:{ideal:540,max:720},
-      height:{ideal:960,max:1280},frameRate:{ideal:30,max:30}},audio:false
+    /* campo mais aberto: 3:4 em pe usa mais do sensor que 9:16 (que
+       corta os lados), entao o corpo inteiro cabe sem ir muito longe.
+       A analise continua pequena e leve (KOR.quadroAnalise). */
+    video:{facingMode:cameraFacing,width:{ideal:720,max:960},
+      height:{ideal:960,max:1280},aspectRatio:{ideal:.75},
+      frameRate:{ideal:30,max:30}},audio:false
   }).then(function(stream){
     quad.stream=stream;quad.ligando=null;
     var video=$("quadVideo");video.srcObject=stream;
     return video.play().then(function(){
+      KOR.ajustarPalcoQuad(video);
+      if(video.addEventListener)video.addEventListener("loadedmetadata",
+        function(){KOR.ajustarPalcoQuad(video);},{once:true});
+      KOR.abrirCampoCamera(stream).then(function(campo){
+        quad.campoAberto=campo||"";
+        KOR.ajustarPalcoQuad(video);
+      });
       $("quadCamEmpty").classList.add("hidden");
       $("quadCamStatus").textContent=quad.modeloEstado==="pronto"?
         "📷 Câmera frontal · reconhecendo os pontos":
         "📷 Câmera frontal ligada · corpo todo no quadro";
       $("quadCamBtn").textContent="📷 Câmera frontal ligada";
+      quad.quadroCodigo="";quad.quadroFalaEm=Date.now();
       pedirWakeLock();
       loopQuadrante();
       iniciarEscutaKtp();
@@ -6253,7 +6393,7 @@ function iniciarCameraQuadrante(){
 }
 function pararQuadrante(){
   var stg=$("quadStage");if(stg)stg.classList.remove("quad-full");
-  if(typeof pararEscutaKtp==="function")pararEscutaKtp();
+  /* a escuta "KTP" continua em todas as telas: nao para ao sair daqui */
   if(quad.recorder&&quad.recorder.state!=="inactive"){
     quad.recCancelando=true;
     try{quad.recorder.stop();}catch(e){}
@@ -6270,7 +6410,7 @@ function pararQuadrante(){
      memoria para voltar instantaneo, sem processar nada fora daqui */
   quad.enviando=false;quad.landmarks=null;quad.suave=null;quad.avaliacao=null;
   quad.fps=0;quad.resultadosJanela=0;quad.janelaFps=0;
-  quad.sessao=false;quad.estado="parado";quad.okDesde=0;
+  quad.sessao=false;quad.estado="parado";quad.okDesde=0;quad.okFalhaDesde=0;quad.quadroCodigo="";
   var cont=$("quadCount");if(cont)cont.classList.remove("on");
   var status=$("quadCamStatus");
   if(status)status.textContent=quad.modeloEstado==="pronto"?
@@ -6346,23 +6486,31 @@ function desenharQuadrante(t){
     if(!partes)return"rgba(0,245,255,.9)";
     return partes[parte]?"#00ff88":"#ff3b3b";
   }
-  /* grade do quadrante: bem leve para a camera ficar visivel */
+  /* Quadro exibido = quadro INTEIRO da camera (contain, nunca cover):
+     mesma transformacao do video na tela, entao pontos e linhas caem
+     exatamente sobre o corpo, sem cortar cabeca, pes ou lados. O que
+     sobra do palco fica preto, como zoom afastado. */
+  var vwQ=(video&&video.videoWidth)||540,vhQ=(video&&video.videoHeight)||720;
+  var escalaQ=Math.min(w/vwQ,h/vhQ),dwQ=vwQ*escalaQ,dhQ=vhQ*escalaQ;
+  var oxQ=(w-dwQ)/2,oyQ=(h-dhQ)/2;
+  /* moldura do quadro inteiro + grade leve dentro dele */
+  ctx.strokeStyle="rgba(0,245,255,.4)";ctx.lineWidth=Math.max(1.4*dpr,1);
+  ctx.strokeRect(oxQ+1,oyQ+1,Math.max(0,dwQ-2),Math.max(0,dhQ-2));
   ctx.strokeStyle="rgba(0,245,255,.07)";ctx.lineWidth=Math.max(1,dpr);
   ctx.setLineDash([6*dpr,8*dpr]);
   ctx.beginPath();
-  ctx.moveTo(w/3,0);ctx.lineTo(w/3,h);ctx.moveTo(w*2/3,0);ctx.lineTo(w*2/3,h);
-  ctx.moveTo(0,h/3);ctx.lineTo(w,h/3);ctx.moveTo(0,h*2/3);ctx.lineTo(w,h*2/3);
+  ctx.moveTo(oxQ+dwQ/3,oyQ);ctx.lineTo(oxQ+dwQ/3,oyQ+dhQ);
+  ctx.moveTo(oxQ+dwQ*2/3,oyQ);ctx.lineTo(oxQ+dwQ*2/3,oyQ+dhQ);
+  ctx.moveTo(oxQ,oyQ+dhQ/3);ctx.lineTo(oxQ+dwQ,oyQ+dhQ/3);
+  ctx.moveTo(oxQ,oyQ+dhQ*2/3);ctx.lineTo(oxQ+dwQ,oyQ+dhQ*2/3);
   ctx.stroke();
   ctx.setLineDash([]);
   /* pontos reconhecidos -> tela (mesmos objetos, sem alocar por quadro) */
   var pts=null;
   if(quad.landmarks&&video){
-    var vw=video.videoWidth||540,vh=video.videoHeight||960;
-    var escala=Math.max(w/vw,h/vh),dw=vw*escala,dh=vh*escala;
-    var ox=(w-dw)/2,oy=(h-dh)/2;
     for(var i=0;i<CHAVES_PTS_QUAD.length;i++){
       var k=CHAVES_PTS_QUAD[i],lm=quad.landmarks[IDX_PTS_QUAD[k]];
-      PTS_QUAD[k].x=ox+(1-lm.x)*dw;PTS_QUAD[k].y=oy+lm.y*dh;
+      PTS_QUAD[k].x=oxQ+(1-lm.x)*dwQ;PTS_QUAD[k].y=oyQ+lm.y*dhQ;
     }
     pts=PTS_QUAD;
   }
@@ -6385,10 +6533,10 @@ function desenharQuadrante(t){
     aBracoSup=Math.max(alturaPx*.1,bracoSup);
     aCabecaR=Math.max(alturaPx*.035,Math.abs(ombroY-pts.nariz.y)*.62);
   }else{
-    var hPad=h*.91;
-    aCx=w/2;aTop=h*.045;aH=hPad;aOmbroMeia=hPad*.115;aQuadrilMeia=hPad*.085;
-    aOmbroY=h*.045+hPad*.145;aQuadrilY=h*.045+hPad*.445;
-    aJoelhoY=h*.045+hPad*.70;aTornozeloY=h*.045+hPad*.97;
+    var hPad=dhQ*.91;
+    aCx=oxQ+dwQ/2;aTop=oyQ+dhQ*.045;aH=hPad;aOmbroMeia=hPad*.115;aQuadrilMeia=hPad*.085;
+    aOmbroY=oyQ+dhQ*.045+hPad*.145;aQuadrilY=oyQ+dhQ*.045+hPad*.445;
+    aJoelhoY=oyQ+dhQ*.045+hPad*.70;aTornozeloY=oyQ+dhQ*.045+hPad*.97;
     aBracoSup=hPad*.17;aCabecaR=hPad*.052;
   }
   if(!quad.anchor){
@@ -6514,7 +6662,7 @@ function desenharQuadrante(t){
       else if(parteSinal==="bracoDireito")centroParte=pts.cotoveloD;
       else if(parteSinal==="pernaEsquerda")centroParte=pts.joelhoE;
       else if(parteSinal==="pernaDireita")centroParte=pts.joelhoD;
-      else if(parteSinal==="enquadramento")centroParte={x:w/2,y:h*.06};
+      else if(parteSinal==="enquadramento")centroParte={x:oxQ+dwQ/2,y:oyQ+dhQ*.06};
       if(centroParte){
         var pulso=1+.35*Math.sin(t/160);
         ctx.strokeStyle="#ff3b3b";ctx.lineWidth=3.4*dpr;
@@ -6562,7 +6710,8 @@ function atualizarHudQuad(){
   var nome=quad.estado==="gravando"?"Fique parado…":pose.nome;
   var dica;
   if(quad.estado==="gravando")dica="Não se mexa, tá certo. Segurando a pose para salvar foto e vídeo.";
-  else if(av&&quad.stream)dica=av.ok?"Isso! Encaixou tudo. Não se mexa.":av.dica;
+  else if(av&&quad.stream&&av.quadro&&!av.quadro.ok)dica=av.quadro.dica;
+  else if(av&&quad.stream)dica=av.ok?(av.quase?"Isso, tá bom! Encaixou o suficiente. Não se mexa.":"Isso! Encaixou tudo. Não se mexa."):av.dica;
   else dica=pose.instrucao;
   var scoreTxt=(av&&quad.stream)?"Encaixe: "+av.score+"%":"Encaixe: –";
   var scoreCls=(av&&quad.stream)?(av.ok?"ok":(av.score>=60?"":"bad")):"";
@@ -6597,6 +6746,7 @@ function orientarVozQuad(av){
     return;
   }
   Object.keys(av.partes).forEach(function(parte){
+    if(parte==="enquadramento")return; /* distancia: orientarDistanciaQuad */
     if(av.partes[parte]===quad.partesEstaveis[parte]){quad.partesContagem[parte]=0;return;}
     quad.partesContagem[parte]=(quad.partesContagem[parte]||0)+1;
     if(quad.partesContagem[parte]<4)return; /* confirma antes de falar */
@@ -6621,11 +6771,35 @@ function orientarVozQuad(av){
     }
   });
   if(quad.marcadorParte&&agora>quad.marcadorAte)quad.marcadorParte=null;
-  /* dica principal de tempos em tempos, sem repetir sem parar */
-  if(!av.ok&&av.dica!==quad.ultimaDica&&agora-quad.ultimaFala>9000){
+  /* dica principal de tempos em tempos, sem repetir sem parar
+     (enquadramento fica com a orientacao de distancia) */
+  var primeiroErroVoz=av.itens.filter(function(it){return !it.ok;})[0];
+  if(!av.ok&&(!primeiroErroVoz||primeiroErroVoz.parte!=="enquadramento")&&
+     av.dica!==quad.ultimaDica&&agora-quad.ultimaFala>9000){
     if(falarQuad(av.score>=70?"Quase lá, não se mexa no que está verde. "+av.dica:av.dica)){
       quad.ultimaDica=av.dica;
     }
+  }
+}
+/* K-TP orienta a DISTANCIA falando e na tela, simples e sem repetir
+   chato: fala quando a situacao muda, repete so depois de um tempo e
+   confirma quando o corpo inteiro enquadra. */
+function orientarDistanciaQuad(av){
+  if(!quad.stream||quad.estado==="gravando"||quad.estado==="concluido")return;
+  var q=av&&av.quadro;if(!q)return;
+  var agora=Date.now();
+  if(!quad.quadroCodigo&&agora-quad.quadroFalaEm<3500)return; /* respiro ao ligar */
+  if(q.ok){
+    if(quad.quadroCodigo&&quad.quadroCodigo!=="ok"){
+      if(falarQuad("Isso, corpo inteiro enquadrado, cabeça aos pés. Pode ficar aí mesmo, não precisa ir mais longe. Agora encaixa a pose, sem pressa.")){
+        quad.quadroCodigo="ok";quad.quadroFalaEm=agora;
+      }
+    }else quad.quadroCodigo="ok";
+    return;
+  }
+  var mudou=q.codigo!==quad.quadroCodigo;
+  if((mudou&&agora-quad.quadroFalaEm>6000)||agora-quad.quadroFalaEm>16000){
+    if(falarQuad(q.dica)){quad.quadroCodigo=q.codigo;quad.quadroFalaEm=agora;}
   }
 }
 function processarAvaliacaoQuad(){
@@ -6634,21 +6808,31 @@ function processarAvaliacaoQuad(){
   var av=quad.avaliacao,agora=Date.now();
   renderChecksQuad(av);
   atualizarHudQuad();
+  orientarDistanciaQuad(av);
   if(quad.estado==="alinhando"){
     orientarVozQuad(av);
     if(av.ok){
+      quad.okFalhaDesde=0;
       if(!quad.okDesde)quad.okDesde=agora;
-      var frac=Math.min(1,(agora-quad.okDesde)/1200);
+      var frac=Math.min(1,(agora-quad.okDesde)/1000);
       setProgressoQuad(frac);
       if(frac>=1)iniciarGravacaoPose(false);
+    }else if(quad.okDesde&&av.score>=70&&av.quadro&&av.quadro.ok){
+      /* tremida rapida nao zera a sincronizacao: so perde se ficar fora */
+      if(!quad.okFalhaDesde)quad.okFalhaDesde=agora;
+      else if(agora-quad.okFalhaDesde>500){quad.okDesde=0;quad.okFalhaDesde=0;}
+      setProgressoQuad(Math.min(.95,(agora-quad.okDesde)/1000));
     }else{
-      quad.okDesde=0;
+      quad.okDesde=0;quad.okFalhaDesde=0;
       setProgressoQuad(av.score/100);
     }
   }else if(quad.estado==="gravando"&&!quad.recManual){
-    if(!av.ok){
+    /* segurando a pose com margem: tremida e ajuste pequeno nao
+       reiniciam; so cancela se sair bastante, por um tempo seguido */
+    var saiuMuito=av.score<60||(av.quadro&&!av.quadro.ok&&av.quadro.codigo!=="centro");
+    if(saiuMuito){
       if(!quad.erroDesde)quad.erroDesde=agora;
-      else if(agora-quad.erroDesde>750&&agora-quad.recInicio>900){
+      else if(agora-quad.erroDesde>1400&&agora-quad.recInicio>1200){
         cancelarGravacaoPose(av);
       }
     }else quad.erroDesde=0;
@@ -6688,7 +6872,9 @@ function iniciarGravacaoPose(manual){
   var pose=poseAtualQuad();
   falarQuad(manual?
     "Pose confirmada manualmente. Fique parado por cinco segundos, não se mexa.":
-    "Isso, encaixou tudo, cada parte no lugar! Não se mexa: fique parado por cinco segundos.",true);
+    (quad.avaliacao&&quad.avaliacao.quase?
+      "Isso, tá bom, encaixou o suficiente! Não se mexa: fique parado por cinco segundos.":
+      "Isso, encaixou tudo, cada parte no lugar! Não se mexa: fique parado por cinco segundos."),true);
   $("quadCount").classList.add("on");
   atualizarHudQuad();
   var mime="";
@@ -6738,9 +6924,9 @@ function cancelarGravacaoPose(av){
   $("quadCount").classList.remove("on");
   setProgressoQuad(0);
   var erro=av&&av.itens.filter(function(it){return !it.ok;})[0];
-  falarQuad("Você se mexeu e saiu da pose, então não registrei. "+
+  falarQuad("Você saiu bastante da pose, então não registrei. Sem cobrança: "+
     (erro?"Volte o "+NOMES_PARTES[erro.parte]+" para o lugar: "+erro.dica+" ":"")+
-    "Encaixe tudo no verde de novo que eu registro.",true);
+    "Encaixa de novo, do seu jeito, que eu registro quando ficar bom.",true);
   atualizarHudQuad();
 }
 function concluirGravacaoPose(mime){
@@ -6940,8 +7126,7 @@ function iniciarSessaoQuad(treino){
     renderChecksQuad(null);atualizarHudQuad();
     falarQuad((quad.treino?"Treino de poses, "+firstName()+". ":
       "Vídeo da fase "+st.cobrada.fase.curto+", "+firstName()+". ")+
-      "Afaste até aparecer o corpo todo, cabeça aos pés. O quadrante reconhece os pontos e se ajusta ao seu tamanho: "+
-      "cada parte verde está certa, vermelha precisa ajustar, e eu vou falando o que mexer. "+POSES_QUAD[0].fala,true);
+      "Não precisa ficar muito longe: a câmera mostra o quadro inteiro, sem cortar, e eu vou falando a distância — se é para chegar um pouco para trás, se pode chegar mais perto ou centralizar. O quadrante se molda ao seu tamanho e à sua largura, sem cobrar perfeição: verde está bom, vermelho é só o que ajustar. "+POSES_QUAD[0].fala,true);
     logAtividade(quad.treino?"quadrante-treino-iniciado":"video-fase-iniciado",
       quad.treino?"Começou treino de poses no quadrante":
       "Começou o vídeo da fase "+st.cobrada.fase.curto+" no quadrante holográfico");
@@ -6950,7 +7135,7 @@ function iniciarSessaoQuad(treino){
 $("quadCamBtn").addEventListener("click",function(){
   interacted=true;
   iniciarCameraQuadrante().then(function(ok){
-    if(ok)falarQuad("Câmera frontal ligada, "+firstName()+". Afaste até aparecer cabeça, tronco, pernas e pés. Eu reconheço os pontos do seu corpo e o quadrante se ajusta ao seu tamanho.",true);
+    if(ok)falarQuad("Câmera frontal ligada, "+firstName()+". O quadro está inteiro na tela, sem cortar, e não precisa ficar longe. Chega só até aparecer cabeça, tronco, pernas e pés, que eu vou falando a distância e o quadrante se molda ao seu tamanho e largura.",true);
   });
 });
 $("quadFlip").addEventListener("click",function(){
@@ -6968,7 +7153,7 @@ $("quadFullBtn").addEventListener("click",function(){
   var stg=$("quadStage");stg.classList.toggle("quad-full");
   if(stg.classList.contains("quad-full")){
     iniciarCameraQuadrante();
-    falarQuad("Câmera grande, tela toda. Afaste até aparecer o corpo todo, cabeça aos pés, que o quadrante se molda ao seu tamanho.",true);
+    falarQuad("Câmera grande, tela toda, com o quadro inteiro sem cortar. Não precisa ficar longe: eu vou falando a distância até o corpo inteiro aparecer.",true);
   }
 });
 $("quadFullExit").addEventListener("click",function(){
@@ -7013,15 +7198,22 @@ document.addEventListener("click",function(e){
 });
 
 
-/* ===== chamada por voz "KTP": sempre ouvindo na tela das poses =====
-   Microfone e câmera abertos juntos (com a permissão da pessoa): chamou
-   KTP, ele bipa, fica ativo ouvindo, espera a pessoa terminar de falar,
-   aguarda uns segundos e responde ali mesmo, sem sair da tela. */
+/* ===== chamada por voz "KTP": microfone SEMPRE automatico, tipo Alexa =====
+   Em TODAS as telas, sem tocar em botao: se a permissao do microfone ja
+   foi dada uma vez, a escuta liga sozinha ao abrir o app, religa sozinha
+   se cair (erro, timeout, troca de tela) e volta a escutar depois de
+   responder. Chamou KTP (sem traco), ele bipa, fica ativo ouvindo,
+   espera a pessoa terminar, aguarda uns segundos e responde em voz +
+   texto no mini chat. So na primeirissima vez o navegador exige tocar
+   em Permitir uma vez (telinha curta do K-TP); depois nunca mais pede.
+   A voz continua sendo cuidada atras das cenas, sem travar a camera. */
 quad.escuta={ligada:true,rec:null,ativo:false,pergunta:"",silencioTimer:null,
-  esperaTimer:null,ignorarAte:0,ackIdx:0,reiniciando:false};
+  esperaTimer:null,ignorarAte:0,ackIdx:0,reiniciando:false,permissao:"desconhecida",
+  falhas:0,parando:false,watchdog:null};
 var VARIANTES_KTP=[
   "k t p","ktp","katepe","catepe","ka te pe","ca te pe","que te pe","kate pe",
-  "cate pe","ka tepe","ca tepe","ktpe","katep","catep","k t pe","ca t p","ka t p"
+  "cate pe","ka tepe","ca tepe","ktpe","katep","catep","k t pe","ca t p","ka t p",
+  "que tepe","ka tepe","cate pe","katepe","ei ktp","oi ktp","o ktp"
 ];
 function detectarChamadaKtp(texto){
   var norm=normTxt(texto||"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
@@ -7056,11 +7248,25 @@ function biparKtp(){
     if(navigator.vibrate)navigator.vibrate(60);
   }catch(e){}
 }
+function indicadorEscutaKtp(){
+  var fab=$("ktpFab");if(!fab)return;
+  var e=quad.escuta;
+  fab.classList.toggle("ouvindo-voce",!!(e.ligada&&e.ativo));
+  fab.classList.toggle("escutando",!!(e.ligada&&e.rec&&!e.ativo));
+  fab.classList.toggle("aguardando-mic",
+    !!(e.ligada&&!e.rec&&e.permissao!=="negada"&&e.permissao!=="indisponivel"));
+  fab.title=e.ativo?"K-TP ouvindo você… pode falar":
+    (e.ligada&&e.rec?"K-TP escutando: fale “KTP” em qualquer tela":
+    (e.ligada?"K-TP: toque para ativar o microfone uma vez e falar “KTP”":
+     "Escuta do K-TP desligada"));
+}
 function statusEscutaQuad(texto,classe){
-  var el=$("quadMicStatus");if(!el)return;
-  el.textContent=texto;el.className=classe||"";
+  var el=$("quadMicStatus");
+  if(el){el.textContent=texto;el.className=classe||"";}
   var btn=$("quadMicBtn");
-  if(btn)btn.textContent=quad.escuta.ligada?"🎙️ Ouvindo “KTP” · desligar":"🎙️ Ligar escuta “KTP”";
+  if(btn)btn.textContent=quad.escuta.ligada?
+    "🎙️ Escuta automática “KTP” ligada · desligar":"🎙️ Ligar escuta automática “KTP”";
+  indicadorEscutaKtp();
 }
 function ackChamadaKtp(){
   var nome=firstName(),pose=poseAtualQuad(),av=quad.avaliacao;
@@ -7080,13 +7286,18 @@ function ackChamadaKtp(){
   }else if(quad.sessao){
     opcoes=["Estou ouvindo, "+nome+". Pode falar, que eu sigo orientando a pose "+pose.curto+".",
       "Pode falar, "+nome+". Qual é a dúvida sobre a pose?"];
-  }else{
+  }else if(currentView==="quadrante"){
     var st=me()?statusPosesFase(me()):null;
     opcoes=["Estou ouvindo, "+nome+". Pode falar: dúvida das poses, da fase ou do projeto?",
       "Pode falar, "+nome+", estou aqui. "+
         (st&&st.cobrada?"Hoje eu cobro o vídeo da fase "+st.cobrada.fase.curto+"; quer que eu comece com você?":
         "Quer treinar as poses ou perguntar alguma coisa?"),
       "Fala comigo, "+nome+". Qual é a dúvida?"];
+  }else{
+    opcoes=["Estou ouvindo, pode falar, "+nome+".",
+      "Pode falar, "+nome+", estou aqui. O que você quer saber do projeto?",
+      "Fala comigo, "+nome+". Qual é a dúvida?",
+      "Estou ouvindo, "+nome+". Pergunta que eu respondo falando e escrevendo aqui."];
   }
   var texto=opcoes[quad.escuta.ackIdx%opcoes.length];
   quad.escuta.ackIdx++;
@@ -7102,6 +7313,7 @@ function ativarEscutaKtp(resto){
   biparKtp();
   stopVoice();
   statusEscutaQuad("🎙️ Ouvindo você… pode falar","ouvindo");
+  if(currentView!=="quadrante"&&typeof openKtpMini==="function")openKtpMini();
   var ack=ackChamadaKtp();
   escuta.ignorarAte=Date.now()+Math.min(3200,700+ack.length*52);
   quad.ultimaFala=Date.now();
@@ -7111,7 +7323,7 @@ function ativarEscutaKtp(resto){
   escuta.esperaTimer=setTimeout(function(){
     if(escuta.ativo&&!escuta.pergunta){
       escuta.ativo=false;
-      statusEscutaQuad("🎙️ Sempre ouvindo: fale “KTP”","");
+      statusEscutaQuad("🎙️ Sempre escutando: fale “KTP”","");
       var texto="Estou aqui, "+firstName()+". Quando quiser falar comigo, é só chamar KTP que eu bipo e escuto.";
       escuta.ignorarAte=Date.now()+Math.min(4200,700+texto.length*52);
       quad.ultimaFala=Date.now();
@@ -7126,6 +7338,8 @@ function registrarFalaKtp(texto,final){
   if(limpo){
     if(final)escuta.pergunta=(escuta.pergunta+" "+limpo).trim();
     statusEscutaQuad("🎙️ Ouvindo: “"+(escuta.pergunta||limpo).slice(0,64)+"”","ouvindo");
+    var notaMini=$("ktpMiniNote");
+    if(notaMini)notaMini.textContent="Ouvindo: “"+(escuta.pergunta||limpo).slice(0,90)+"”";
   }
   clearTimeout(escuta.esperaTimer);
   clearTimeout(escuta.silencioTimer);
@@ -7155,18 +7369,31 @@ function lugarDaPergunta(q){
   }
   return "página do K-TP Instrutor, no botão K-TP aqui embaixo";
 }
+function registrarChatVoz(pergunta,resposta){
+  var u=me();if(!u)return;
+  u.chat=u.chat||[];
+  u.chat.push({who:"me",text:pergunta});
+  u.chat.push({who:"ktp",text:resposta});
+  if(u.chat.length>200)u.chat=u.chat.slice(-200);
+  persist();
+  if(typeof renderChat==="function")renderChat();
+  var notaMini=$("ktpMiniNote");if(notaMini)notaMini.textContent="";
+}
 function responderChamadaKtp(pergunta){
   var escuta=quad.escuta;
   escuta.ativo=false;escuta.pergunta="";
-  statusEscutaQuad("🎙️ Sempre ouvindo: fale “KTP”","");
+  statusEscutaQuad("🎙️ Sempre escutando: fale “KTP”","");
   var q=normTxt(pergunta),pose=poseAtualQuad(),av=quad.avaliacao,resposta=null;
   function tem(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>=0)return true;return false;}
-  if(tem("comecar","iniciar","comeca","vamos la","pode comecar")&&!quad.sessao){
-    resposta="Vamos, "+firstName()+"! Começando agora: afaste até aparecer o corpo todo e encaixe na primeira pose, de frente.";
+  if(tem("comecar as poses","comecar o video","iniciar as poses","vamos fazer as poses")&&!quad.sessao){
+    resposta="Vamos, "+firstName()+"! Abrindo o quadrante: não precisa ficar longe, eu oriento a distância até o corpo inteiro aparecer.";
+    setTimeout(function(){go("quadrante");iniciarSessaoQuad(false);},600);
+  }else if(tem("comecar","iniciar","comeca","vamos la","pode comecar")&&!quad.sessao&&currentView==="quadrante"){
+    resposta="Vamos, "+firstName()+"! Começando agora: não precisa ficar longe, eu oriento a distância e você encaixa na primeira pose, de frente.";
     setTimeout(function(){iniciarSessaoQuad(false);},600);
   }else if(tem("treinar","so treino","treino de poses")&&!quad.sessao){
     resposta="Treino de poses, então, sem valer como vídeo da fase. Começando, "+firstName()+".";
-    setTimeout(function(){iniciarSessaoQuad(true);},600);
+    setTimeout(function(){go("quadrante");iniciarSessaoQuad(true);},600);
   }else if(tem("confirmar","confirma a pose","registra assim","pode registrar")&&quad.sessao&&quad.estado==="alinhando"){
     resposta="Confirmando manualmente, "+firstName()+". Fique parado por cinco segundos.";
     setTimeout(function(){iniciarGravacaoPose(true);},700);
@@ -7196,90 +7423,201 @@ function responderChamadaKtp(pergunta){
       "Depois a gente responde sobre isso em "+lugarDaPergunta(q)+", com calma. "+
       (av&&!av.ok?"Agora volta comigo: "+av.dica:
        "Agora volta comigo para a pose "+pose.curto+": encaixa no verde e segura.");
+  }else if(!me()){
+    resposta="Estou ouvindo, mas para conversar e guardar suas coisas entre na sua conta primeiro. Depois é só falar KTP em qualquer tela que eu respondo.";
+    setTimeout(function(){openLogin();},700);
   }else{
     resposta=ktpAnswer(pergunta);
     logAtividade("pergunta-ktp",pergunta.slice(0,140));
-    var stFoco=me()?statusPosesFase(me()):null;
-    if(stFoco&&stFoco.cobrada){
-      resposta+=" E não esquece, "+firstName()+": o vídeo da fase "+stFoco.cobrada.fase.curto+
-        " continua cobrado mesmo se você sair para outra página. Quando quiser, é só falar KTP e pedir para começar.";
+    if(currentView==="quadrante"){
+      var stFoco=statusPosesFase(me());
+      if(stFoco&&stFoco.cobrada){
+        resposta+=" E não esquece, "+firstName()+": o vídeo da fase "+stFoco.cobrada.fase.curto+
+          " continua cobrado mesmo se você sair para outra página. Quando quiser, é só falar KTP e pedir para começar.";
+      }
     }
   }
   quad.partesEstaveis=null;quad.ultimaDica="";
-  escuta.ignorarAte=Date.now()+Math.min(14000,900+resposta.length*58);
+  registrarChatVoz(pergunta,resposta);
+  if(currentView!=="quadrante"&&typeof openKtpMini==="function")openKtpMini();
+  escuta.ignorarAte=Date.now()+Math.min(16000,1000+resposta.length*62);
   falarQuad(resposta,true);
+  indicadorEscutaKtp();
 }
 function iniciarEscutaKtp(){
   var escuta=quad.escuta;
-  if(!escuta.ligada)return;
+  if(!escuta.ligada||escuta.rec||document.hidden)return;
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){
+    escuta.permissao="indisponivel";
     statusEscutaQuad("🎙️ Este navegador não ouve a chamada KTP","");
     return;
   }
-  if(escuta.rec)return;
-  var rec=new SR();
+  var rec;
+  try{rec=new SR();}catch(e){return;}
   rec.lang="pt-BR";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
-  escuta.rec=rec;
+  escuta.rec=rec;escuta.parando=false;
+  rec.onstart=function(){
+    escuta.falhas=0;escuta.permissao="concedida";
+    if(db.settings&&!db.settings.micPermitido){db.settings.micPermitido=true;persist();}
+    esconderTelinhaMic();
+    statusEscutaQuad(escuta.ativo?"🎙️ Ouvindo você… pode falar":"🎙️ Sempre escutando: fale “KTP”",
+      escuta.ativo?"ouvindo":"");
+  };
   rec.onresult=function(e){
+    escuta.falhas=0;
     if(Date.now()<escuta.ignorarAte)return;
     for(var i=e.resultIndex;i<e.results.length;i++){
       var resultado=e.results[i];
-      for(var a=0;a<resultado.length;a++){
-        var texto=resultado[a].transcript||"";
-        if(!escuta.ativo){
-          var chamada=detectarChamadaKtp(texto);
+      if(!escuta.ativo){
+        /* maxima precisao: testa todas as alternativas ouvidas */
+        for(var a=0;a<resultado.length;a++){
+          var chamada=detectarChamadaKtp(resultado[a].transcript||"");
           if(chamada.chamou){ativarEscutaKtp(chamada.resto);break;}
-        }else if(a===0){
-          registrarFalaKtp(texto,resultado.isFinal);
         }
+      }else{
+        var melhor=resultado[0];
+        for(var b=1;b<resultado.length;b++)
+          if((resultado[b].confidence||0)>(melhor.confidence||0))melhor=resultado[b];
+        registrarFalaKtp(melhor.transcript||"",resultado.isFinal);
       }
     }
   };
   rec.onerror=function(e){
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){
-      escuta.ligada=false;escuta.rec=null;
+      escuta.permissao="negada";escuta.rec=null;
+      if(db.settings){db.settings.micPermitido=false;persist();}
       statusEscutaQuad("🎙️ Microfone não permitido neste navegador","");
-      toast("🎙️ Sem permissão do microfone, não consigo ouvir a chamada KTP. Permita o microfone ou use os botões.");
+      var notaMini=$("ktpMiniNote");
+      if(notaMini)notaMini.textContent="Microfone não permitido: libere nas permissões do navegador e fale “KTP”, ou escreva aqui.";
     }
+    /* no-speech/network/audio-capture/aborted: o onend religa sozinho */
   };
   rec.onend=function(){
-    escuta.rec=null;
-    if(escuta.ligada&&quad.stream&&currentView==="quadrante"&&!escuta.reiniciando){
-      escuta.reiniciando=true;
-      setTimeout(function(){escuta.reiniciando=false;iniciarEscutaKtp();},400);
+    if(escuta.rec===rec)escuta.rec=null;
+    indicadorEscutaKtp();
+    if(escuta.ligada&&!escuta.parando&&escuta.permissao!=="negada"&&
+       escuta.permissao!=="indisponivel"&&!document.hidden&&!escuta.reiniciando){
+      escuta.reiniciando=true;escuta.falhas++;
+      var espera=Math.min(5000,350*escuta.falhas);
+      setTimeout(function(){escuta.reiniciando=false;iniciarEscutaKtp();},espera);
     }
   };
-  try{
-    rec.start();
-    statusEscutaQuad(escuta.ativo?"🎙️ Ouvindo você… pode falar":"🎙️ Sempre ouvindo: fale “KTP”",
-      escuta.ativo?"ouvindo":"");
-  }catch(err){escuta.rec=null;}
+  try{rec.start();}
+  catch(err){escuta.rec=null;indicadorEscutaKtp();}
 }
 function pararEscutaKtp(){
   var escuta=quad.escuta;
-  escuta.ativo=false;escuta.pergunta="";
+  escuta.parando=true;escuta.ativo=false;escuta.pergunta="";
   clearTimeout(escuta.silencioTimer);clearTimeout(escuta.esperaTimer);
   if(escuta.rec){
     var rec=escuta.rec;escuta.rec=null;
-    rec.onend=null;rec.onresult=null;rec.onerror=null;
+    rec.onend=null;rec.onresult=null;rec.onerror=null;rec.onstart=null;
     try{rec.stop();}catch(e){}
   }
-  statusEscutaQuad(escuta.ligada?"🎙️ Escuta KTP pronta ao ligar a câmera":"🎙️ Escuta KTP desligada","");
+  statusEscutaQuad(escuta.ligada?"🎙️ Escuta automática “KTP” pronta":"🎙️ Escuta KTP desligada","");
 }
+function mostrarTelinhaMic(){
+  var login=$("loginModal");
+  if(login&&login.classList.contains("on")){
+    setTimeout(mostrarTelinhaMic,1600);return; /* nao cobre os campos do login */
+  }
+  var el=$("micPerm");if(el)el.classList.add("on");
+  indicadorEscutaKtp();
+}
+function esconderTelinhaMic(){
+  var el=$("micPerm");if(el)el.classList.remove("on");
+}
+function pedirPermissaoMic(){
+  interacted=true;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){esconderTelinhaMic();return;}
+  quad.escuta.ligada=true;
+  if(db.settings){db.settings.escutaKtp=true;db.settings.micPromptRecusado=false;persist();}
+  function ligar(){
+    if(db.settings){db.settings.micPermitido=true;persist();}
+    quad.escuta.permissao="concedida";
+    esconderTelinhaMic();iniciarEscutaKtp();
+    falarQuad("Pronto, "+firstName()+"! Microfone liberado uma vez só: de agora em diante eu ligo sozinho ao abrir o app. É só falar KTP em qualquer tela que eu bipo e escuto.",true);
+  }
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
+      ligar();
+    }).catch(function(){
+      quad.escuta.permissao="negada";esconderTelinhaMic();indicadorEscutaKtp();
+      toast("🎙️ Sem permissão do microfone, não consigo ouvir a chamada KTP. Libere nas permissões do navegador quando quiser.");
+    });
+  }else ligar();
+}
+/* Ao abrir o app: permissao ja dada = escuta liga sozinha, sem botao e
+   sem pedir de novo. Nunca dada = telinha curta uma vez. Negada ou
+   recusada = nao fica pedindo; o indicador mostra o estado. */
+function iniciarEscutaAutomatica(){
+  var escuta=quad.escuta;
+  escuta.ligada=!(db.settings&&db.settings.escutaKtp===false);
+  indicadorEscutaKtp();
+  if(!escuta.watchdog){
+    escuta.watchdog=setInterval(function(){
+      if(escuta.ligada&&!escuta.rec&&!document.hidden&&
+         escuta.permissao==="concedida")iniciarEscutaKtp();
+    },15000);
+  }
+  if(!escuta.ligada){statusEscutaQuad("🎙️ Escuta KTP desligada","");return;}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    escuta.permissao="indisponivel";
+    statusEscutaQuad("🎙️ Este navegador não ouve a chamada KTP","");
+    return;
+  }
+  function decidir(estado){
+    escuta.permissao=estado;
+    if(estado==="concedida"){iniciarEscutaKtp();return;}
+    if(estado==="negada"){indicadorEscutaKtp();return;}
+    /* prompt: primeirissima vez */
+    if(db.settings&&db.settings.micPermitido){iniciarEscutaKtp();return;}
+    if(db.settings&&db.settings.micPromptRecusado){indicadorEscutaKtp();return;}
+    setTimeout(mostrarTelinhaMic,900);
+  }
+  if(navigator.permissions&&navigator.permissions.query){
+    navigator.permissions.query({name:"microphone"}).then(function(st){
+      decidir(st.state==="granted"?"concedida":(st.state==="denied"?"negada":"prompt"));
+      if(st.addEventListener)st.addEventListener("change",function(){
+        if(st.state==="granted"){escuta.permissao="concedida";esconderTelinhaMic();iniciarEscutaKtp();}
+        else if(st.state==="denied"){escuta.permissao="negada";pararEscutaKtp();indicadorEscutaKtp();}
+      });
+    }).catch(function(){decidir(db.settings&&db.settings.micPermitido?"concedida":"prompt");});
+  }else decidir(db.settings&&db.settings.micPermitido?"concedida":"prompt");
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){if(quad.escuta.rec)pararEscutaKtp();}
+  else if(quad.escuta.ligada&&quad.escuta.permissao==="concedida")iniciarEscutaKtp();
+});
+window.addEventListener("pageshow",function(){
+  if(quad.escuta.ligada&&quad.escuta.permissao==="concedida")iniciarEscutaKtp();
+});
+$("micPermSim").addEventListener("click",pedirPermissaoMic);
+$("micPermNao").addEventListener("click",function(){
+  interacted=true;esconderTelinhaMic();
+  if(db.settings){db.settings.micPromptRecusado=true;persist();}
+  indicadorEscutaKtp();
+  toast("Tudo bem: quando quiser falar comigo por voz, toque no microfone do mini chat e permita uma vez. Depois eu ligo sozinho.");
+});
 $("quadMicBtn").addEventListener("click",function(){
   interacted=true;
   quad.escuta.ligada=!quad.escuta.ligada;
+  if(db.settings){db.settings.escutaKtp=quad.escuta.ligada;persist();}
   if(quad.escuta.ligada){
-    statusEscutaQuad("🎙️ Sempre ouvindo: fale “KTP”","");
-    if(quad.stream)iniciarEscutaKtp();
-    else iniciarCameraQuadrante();
-    falarQuad("Escuta ligada, "+firstName()+". É só falar KTP que eu bipo e fico ouvindo você, sem sair desta tela.",true);
+    if(quad.escuta.permissao==="concedida"||(db.settings&&db.settings.micPermitido)){
+      iniciarEscutaKtp();
+      falarQuad("Escuta automática ligada, "+firstName()+". Em qualquer tela, é só falar KTP que eu bipo e fico ouvindo você.",true);
+    }else pedirPermissaoMic();
   }else{
-    pararEscutaKtp();
+    pararEscutaKtp();esconderTelinhaMic();
     statusEscutaQuad("🎙️ Escuta KTP desligada","");
-    falarQuad("Escuta desligada. Continuo orientando as poses falando e mostrando verde e vermelho.",true);
+    falarQuad("Escuta desligada. Continuo respondendo por texto e falando as orientações.",true);
   }
+  indicadorEscutaKtp();
 });
 
 /* ===== camera do corpo todo: leitura de movimento no aparelho ===== */
@@ -7388,6 +7726,7 @@ function iniciarCamera(video,ids,onMetrics){
       height:{ideal:480,max:480},frameRate:{ideal:30,max:30}},audio:false
   }).then(function(stream){
     video.srcObject=stream;
+    if(typeof KOR!=="undefined")KOR.abrirCampoCamera(stream);
     return video.play().then(function(){
       var canvas=document.createElement("canvas");canvas.width=96;canvas.height=72;
       var cam={stream:stream,video:video,canvas:canvas,ctx:canvas.getContext("2d",{willReadFrequently:true}),
@@ -8221,6 +8560,7 @@ function init(){
   migrarMidiaEmbutida();
   iniciarAgendadorAlarmes();
   renderAll();
+  if(typeof iniciarEscutaAutomatica==="function")iniciarEscutaAutomatica();
   if(!("speechSynthesis" in window)){
     db.settings.voiceOn=false;renderVoiceButtons();
   }
@@ -8252,6 +8592,105 @@ function init(){
   setInterval(function(){renderHeaderSide();if(currentView==="peso")renderPeso();},60000);
   setTimeout(verificarAlarmes,1200);
 }
+/* ===== ICONES PREMIUM: emoji colorido vira SVG proprio do app =====
+   Linha fina, degrade ciano/azul/prata, mesmo padrao em menus, botoes
+   rapidos, menu inferior, cartoes e acoes. So troca o desenho: nenhum
+   botao duplicado, nenhum lugar/funcao mudado. Conteudo montado depois
+   (listas, avisos, checks) tambem e convertido, sem travar a tela. */
+var ICONES_PREMIUM={
+ "🏠":"home","📈":"chart","⚖️":"scale","⚖":"scale","🎯":"target","🧾":"file","💳":"card",
+ "🗓️":"calendar","🗓":"calendar","📅":"calendar","📌":"pin","🎮":"game","⏰":"alarm",
+ "🧍":"pose","🔔":"bell","☰":"menu","🎙️":"mic","🎙":"mic","🎤":"mic","👤":"user",
+ "🧭":"compass","📚":"book","🧮":"calc","📝":"edit","✏️":"edit","✏":"edit","🎟️":"ticket","🎟":"ticket",
+ "🕐":"clock","📍":"location","📤":"send","⬇":"download","⬇️":"download","📥":"upload",
+ "👑":"crown","🔊":"volume","🔇":"volume-off","⏹":"stop","⏹️":"stop","▶":"play","▶️":"play",
+ "📷":"camera","🎬":"film","✅":"check","✓":"check","⚠️":"alert","⚠":"alert","🔒":"lock",
+ "🔐":"lock","🌐":"globe","📋":"clipboard","💬":"chat","😴":"moon","🏋️":"dumbbell","🏋":"dumbbell",
+ "🔥":"flame","⛶":"expand","🔄":"refresh","🔁":"refresh","📲":"phone","🗑️":"trash","🗑":"trash",
+ "🗂️":"folder","🗂":"folder","📁":"folder","👀":"eye","❤️":"heart","❤":"heart","🧠":"spark",
+ "🥗":"leaf","🏆":"trophy","🎁":"gift","💧":"droplet","📦":"box","♻️":"recycle","♻":"recycle",
+ "⛔":"ban","🚶":"run","🏃":"run","🦵":"activity","⭐":"star","⚡":"bolt","🥊":"bolt",
+ "🔎":"search","✕":"x","💾":"save","🟢":"dot-green","🟡":"dot-amber","🔴":"dot-red",
+ "🥩":"flame","🏁":"flag","🎉":"spark","⬆":"upload","⬆️":"upload"
+};
+var ICONE_RE=new RegExp("("+Object.keys(ICONES_PREMIUM)
+  .sort(function(a,b){return b.length-a.length;})
+  .map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|")+")","g");
+function svgIconePremium(nome){
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","ic-svg");svg.setAttribute("aria-hidden","true");
+  svg.setAttribute("focusable","false");
+  var use=document.createElementNS("http://www.w3.org/2000/svg","use");
+  use.setAttribute("href","#ic-"+nome);
+  svg.appendChild(use);
+  return svg;
+}
+function aplicarIconesPremium(raiz){
+  if(!raiz||raiz.nodeType!==1)return 0;
+  var walker=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(node){
+      if(!node.nodeValue||!ICONE_RE.test(node.nodeValue))return NodeFilter.FILTER_REJECT;
+      ICONE_RE.lastIndex=0;
+      var el=node.parentElement;
+      if(!el||el.closest("script,style,select,option,textarea,.msg,#chatLog,#ktpMiniLog,[data-keep-emoji]"))
+        return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+  var alvos=[],node;
+  while((node=walker.nextNode()))alvos.push(node);
+  var trocados=0;
+  alvos.forEach(function(texto){
+    if(!texto.parentNode)return;
+    var partes=texto.nodeValue.split(ICONE_RE);
+    if(partes.length<2)return;
+    var frag=document.createDocumentFragment();
+    partes.forEach(function(parte){
+      if(!parte)return;
+      var nome=ICONES_PREMIUM[parte];
+      if(nome){frag.appendChild(svgIconePremium(nome));trocados++;}
+      else frag.appendChild(document.createTextNode(parte));
+    });
+    texto.parentNode.replaceChild(frag,texto);
+  });
+  return trocados;
+}
+var iconesObserver=null,iconesFila=[],iconesTimer=0;
+function observarIconesPremium(){
+  if(iconesObserver||!("MutationObserver" in window))return;
+  iconesObserver=new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var m=muts[i];
+      if(m.type==="characterData"){
+        if(m.target.nodeValue&&ICONE_RE.test(m.target.nodeValue)){
+          ICONE_RE.lastIndex=0;
+          if(m.target.parentElement)iconesFila.push(m.target.parentElement);
+        }
+        ICONE_RE.lastIndex=0;
+      }else{
+        for(var j=0;j<m.addedNodes.length;j++){
+          var n=m.addedNodes[j];
+          if(n.nodeType===3&&n.nodeValue&&ICONE_RE.test(n.nodeValue)){
+            ICONE_RE.lastIndex=0;
+            if(n.parentElement)iconesFila.push(n.parentElement);
+          }else if(n.nodeType===1&&n.textContent&&ICONE_RE.test(n.textContent)){
+            ICONE_RE.lastIndex=0;iconesFila.push(n);
+          }
+          ICONE_RE.lastIndex=0;
+        }
+      }
+    }
+    if(!iconesFila.length||iconesTimer)return;
+    iconesTimer=setTimeout(function(){
+      iconesTimer=0;
+      var fila=iconesFila;iconesFila=[];
+      fila.forEach(function(el){if(el.isConnected)aplicarIconesPremium(el);});
+    },90);
+  });
+  iconesObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+
+aplicarIconesPremium(document.body);
+observarIconesPremium();
 init();
 /* ao fechar ou minimizar, garante a sessao salva para abrir ja logado */
 window.addEventListener("pagehide",flushPersist);
@@ -8283,6 +8722,9 @@ window.__ptTest={
       fases:st.fases.map(function(f){return{fase:f.fase.curto,estado:f.estado};})};},
     gif:function(frames,w,h){return codificarGif(frames,w,h,11);},
     chamada:function(t){return detectarChamadaKtp(t);},
+    escuta:function(){return{ligada:quad.escuta.ligada,ouvindo:!!quad.escuta.rec,
+      ativo:quad.escuta.ativo,permissao:quad.escuta.permissao};},
+    iconesPremium:function(){return document.querySelectorAll("svg.ic-svg").length;},
     perf:function(){return{fps:quad.fps,inferenciaMs:Math.round(quad.infMs),
       modelo:quad.modeloEstado,analiseMax:KOR.analiseMax,
       camera:!!quad.stream};}
