@@ -36,11 +36,20 @@ aside.side .hint{font-size:12.5px;color:var(--mut);line-height:1.5;margin-bottom
 main#center{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:17px 15px 26px;background:radial-gradient(700px 380px at 50% -80px,rgba(0,245,255,.09),transparent 65%),#000}
 .center-in{max-width:840px;margin:0 auto}
 @media(min-width:1024px){
-  #btnLeft{display:none}
-  aside#leftMenu{width:292px;flex:0 0 292px;border-right:1px solid var(--line)}
-  aside#rightMenu{width:308px;flex:0 0 308px;border-left:1px solid var(--line)}
-  main#center{padding:24px 28px 34px}
+  main#center{padding:20px 28px 30px}
+  .center-in{max-width:920px}
 }
+/* menus laterais: comecam FECHADOS em qualquer tela e deslizam do lado */
+aside.side{display:none;position:fixed;top:0;bottom:0;width:min(87vw,350px);z-index:95;padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+aside#leftMenu{left:0;border-right:1px solid var(--line2)}
+aside#rightMenu{right:0;border-left:1px solid var(--line2)}
+aside#leftMenu.open{display:block;box-shadow:0 0 60px rgba(0,0,0,.85);animation:drawerL .22s ease}
+aside#rightMenu.open{display:block;box-shadow:0 0 60px rgba(0,0,0,.85);animation:drawerR .22s ease}
+@keyframes drawerL{from{transform:translateX(-60px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes drawerR{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+.side-close{margin-left:auto;flex:0 0 auto;width:42px;height:42px;border-radius:11px;border:1px solid var(--line2);background:#111;color:var(--acc);font-weight:900;font-size:17px}
+.side-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.side-top h2{margin:0}
 @media(max-width:1023px){
   header.top{gap:5px;padding:6px 6px;min-height:58px}
   header.top h1{font-size:11.5px;white-space:normal;line-height:1.15;text-align:center;letter-spacing:.02em}
@@ -53,13 +62,8 @@ main#center{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;paddi
   #btnProfileTop .avatar{width:36px;height:36px}
   .top-btn .lbl{display:none}
   #savedNote{display:none}
-  aside.side{display:none;position:fixed;top:0;bottom:0;width:min(87vw,345px);z-index:95;padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  aside#leftMenu{left:0;border-right:1px solid var(--line2)}
-  aside#rightMenu{right:0;border-left:1px solid var(--line2)}
-  aside#leftMenu.open{display:block;box-shadow:0 0 60px rgba(0,0,0,.85);animation:drawerL .22s ease}
-  aside#rightMenu.open{display:block;box-shadow:0 0 60px rgba(0,0,0,.85);animation:drawerR .22s ease}
-  @keyframes drawerL{from{transform:translateX(-60px);opacity:.4}to{transform:none;opacity:1}}
-  @keyframes drawerR{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+  header.top .ttl .selo-ic{width:34px;height:34px}
+  .top-btn{min-width:42px;justify-content:center}
 }
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:85;display:none}
 #scrim.on{display:block}
@@ -394,6 +398,56 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 .ktp-mini-voice{display:flex;gap:8px;margin-top:8px}
 .ktp-mini-voice button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line2);background:#111;font-weight:800;font-size:12.5px;color:#fff;padding:8px 6px}
 @media(max-width:420px){#ktpFab{width:62px;height:62px}}
+/* ===== menu de botoes rapidos logo abaixo da barra superior ===== */
+nav.quickbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:7px 8px;background:#0a0a0a;border-bottom:1px solid var(--line2);z-index:59}
+nav.quickbar button{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid var(--line);border-radius:11px;background:#111;color:var(--mut);font-size:10.5px;font-weight:800;padding:4px 2px;line-height:1.15}
+nav.quickbar button .qic{font-size:17px;line-height:1}
+nav.quickbar button .ktp-ic{width:22px;height:22px}
+nav.quickbar button.on{color:var(--acc);border-color:var(--acc);background:#001a1a}
+nav.quickbar button:active{transform:scale(.97)}
+@media(min-width:720px){nav.quickbar{grid-template-columns:repeat(10,1fr);padding:8px 12px}nav.quickbar button{font-size:12px;min-height:50px}}
+/* ===== partes da tela do meio (uma de cada vez, sem empilhar) ===== */
+.ptab{display:none}
+.ptab.on{display:block;animation:fade .2s ease}
+main#center{padding-top:12px}
+.panel-head.compact{margin-bottom:6px}
+.panel-head.compact .ktp-ic{width:42px;height:42px}
+.panel-head.compact h2.sec{font-size:21px}
+.kpis.compact{margin:10px 0}
+.kpis.compact .kpi{padding:9px 10px}
+.botoes-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.botoes-grid .btn{min-height:44px;padding:9px 10px;font-size:13px}
+@media(min-width:720px){.botoes-grid{grid-template-columns:repeat(3,1fr)}}
+.subtabs{display:flex;gap:7px;margin:8px 0 9px}
+.subtabs button{flex:1;min-height:40px;border:1px solid var(--line2);border-radius:11px;background:#111;color:var(--mut);font-weight:800;font-size:13px;padding:8px 6px}
+.subtabs button.on{color:#000;background:var(--acc);border-color:transparent}
+/* ===== dados do cronograma: grade compacta, completa, mesmo padrao ===== */
+.dados-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dado{background:#0a0a0a;border:1px solid var(--line);border-radius:10px;padding:5px 7px;min-width:0}
+.dado>span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);line-height:1.3}
+.dado>b{display:block;font-size:12.5px;line-height:1.35;overflow-wrap:anywhere;margin-top:1px}
+.dado.wide{grid-column:1/-1}
+@media(min-width:720px){.dados-grid{grid-template-columns:repeat(3,1fr)}.dado.span2{grid-column:span 2}.dado.wide{grid-column:span 2}}
+.fill-btn{display:inline-block;margin-top:2px;padding:2px 9px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:11px;font-weight:800;background:#001a1a}
+.anamnese-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.anamnese-grid .dado>b{font-size:12px}
+.card.compact{padding:10px 11px;margin-bottom:9px}
+.card.compact h3{font-size:15px;margin-bottom:7px}
+.perfil-head{display:flex;align-items:center;gap:12px}
+.perfil-head .avatar{width:48px;height:48px;font-size:16px}
+.perfil-head .grow{flex:1;min-width:0}
+.perfil-head h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.perfil-head .row{margin-top:7px;gap:7px}
+.perfil-head .btn{min-height:38px;padding:7px 10px;font-size:12px}
+/* ===== GIF da fase: so no botao da fase, player dentro do app ===== */
+.btn.gifbtn{border-color:var(--green);color:#b8ffd9;background:rgba(0,255,136,.07)}
+#gifModal{position:fixed;inset:0;z-index:280;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px}
+#gifModal.on{display:flex}
+.gif-card{width:min(560px,100%);max-height:92dvh;overflow-y:auto;background:#0a0a0a;border:1px solid var(--green);border-radius:18px;padding:16px;box-shadow:0 0 44px rgba(0,255,136,.2)}
+.gif-card .gif-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.gif-card .gif-head h3{flex:1;margin:0;font-size:17px}
+.gif-card video.aluno-video{max-height:62dvh}
+.gif-card .gif360{margin-top:0}
 </style>
 </head>
 <body>
@@ -407,15 +461,29 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
       <p>Um ano. Um objetivo. A melhor versão de você! · <span id="savedNote">✓ salvo automaticamente</span></p>
     </div>
   </div>
+  <button class="top-btn" id="btnRight" aria-label="Abrir menu da direita" aria-expanded="false">☰<span class="lbl">Ferramentas</span></button>
   <button class="top-btn" id="btnProfileTop" aria-label="Login ou meu perfil"><span class="avatar" id="topAvatar">👤</span><span class="lbl" id="topProfileLabel">Entrar</span></button>
 </header>
+<nav class="quickbar" id="quickbar" aria-label="Botões rápidos do meu projeto">
+  <button data-quick="painel" class="on"><span class="qic">🏠</span>Painel</button>
+  <button data-quick="evolucao"><span class="qic">📈</span>Evolução</button>
+  <button data-quick="pesos"><span class="qic">⚖️</span>Pesos</button>
+  <button data-quick="objetivos"><span class="qic">🎯</span>Objetivos</button>
+  <button data-quick="ficha"><span class="qic">🧾</span>Ficha</button>
+  <button data-quick="plano"><span class="qic">💳</span>Plano</button>
+  <button data-quick="fases"><span class="qic">🗓️</span>Fases</button>
+  <button data-quick="semanas"><span class="qic">📅</span>Semanas</button>
+  <button data-quick="missao"><span class="qic">📌</span>Missão</button>
+  <button data-quick="ktp"><span class="ktp-ic" aria-hidden="true"></span>K-TP</button>
+</nav>
 <div id="scrim" aria-hidden="true"></div>
 <div class="layout">
 
   <!-- ===== MENU DA LATERAL ESQUERDA: fases e semanas ===== -->
   <aside class="side" id="leftMenu" aria-label="Menu de fases e semanas">
     <div class="side-head"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button>
-      <div><h2 id="leftCalTitle">📅 Calendário 2027</h2><p class="hint" style="margin:0">52 semanas, segunda a sexta. Toque numa semana e a mensagem abre no meio.</p></div>
+      <div style="flex:1;min-width:0"><h2 id="leftCalTitle">📅 Calendário 2027</h2><p class="hint" style="margin:0">52 semanas, segunda a sexta. Toque numa semana e a mensagem abre no meio.</p></div>
+      <button class="side-close" data-close-drawer aria-label="Fechar menu da esquerda">✕</button>
     </div>
     <button class="left-feature" data-go="jogo"><span class="ic">🎮</span><span><b>JOGO K-TP</b><span>Fitness run com câmera do corpo todo</span></span></button>
     <button class="left-feature alarm" data-go="despertador"><span class="ic">⏰</span><span><b>DESPERTADOR K-TP</b><span>Alarme que só desliga fazendo o exercício</span></span><span class="badge hidden" id="alarmBadge">0</span></button>
@@ -457,42 +525,57 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
    <div class="center-in">
 
     <section class="view on" id="view-painel" aria-label="Painel do aluno">
-      <div class="panel-head"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button>
-        <div style="flex:1;min-width:200px">
-          <span class="tag now" id="painelTag">PAINEL DO ALUNO</span>
-          <h2 class="sec" id="painelHello">Olá!</h2>
-          <p class="slogan">Um ano. Um objetivo. <b>A melhor versão de você!</b></p>
-          <p class="note">Construir. Manter. Definir. Conquistar. · <span class="ok">✓ tudo salvo automaticamente neste aparelho</span></p>
+      <div class="ptab on" data-ptab="resumo">
+        <div class="panel-head compact"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button>
+          <div style="flex:1;min-width:180px">
+            <span class="tag now" id="painelTag" style="margin-bottom:4px">PAINEL DO ALUNO</span>
+            <h2 class="sec" id="painelHello">Olá!</h2>
+            <p class="slogan" style="margin:2px 0">Um ano. Um objetivo. <b>A melhor versão de você!</b></p>
+            <p class="note">Construir. Manter. Definir. Conquistar. · <span class="ok">✓ salvo automaticamente</span></p>
+          </div>
+          <span class="selo-ic" style="width:54px;height:54px" aria-hidden="true"></span>
         </div>
-        <span class="selo-ic" style="width:64px;height:64px" aria-hidden="true"></span>
+        <div id="painelOrientacaoAviso"></div>
+        <div id="painelPosesAviso"></div>
+        <div class="kpis compact">
+          <div class="kpi"><b id="painelSemana">–</b><span id="painelSemanaSub">semana do projeto</span></div>
+          <div class="kpi"><b id="painelPeso">–</b><span>peso atual</span></div>
+          <div class="kpi"><b id="painelMissao">–</b><span>missão de hoje</span></div>
+        </div>
+        <div class="botoes-grid" id="painelBotoes"></div>
       </div>
-      <div id="painelOrientacaoAviso"></div>
-      <div id="painelPosesAviso"></div>
-      <div class="kpis">
-        <div class="kpi"><b id="painelSemana">–</b><span id="painelSemanaSub">semana do projeto</span></div>
-        <div class="kpi"><b id="painelPeso">–</b><span>peso atual</span></div>
-        <div class="kpi"><b id="painelMissao">–</b><span>missão de hoje</span></div>
-      </div>
-      <div class="grid c2">
-        <div class="card"><h3>🎯 Meus objetivos (prioridade)</h3><div id="painelObjetivos"></div></div>
-        <div class="card"><h3>💳 Plano e mensalidade</h3><div id="painelPlano"></div></div>
-        <div class="card"><h3>📈 Minha evolução</h3><canvas class="chart mini" id="painelChart" width="900" height="330" aria-label="Gráfico de evolução do peso"></canvas><p class="note" id="painelEvolucao"></p></div>
-        <div class="card"><h3>🧾 Minha ficha e personalização</h3><div id="painelFicha"></div></div>
-      </div>
-      <div class="card"><h3>🎮⏰ Jogo, despertador e evolução completa</h3>
-        <canvas class="chart" id="painelAnoChart" width="900" height="360" aria-label="Gráfico de evolução de janeiro a dezembro"></canvas>
-        <div class="legend"><span><i style="background:#00f5ff"></i>minutos de treino no mês</span><span><i style="background:#00ff88"></i>peso registrado</span></div>
-        <p class="note" id="painelTreinoResumo" style="margin-top:9px"></p>
-        <div class="row" style="margin-top:12px">
-          <button class="btn primary" data-go="jogo">🎮 Jogar K-TP</button>
-          <button class="btn" data-go="quadrante">🧍 Quadrante de poses</button>
-          <button class="btn" data-go="despertador">⏰ Despertador</button>
-          <button class="btn" data-go="evolucao">📈 Evolução do ano</button>
+      <div class="ptab" data-ptab="objetivos">
+        <div class="card compact"><h3>🎯 Meus objetivos (prioridade)</h3><div id="painelObjetivos"></div>
+          <div class="row" style="margin-top:11px"><button class="btn" data-go="orientacao">🧭 Editar objetivos na orientação</button></div>
         </div>
       </div>
-      <div class="card"><h3>⚖️ Pesos recentes</h3><div id="painelPesos"></div></div>
-      <div class="row" id="painelBotoes"></div>
-      <div class="warn">⚠️ <b>Aviso de saúde:</b> o K-TP Instrutor orienta e ensina, mas <b>não substitui médico, nutricionista nem treinador</b>. Dor aguda, tontura ou mal-estar: pare o treino e procure um profissional. Remédio e suplemento, só com orientação profissional.</div>
+      <div class="ptab" data-ptab="plano">
+        <div class="card compact"><h3>💳 Plano e mensalidade</h3><div id="painelPlano"></div>
+          <div class="row" style="margin-top:11px"><button class="btn" data-go="planos">Ver planos e valores</button><button class="btn" data-go="orientacao">🧭 Editar plano e vencimento</button></div>
+        </div>
+      </div>
+      <div class="ptab" data-ptab="evolucao">
+        <div class="card compact"><h3>🎮⏰ Jogo, despertador e evolução completa</h3>
+          <canvas class="chart" id="painelAnoChart" width="900" height="360" aria-label="Gráfico de evolução de janeiro a dezembro"></canvas>
+          <div class="legend"><span><i style="background:#00f5ff"></i>minutos de treino no mês</span><span><i style="background:#00ff88"></i>peso registrado</span></div>
+          <p class="note" id="painelTreinoResumo" style="margin-top:9px"></p>
+          <div class="botoes-grid">
+            <button class="btn primary" data-go="jogo">🎮 Jogar K-TP</button>
+            <button class="btn" data-go="quadrante">🧍 Quadrante de poses</button>
+            <button class="btn" data-go="despertador">⏰ Despertador</button>
+            <button class="btn" data-go="evolucao">📈 Evolução do ano</button>
+          </div>
+        </div>
+      </div>
+      <div class="ptab" data-ptab="ficha">
+        <div class="card compact"><h3>🧾 Meus dados do cronograma</h3><div id="painelDados"></div></div>
+        <div class="card compact"><h3>🧾 Minha ficha e personalização</h3><div id="painelFicha"></div></div>
+        <div class="warn" style="margin-top:0">⚠️ <b>Aviso de saúde:</b> o K-TP Instrutor orienta e ensina, mas <b>não substitui médico, nutricionista nem treinador</b>. Dor aguda, tontura ou mal-estar: pare o treino e procure um profissional. Remédio e suplemento, só com orientação profissional.</div>
+      </div>
+      <div class="ptab" data-ptab="pesos">
+        <div class="card compact"><h3>📈 Minha evolução</h3><canvas class="chart mini" id="painelChart" width="900" height="330" aria-label="Gráfico de evolução do peso"></canvas><p class="note" id="painelEvolucao"></p></div>
+        <div class="card compact"><h3>⚖️ Pesos recentes</h3><div id="painelPesos"></div></div>
+      </div>
     </section>
 
     <section class="view" id="view-semana" aria-label="Mensagem da semana">
@@ -560,29 +643,46 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
     </section>
 
     <section class="view" id="view-perfil" aria-label="Meu perfil e meus dados">
-      <div class="panel-head"><button class="ktp-ic" data-go="ktp" aria-label="K-TP Instrutor"></button><h2 class="sec">👤 Meu perfil</h2></div>
-      <p class="sub">Todos os seus dados, como na ficha de inscrição do projeto. Edite qualquer campo: salva automaticamente neste aparelho e entra no seu histórico.</p>
-      <div class="card" style="text-align:center">
-        <button class="avatar" id="perfilFotoBtn" style="width:104px;height:104px;font-size:34px;margin:0 auto" aria-label="Trocar foto do perfil">👤</button>
-        <h3 id="perfilNomeTitulo" style="margin-top:10px">Seu nome</h3>
-        <p class="note" id="perfilStatusLinha"></p>
-        <div class="row" style="justify-content:center;margin-top:12px">
-          <button class="btn primary" id="perfilFotoTrocar">📷 Trocar foto do perfil</button>
-          <button class="btn" id="perfilFotoRemover">Remover foto</button>
+      <div class="card compact">
+        <div class="perfil-head">
+          <button class="avatar" id="perfilFotoBtn" aria-label="Trocar foto do perfil">👤</button>
+          <div class="grow">
+            <h3 id="perfilNomeTitulo">Seu nome</h3>
+            <p class="note" id="perfilStatusLinha"></p>
+            <div class="row">
+              <button class="btn primary" id="perfilFotoTrocar">📷 Trocar foto</button>
+              <button class="btn" id="perfilFotoRemover">Remover foto</button>
+            </div>
+          </div>
+          <button class="ktp-ic" data-go="ktp" style="width:38px;height:38px" aria-label="K-TP Instrutor"></button>
         </div>
         <input type="file" id="perfilFotoInput" accept="image/*" class="hidden" aria-label="Escolher foto do perfil">
       </div>
-      <div class="card"><h3>🧾 Meus dados do cronograma</h3><div class="kv" id="perfilCronograma"></div></div>
-      <div class="card">
-        <h3>✏️ Dados pessoais e endereço (editar)</h3>
-        <div id="perfilCampos"></div>
-        <p class="note" style="margin-top:10px">Estes dados ficam só neste aparelho, salvos automaticamente. Nenhum outro aluno vê os seus dados. <b>Seu login fica salvo neste aparelho:</b> ao abrir o app você entra direto na sua conta, sem digitar de novo. Só pede login outra vez se você tocar em <b>Trocar de conta</b> ou <b>Sair da conta</b>.</p>
-        <div class="row" style="margin-top:12px">
-          <button class="btn" data-go="orientacao">🧭 Editar orientação, objetivos e plano</button>
+      <div class="subtabs" role="group" aria-label="Partes do perfil">
+        <button data-perfil-tab="dados" class="on">🧾 Meus dados</button>
+        <button data-perfil-tab="editar">✏️ Editar dados</button>
+        <button data-perfil-tab="cronograma" id="perfilTabCronograma" class="hidden">📋 Cronograma</button>
+      </div>
+      <div class="ptab on" data-perfil-panel="dados">
+        <div class="card compact"><h3>🧾 Meus dados do cronograma</h3><div id="perfilCronograma"></div><div id="perfilAnamnese"></div></div>
+        <div class="botoes-grid" style="margin-top:0">
+          <button class="btn" data-go="orientacao">🧭 Orientação, objetivos e plano</button>
           <button class="btn primary" id="btnEnviarRegistro">📤 Enviar meu registro ao instrutor</button>
-          <button class="btn" id="btnTrocarPerfil">🔁 Trocar de conta</button>
-          <button class="btn danger" id="btnSairPerfil">Sair da conta</button>
         </div>
+      </div>
+      <div class="ptab" data-perfil-panel="editar">
+        <div class="card compact">
+          <h3>✏️ Dados pessoais e endereço (editar)</h3>
+          <div id="perfilCampos"></div>
+          <div class="botoes-grid">
+            <button class="btn" id="btnTrocarPerfil">🔁 Trocar de conta</button>
+            <button class="btn danger" id="btnSairPerfil">Sair da conta</button>
+          </div>
+          <p class="note" style="margin-top:10px">Estes dados ficam só neste aparelho, salvos automaticamente. Nenhum outro aluno vê os seus dados. <b>Seu login fica salvo neste aparelho:</b> ao abrir o app você entra direto na sua conta, sem digitar de novo. Só pede login outra vez se você tocar em <b>Trocar de conta</b> ou <b>Sair da conta</b>.</p>
+        </div>
+      </div>
+      <div class="ptab" data-perfil-panel="cronograma">
+        <div class="card compact"><h3>📋 Seu registro no cronograma do instrutor</h3><div id="perfilReg"></div></div>
       </div>
     </section>
 
@@ -1047,6 +1147,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 
   <!-- ===== MENU DA LATERAL DIREITA: perfil e ferramentas ===== -->
   <aside class="side" id="rightMenu" aria-label="Perfil e ferramentas">
+    <div class="side-top"><h2>👤 Perfil e ferramentas</h2><button class="side-close" data-close-drawer aria-label="Fechar menu da direita">✕</button></div>
     <div class="profile">
       <button class="avatar" id="sideAvatar" aria-label="Abrir meu perfil">👤</button>
       <h3 id="profileName">Seu perfil</h3>
@@ -1146,6 +1247,15 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
   </div>
 </div>
 
+<!-- ===== PLAYER DO GIF DA FASE (abre so pelo botao da fase) ===== -->
+<div id="gifModal" role="dialog" aria-modal="true" aria-label="GIF da fase">
+  <div class="gif-card">
+    <div class="gif-head"><h3 id="gifTitulo">🎬 GIF da fase</h3>
+      <button class="side-close" id="gifFechar" aria-label="Fechar GIF">✕</button></div>
+    <div id="gifCorpo"></div>
+  </div>
+</div>
+
 <!-- ===== POP-UP DE LOGIN ===== -->
 <div id="loginModal" role="dialog" aria-modal="true" aria-label="Login do Projeto Transformação">
   <div class="login-card">
@@ -1225,8 +1335,7 @@ var ADM_EMAIL_HASH = "e8137b046b970f1e05e9ddfc4c6012444e953b1539b17827480ffc3177
    nao vai neste arquivo, entao visitante/aluno nao abre a lista. Sem CPF,
    contato, saude, valores ou ID em texto puro: dados completos continuam so
    na importacao local do ADM, neste aparelho. */
-var ALUNOS_REAIS_CODIFICADOS =
-  "";
+var ALUNOS_REAIS_CODIFICADOS = "";
 var ALUNOS_REAIS_CACHE = null,ALUNOS_REAIS_CACHE_CHAVE = "";
 function alunosReais(){
   var chave=(typeof db!=="undefined"&&db&&db.chaveAlunos)||"";
@@ -1759,17 +1868,61 @@ var SECTION_INTRO={
 };
 var currentView="painel";
 var VIEW_LABELS={painel:"Meu painel",semana:"Mensagem da semana",semanas:"Calendário das 52 semanas",orientacao:"Minha orientação",perfil:"Meu perfil",missao:"Missão de hoje",peso:"Peso da semana",ano:"Ano inteiro",aprender:"Aprender",calc:"Calculadora",ktp:"K-TP Instrutor",planos:"Planos e valores",avulsa:"Aula avulsa",horarios:"Horários e vagas",linha:"Linha do tempo",contato:"Contato",inscricao:"Inscrição oficial",jogo:"Jogo K-TP",despertador:"Despertador K-TP",quadrante:"Quadrante de poses",evolucao:"Evolução completa",avisos:"Avisos dos alunos",cronograma:"Cronograma",aluno:"Dados do aluno"};
-function go(view,silent){
+var painelTabAtual="resumo",perfilTabAtual="dados";
+function setPainelTab(tab){
+  painelTabAtual=tab||"resumo";
+  document.querySelectorAll("#view-painel .ptab").forEach(function(el){
+    el.classList.toggle("on",el.getAttribute("data-ptab")===painelTabAtual);});
+}
+function setPerfilTab(tab){
+  perfilTabAtual=tab||"dados";
+  document.querySelectorAll("#view-perfil .ptab").forEach(function(el){
+    el.classList.toggle("on",el.getAttribute("data-perfil-panel")===perfilTabAtual);});
+  document.querySelectorAll("[data-perfil-tab]").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-perfil-tab")===perfilTabAtual);});
+}
+function syncQuick(view,tab){
+  var key=null;
+  if(view==="painel")key=tab==="resumo"?"painel":tab;
+  else if(view==="perfil")key="ficha";
+  else if(view==="ano"||view==="linha")key="fases";
+  else if(view==="semanas"||view==="semana")key="semanas";
+  else if(view==="peso")key="pesos";
+  else if(view==="evolucao")key="evolucao";
+  else if(view==="missao")key="missao";
+  else if(view==="ktp")key="ktp";
+  else if(view==="planos")key="plano";
+  else if(view==="orientacao")key="objetivos";
+  document.querySelectorAll("#quickbar button").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-quick")===key);});
+}
+function go(view,silent,tab){
   if(!me()&&view!=="inscricao"){openLogin();return;}
   if((view==="cronograma"||view==="aluno"||view==="avisos")&&!isAdm()){toast("Essa área é só do dono (adm).");go("painel",true);return;}
   if(view!==currentView&&typeof pararCameraSeSair==="function")pararCameraSeSair(view);
   currentView=view;
   document.querySelectorAll("section.view").forEach(function(s){s.classList.toggle("on",s.id==="view-"+view);});
-  document.querySelectorAll("nav.bottombar button").forEach(function(b){
+  document.querySelectorAll("#quickbar button").forEach(function(b){
+  b.addEventListener("click",function(){
+    interacted=true;
+    var q=b.getAttribute("data-quick");
+    if(q==="painel")go("painel",false,"resumo");
+    else if(q==="evolucao"||q==="pesos"||q==="objetivos"||q==="ficha"||q==="plano")go("painel",false,q);
+    else if(q==="fases")go("ano");
+    else go(q);
+  });
+});
+document.querySelectorAll("[data-perfil-tab]").forEach(function(b){
+  b.addEventListener("click",function(){interacted=true;setPerfilTab(b.getAttribute("data-perfil-tab"));});
+});
+document.querySelectorAll("nav.bottombar button").forEach(function(b){
     var n=b.getAttribute("data-nav");
     b.classList.toggle("on",n===view||(n==="semanas"&&view==="semana")||(n==="perfil"&&view==="perfil"));
   });
   closeDrawers();
+  if(view==="painel")setPainelTab(tab||"resumo");
+  if(view==="perfil")setPerfilTab(tab||"dados");
+  syncQuick(view,view==="painel"?(tab||"resumo"):tab);
   var c=$("center");if(c)c.scrollTop=0;
   if(view==="inscricao")loadInscricao();
   if(view==="peso")renderPeso();
@@ -1786,24 +1939,28 @@ function go(view,silent){
 }
 document.addEventListener("click",function(e){
   interacted=true;
+  var fg=e.target.closest("[data-fill-go]");
+  if(fg){go(fg.getAttribute("data-fill-go"),false,fg.getAttribute("data-fill-tab")||undefined);return;}
+  var gc=e.target.closest("[data-gif-cronograma]");
+  if(gc){abrirGifCronograma(gc.getAttribute("data-gif-cronograma"));return;}
+  var gf=e.target.closest("[data-gif-registro-fase]");
+  if(gf){abrirGifRegistroFase(Number(gf.getAttribute("data-gif-registro-fase")));return;}
+  var gi=e.target.closest("[data-gif-registro-idx]");
+  if(gi){abrirGifRegistroIdx(Number(gi.getAttribute("data-gif-registro-idx")));return;}
   var g=e.target.closest("[data-go]");if(g){go(g.getAttribute("data-go"));return;}
   var l=e.target.closest("[data-learn]");if(l){setLearnCat(l.getAttribute("data-learn"));go("aprender");}
 });
 document.querySelectorAll("nav.bottombar button").forEach(function(b){
   b.addEventListener("click",function(){
     interacted=true;var n=b.getAttribute("data-nav");
-    if(n==="semanas"){
-      if(window.innerWidth<1024)openDrawer("leftMenu","btnLeft");
-      else go("semanas");
-      return;
-    }
+    if(n==="semanas"){openDrawer("leftMenu","btnLeft");return;}
     go(n);
   });
 });
 function closeDrawers(){
   ["leftMenu","rightMenu"].forEach(function(id){var el=$(id);if(el)el.classList.remove("open");});
   var sc=$("scrim");if(sc)sc.classList.remove("on");
-  var bl=$("btnLeft");if(bl)bl.setAttribute("aria-expanded","false");
+  ["btnLeft","btnRight"].forEach(function(id){var b=$(id);if(b)b.setAttribute("aria-expanded","false");});
 }
 function openDrawer(id,btnId){
   var el=$(id),was=el.classList.contains("open");
@@ -1811,8 +1968,12 @@ function openDrawer(id,btnId){
   if(!was){el.classList.add("open");$("scrim").classList.add("on");if(btnId&&$(btnId))$(btnId).setAttribute("aria-expanded","true");}
 }
 $("btnLeft").addEventListener("click",function(){interacted=true;openDrawer("leftMenu","btnLeft");});
+$("btnRight").addEventListener("click",function(){interacted=true;openDrawer("rightMenu","btnRight");});
+document.querySelectorAll("[data-close-drawer]").forEach(function(b){
+  b.addEventListener("click",function(){interacted=true;closeDrawers();});
+});
 $("scrim").addEventListener("click",closeDrawers);
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDrawers();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDrawers();fecharGifModal();}});
 $("btnKtpTop").addEventListener("click",function(){interacted=true;go("ktp");});
 $("btnProfileTop").addEventListener("click",function(){
   interacted=true;
@@ -2223,12 +2384,10 @@ function renderPainel(){
     var v=recs[recs.length-1].peso-recs[0].peso;
     $("painelEvolucao").textContent=recs.length+" registro(s) · de "+recs[0].peso.toLocaleString("pt-BR")+" kg para "+recs[recs.length-1].peso.toLocaleString("pt-BR")+" kg ("+(v>0?"+":"")+v.toLocaleString("pt-BR",{maximumFractionDigits:1})+" kg)"+(recs[recs.length-1].cintura?" · cintura "+recs[recs.length-1].cintura+" cm":"")+".";
   }else $("painelEvolucao").textContent="Registre o primeiro peso (seg 01:00 até sex 23:59) para eu desenhar sua evolução.";
+  var pd=$("painelDados");if(pd)pd.innerHTML=dadosCronogramaHtml(u);
   var pers=personalizacaoTxt(u);
-  $("painelFicha").innerHTML='<div class="kv">'+
-    "<div><span>Nível</span><b>"+esc(o.nivel||"não informado")+"</b></div>"+
-    "<div><span>Status</span><b>"+(u.tipo==="adm"?"ADM (dono)":u.tipo==="id"?"ATIVO (ID)":"Conta no aparelho")+"</b></div>"+
-    "</div>"+(pers?'<p style="margin-top:9px"><b>Sua personalização:</b> '+esc(pers)+'.</p>':'<p class="note" style="margin-top:9px">Sem personalização informada ainda.</p>')+
-    '<div class="row" style="margin-top:11px"><button class="btn" data-go="perfil">Ver ficha completa</button><button class="btn" data-go="orientacao">Editar orientação</button></div>';
+  $("painelFicha").innerHTML=(pers?'<p><b>Sua personalização:</b> '+esc(pers)+'.</p>':'<p class="note">Sem personalização informada ainda.</p>')+
+    '<div class="botoes-grid"><button class="btn" data-go="perfil">Ver ficha completa</button><button class="btn" data-go="orientacao">Editar orientação</button></div>';
   $("painelPesos").innerHTML=recs.length?
     recs.slice(-4).reverse().map(function(r){
       return'<div class="peso-row"><span>'+esc(new Date(r.data+"T12:00:00").toLocaleDateString("pt-BR"))+(r.cintura?" · cintura "+esc(r.cintura)+" cm":"")+'</span><b>'+Number(r.peso).toLocaleString("pt-BR")+' kg</b></div>';
@@ -2371,7 +2530,7 @@ function renderPhases(){
       "<h3>"+esc(p.nome)+"</h3><p><b>Objetivo:</b> "+esc(p.objetivo)+"</p>"+
       "<ul><li><b>Treino:</b> "+esc(p.treino)+"</li><li><b>Dieta:</b> "+esc(p.dieta)+"</li><li><b>Mentalidade:</b> "+esc(p.mente)+"</li></ul>"+
       '<div class="row" style="margin-top:12px"><button class="btn primary" data-listen-phase="'+p.id+'">▶ Ouvir o K-TP</button>'+
-      '<button class="btn" data-weeks-phase="'+p.id+'">Ver as semanas</button></div>';
+      '<button class="btn" data-weeks-phase="'+p.id+'">Ver as semanas</button>'+gifFaseBtnHtml(p)+'</div>';
     box.appendChild(card);
   });
   box.querySelectorAll("[data-listen-phase]").forEach(function(b){b.addEventListener("click",function(){interacted=true;speak(phaseSpeech(PHASES[Number(b.getAttribute("data-listen-phase"))-1]));});});
@@ -2753,6 +2912,44 @@ function fieldVal(campos,chaves){
   }
   return "";
 }
+
+/* Meus dados do cronograma: grade compacta no mesmo padrao em todas as
+   telas/contas, preenchida da conta + orientacao + registro do cronograma.
+   Campo vazio vira botao curto para preencher, sem ocupar a tela. */
+function campoReg(reg,chaves){
+  if(!reg)return"";
+  var v=fieldVal(reg.campos||{},chaves);
+  return v==null?"":String(v).trim();
+}
+function dadosCronogramaHtml(u){
+  var o=u.orientacao||{},p=u.perfil||{},recs=sortedRecs(u);
+  var reg=(typeof meuRegistroCronograma==="function")?meuRegistroCronograma(u):null;
+  var mi=mensalidadeInfo(u);
+  var nome=u.nome||p.nome||(reg&&reg.nome)||campoReg(reg,["nome","aluno","nome completo"])||"";
+  var objetivos=(o.objetivos||[]).length?(o.objetivos.map(function(x,i){return (i+1)+"º "+x;}).join(" · ")):campoReg(reg,["objetivos","objetivo"]);
+  var diasTxt=((o.dias||[]).join(", ")||campoReg(reg,["dias","dias de treino"]));
+  var horarioTxt=o.horario||campoReg(reg,["horario","horário"]);
+  var vencTxt=mi.vencimento?fmtDate(mi.vencimento)+(mi.dias<0?" · VENCIDO":mi.dias===0?" · vence hoje":mi.dias<=5?" · faltam "+mi.dias+" dia(s)":""):campoReg(reg,["vencimento","proximo vencimento","próximo vencimento"]);
+  var pesoTxt=recs.length?Number(recs[recs.length-1].peso).toLocaleString("pt-BR")+" kg":campoReg(reg,["peso","peso atual"]);
+  var linhas=[
+    {rotulo:"Nome",valor:nome,cls:"span2",fill:["perfil","editar"]},
+    {rotulo:"Status",valor:u.tipo==="adm"?"ADM (dono)":u.tipo==="id"?"ATIVO":(campoReg(reg,["status"])||"Conta no aparelho")},
+    {rotulo:"Objetivos (prioridade)",valor:objetivos,cls:"wide",fill:["orientacao"]},
+    {rotulo:"Nível de atividade",valor:o.nivel||campoReg(reg,["nivel","nível","nivel de atividade"]),fill:["orientacao"]},
+    {rotulo:"Personalização",valor:personalizacaoTxt(u)||campoReg(reg,["personalizacao","personalização"]),cls:"wide",fill:["orientacao"]},
+    {rotulo:"Plano",valor:mi.plano?mi.plano.nome:campoReg(reg,["plano"]),fill:["orientacao"]},
+    {rotulo:"Mensalidade",valor:mi.plano?"R$ "+mi.plano.valor+",00"+(mi.plano.matricula?" · matrícula R$ "+mi.plano.matricula+",00":" · matrícula grátis"):campoReg(reg,["mensalidade","valor"]),fill:["orientacao"]},
+    {rotulo:"Dias / horário",valor:(diasTxt||"")+(horarioTxt?(diasTxt?" · ":"")+horarioTxt:""),fill:["orientacao"]},
+    {rotulo:"Próximo vencimento",valor:vencTxt,fill:["orientacao"]},
+    {rotulo:"Peso atual",valor:pesoTxt,fill:["peso"]},
+    {rotulo:"Evolução",valor:recs.length>1?((recs[recs.length-1].peso-recs[0].peso>0?"+":"")+(recs[recs.length-1].peso-recs[0].peso).toLocaleString("pt-BR",{maximumFractionDigits:1})+" kg em "+recs.length+" registros"):"",cls:"span2",fill:["peso"]}
+  ];
+  return '<div class="dados-grid">'+linhas.map(function(l){
+    var corpo=l.valor?("<b>"+esc(l.valor)+"</b>"):
+      ('<button class="fill-btn" data-fill-go="'+l.fill[0]+'"'+(l.fill[1]?' data-fill-tab="'+l.fill[1]+'"':"")+'>preencher ›</button>');
+    return '<div class="dado'+(l.cls?" "+l.cls:"")+'"><span>'+esc(l.rotulo)+"</span>"+corpo+"</div>";
+  }).join("")+"</div>";
+}
 function renderPerfil(){
   var u=me();if(!u)return;
   var o=u.orientacao||{},p=u.perfil||{},recs=sortedRecs();
@@ -2760,33 +2957,21 @@ function renderPerfil(){
   $("perfilNomeTitulo").textContent=u.nome||(u.tipo==="id"?"Aluno ativo":"Seu nome");
   $("perfilStatusLinha").textContent=(u.tipo==="adm"?"👑 ADM (dono) · instrutor do projeto":u.tipo==="id"?"Status: ATIVO · entrou pelo ID":"Conta criada neste aparelho")+
     (p.email||u.email?" · "+(p.email||u.email):"");
-  var mi=mensalidadeInfo(u);
-  var linhas=[
-    ["Nome",u.nome||p.nome||"—"],
-    ["Status",u.tipo==="adm"?"ADM (dono)":u.tipo==="id"?"ATIVO":"Conta no aparelho"],
-    ["Objetivos (prioridade)",(o.objetivos||[]).map(function(x,i){return (i+1)+"º "+x;}).join(" · ")||"não preenchido"],
-    ["Nível de atividade",o.nivel||"não informado"],
-    ["Personalização",personalizacaoTxt(u)||"nenhuma informada"],
-    ["Plano",mi.plano?mi.plano.nome:"não escolhido"],
-    ["Mensalidade",mi.plano?"R$ "+mi.plano.valor+",00"+(mi.plano.matricula?" · matrícula R$ "+mi.plano.matricula+",00":" · matrícula grátis"):"—"],
-    ["Dias / horário",((o.dias||[]).join(", ")||"—")+(o.horario?" · "+o.horario:"")],
-    ["Próximo vencimento",mi.vencimento?fmtDate(mi.vencimento)+(mi.dias<0?" · VENCIDO":mi.dias<=5?" · faltam "+mi.dias+" dia(s)":""):"informe na orientação"],
-    ["Peso atual",recs.length?Number(recs[recs.length-1].peso).toLocaleString("pt-BR")+" kg":"sem registro"],
-    ["Evolução",recs.length>1?((recs[recs.length-1].peso-recs[0].peso>0?"+":"")+(recs[recs.length-1].peso-recs[0].peso).toLocaleString("pt-BR",{maximumFractionDigits:1})+" kg em "+recs.length+" registros"):"—"]
-  ];
+  $("perfilCronograma").innerHTML=dadosCronogramaHtml(u);
+  var anam=[];
   for(var q=1;q<=9;q++){
     var resp=o.anamnese&&o.anamnese["Q"+q];
-    if(resp)linhas.push(["Anamnese Q"+q,resp]);
+    if(resp)anam.push('<div class="dado"><span>Anamnese Q'+q+"</span><b>"+esc(resp)+"</b></div>");
   }
-  var html='<div class="kv">'+linhas.map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>";}).join("")+"</div>";
+  $("perfilAnamnese").innerHTML=anam.length?'<div class="anamnese-grid">'+anam.join("")+"</div>":"";
   var reg=meuRegistroCronograma(u);
-  var meuVideo=videoCronogramaLogado()||videoCronogramaDe(reg);
-  if(meuVideo)html='<h3 style="margin:0 0 8px">🎬 Vídeo do meu cronograma</h3><video class="aluno-video" controls playsinline loop preload="metadata" src="'+esc(meuVideo.url)+'"></video><p class="note" style="margin:9px 0 14px">'+esc(meuVideo.pasta)+'/assets/gifs/'+esc(meuVideo.arquivo)+' · toca aqui dentro do app. Se não carregar, <a href="'+esc(meuVideo.pagina)+'" target="_blank" rel="noopener">abrir o MP4 original</a>.</p>'+html;
-  if(reg){
-    html+='<h3 style="margin:16px 0 8px">📋 Seu registro no cronograma do instrutor</h3><div class="kv">'+
-      Object.keys(reg.campos||{}).map(function(k){return"<div><span>"+esc(k)+"</span><b>"+esc(reg.campos[k])+"</b></div>";}).join("")+"</div>";
-  }
-  $("perfilCronograma").innerHTML=html;
+  var temReg=!!(reg&&Object.keys(reg.campos||{}).length);
+  $("perfilTabCronograma").classList.toggle("hidden",!temReg);
+  if(temReg){
+    $("perfilReg").innerHTML='<div class="dados-grid">'+Object.keys(reg.campos).map(function(k){
+      return '<div class="dado"><span>'+esc(k)+"</span><b>"+esc(reg.campos[k])+"</b></div>";
+    }).join("")+"</div>";
+  }else if(perfilTabAtual==="cronograma")setPerfilTab("dados");
   var box=$("perfilCampos");box.innerHTML="";
   PERFIL_CAMPOS.forEach(function(c){
     var lab=document.createElement("label");lab.className="f";
@@ -3178,11 +3363,68 @@ function videoCronogramaLogado(){
   for(var i=0;i<VIDEOS_CRONOGRAMA.length;i++)if(sha256(VIDEOS_CRONOGRAMA[i].id)===h)return VIDEOS_CRONOGRAMA[i];
   return null;
 }
-function videoCronogramaHtml(v){
-  return '<div class="card"><h3>🎬 Vídeo do cronograma</h3>'+
-    '<video class="aluno-video" controls playsinline loop preload="metadata" src="'+esc(v.url)+'"></video>'+
-    '<p class="note" style="margin-top:9px">'+esc(v.pasta)+'/assets/gifs/'+esc(v.arquivo)+' · toca aqui dentro do app. Se não carregar, <a href="'+esc(v.pagina)+'" target="_blank" rel="noopener">abrir o MP4 original</a>.</p></div>';
+function faseDoArquivoGif(v){
+  var base=normTxt(String(v.arquivo||"").replace(/\.[a-z0-9]+$/i,"")).replace(/[^a-z0-9]/g,"");
+  for(var i=0;i<PHASES.length;i++){
+    if(normTxt(PHASES[i].curto).replace(/[^a-z0-9]/g,"")===base)return PHASES[i];
+  }
+  return null;
 }
+function videoCronogramaHtml(v){
+  var f=faseDoArquivoGif(v);
+  return '<div class="card compact"><div class="row">'+
+    '<button class="btn gifbtn" data-gif-cronograma="'+esc(v.id)+'">🎬 GIF '+(f?esc(f.curto):"da fase")+'</button>'+
+    '<span class="note">Toque para assistir aqui dentro do app.</span></div></div>';
+}
+/* botao do GIF dentro da fase: so aparece na fase que tem video/GIF;
+   fase sem video ganha o botao de gravar no quadrante. */
+function gifFaseBtnHtml(p){
+  var u=me();
+  if(u){
+    var v=videoCronogramaLogado()||videoCronogramaDe(meuRegistroCronograma(u));
+    if(v){var f=faseDoArquivoGif(v);if(f&&f.id===p.id)
+      return '<button class="btn gifbtn" data-gif-cronograma="'+esc(v.id)+'">🎬 GIF '+esc(p.curto)+'</button>';}
+    if(typeof registroFaseDe==="function"&&registroFaseDe(u,EDITION_YEAR,p.id))
+      return '<button class="btn gifbtn" data-gif-registro-fase="'+p.id+'">🎬 GIF '+esc(p.curto)+'</button>';
+    if(u.tipo!=="adm"&&p.id>=1&&p.id<=4)
+      return '<button class="btn" data-go="quadrante">🧍 Gravar vídeo da fase</button>';
+  }
+  return "";
+}
+function abrirGifModal(titulo,corpoHtml){
+  $("gifTitulo").textContent=titulo;
+  $("gifCorpo").innerHTML=corpoHtml;
+  $("gifModal").classList.add("on");
+  if(typeof hidratarMidia==="function")hidratarMidia($("gifCorpo"));
+}
+function fecharGifModal(){
+  var m=$("gifModal");if(!m||!m.classList.contains("on"))return;
+  m.querySelectorAll("video").forEach(function(v){try{v.pause();}catch(e){}});
+  m.classList.remove("on");$("gifCorpo").innerHTML="";
+}
+function abrirGifCronograma(id){
+  var v=null;
+  for(var i=0;i<VIDEOS_CRONOGRAMA.length;i++)if(VIDEOS_CRONOGRAMA[i].id===id)v=VIDEOS_CRONOGRAMA[i];
+  if(!v)return;
+  var f=faseDoArquivoGif(v);
+  abrirGifModal("🎬 GIF "+(f?f.curto:"da fase"),
+    '<video class="aluno-video" controls playsinline loop autoplay preload="metadata" src="'+esc(v.url)+'"></video>'+
+    '<p class="note" style="margin-top:9px">Toca aqui dentro do app. Se não carregar, <a href="'+esc(v.pagina)+'" target="_blank" rel="noopener">abrir o MP4 original</a>.</p>');
+}
+function abrirGifRegistroIdx(idx){
+  var u=me();if(!u)return;
+  var r=(u.posesFase||[])[idx];if(!r)return;
+  abrirGifModal(r.treino?"🧍 Treino de poses":"🎬 GIF "+(r.fase||"da fase"),
+    '<p class="note" style="margin-bottom:9px">'+esc(fmtQuando(r.quando))+'</p>'+registroPosesHtml(r));
+}
+function abrirGifRegistroFase(faseId){
+  var u=me();if(!u)return;
+  var r=registroFaseDe(u,EDITION_YEAR,faseId);if(!r)return;
+  abrirGifModal("🎬 GIF "+(r.fase||"da fase"),
+    '<p class="note" style="margin-bottom:9px">'+esc(fmtQuando(r.quando))+'</p>'+registroPosesHtml(r));
+}
+$("gifFechar").addEventListener("click",fecharGifModal);
+$("gifModal").addEventListener("click",function(e){if(e.target===this)fecharGifModal();});
 
 /* ============ PASTA DE CADA ALUNO NO REPOSITORIO DE DADOS ============
    Estrutura pronta para o repositorio PRIVADO de dados (nunca o ktp
@@ -6120,13 +6362,14 @@ function registroPosesHtml(r){
 }
 function historicoPosesHtml(u,limite){
   ensureUserData(u);
-  var lista=(u.posesFase||[]).slice().reverse();
+  var lista=(u.posesFase||[]).map(function(r,i){return{r:r,i:i};}).reverse();
   if(limite)lista=lista.slice(0,limite);
   if(!lista.length)return '<p class="note">Nenhum vídeo de fase nem treino de poses ainda. Ligue a câmera frontal aqui em cima e faça as 4 poses comigo orientando.</p>';
-  return lista.map(function(r){
-    return '<div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px">'+
-      '<b>'+(r.treino?"🧍 Treino de poses":"🎬 Vídeo da fase "+esc(r.fase)+" · "+r.ano)+'</b>'+
-      ' <span class="note">'+esc(fmtQuando(r.quando))+'</span>'+registroPosesHtml(r)+'</div>';
+  return lista.map(function(x){
+    var r=x.r;
+    return '<div class="row" style="border-top:1px solid var(--line);padding-top:11px;margin-top:11px">'+
+      '<button class="btn gifbtn" data-gif-registro-idx="'+x.i+'">🎬 GIF '+(r.treino?"treino de poses":esc(r.fase||"da fase"))+'</button>'+
+      '<span class="note">'+(r.treino?"Treino de poses":"Vídeo da fase "+esc(r.fase||"")+" · "+r.ano)+' · '+esc(fmtQuando(r.quando))+'</span></div>';
   }).join("");
 }
 function renderFasesQuad(){
@@ -6135,9 +6378,11 @@ function renderFasesQuad(){
   var rotulos={feita:"✅ feita","entrou-depois":"entrou depois, não cobrada",
     atrasada:"🔴 atrasada — faça agora",pendente:"🟡 cobrando agora",futura:"ainda vem"};
   $("quadFases").innerHTML=st.fases.map(function(f){
+    var gifBtn=gifFaseBtnHtml(f.fase);
     return '<div class="quad-fase '+f.estado+'"><b>'+esc(f.fase.nome)+'</b> · '+esc(f.fase.mesesTxt)+
       '<br>'+rotulos[f.estado]+
-      (f.registro?" · vídeo feito em "+esc(fmtQuando(f.registro.quando)):"")+'</div>';
+      (f.registro?" · vídeo feito em "+esc(fmtQuando(f.registro.quando)):"")+
+      (gifBtn?'<div class="row" style="margin-top:9px">'+gifBtn+"</div>":"")+'</div>';
   }).join("");
   $("quadFasesNota").innerHTML=u.tipo==="adm"?
     "Você está como <b>dono (ADM)</b>: aqui você testa e treina as poses; o registro de fase que vale é o de cada aluno, na conta dele, e você vê tudo no Cronograma.":
