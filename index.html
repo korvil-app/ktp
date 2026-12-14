@@ -8732,5 +8732,11 @@ window.__ptTest={
 };
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<button id="korvil-instalar-app" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2147483647;background:linear-gradient(135deg,#762ed0,#00b8d9);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 15px system-ui,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Instalar app</button>
+<script>(function(){var p=null,b=document.getElementById('korvil-instalar-app');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.style.display='block';
+if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
+b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
+addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
 </body>
 </html>
