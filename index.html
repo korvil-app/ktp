@@ -311,12 +311,15 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 @media(max-width:560px){.cam-stage{aspect-ratio:3/4}.game-canvas{height:205px}.alarm-card{align-items:flex-start;flex-wrap:wrap}.alarm-time{font-size:30px}.month-row{grid-template-columns:38px 1fr}.month-row strong{grid-column:2;text-align:left}}
 /* ===== quadrante holográfico de poses ===== */
 .left-feature.quad{border-color:#00ff88;background:rgba(0,255,136,.07);box-shadow:0 0 16px rgba(0,255,136,.14)}
-.quad-stage{position:relative;border:1px solid var(--acc);border-radius:18px;overflow:hidden;background:#02080a;aspect-ratio:3/4;max-height:70dvh;width:min(100%,calc(70dvh*.75));margin:0 auto;box-shadow:0 0 26px rgba(0,245,255,.18)}
-.quad-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1);background:#02080a}
+.quad-stage{position:relative;left:50%;transform:translateX(-50%);border:1px solid var(--acc);border-radius:18px;overflow:hidden;background:#02080a;aspect-ratio:3/4;max-height:84dvh;width:min(calc(100vw - 14px),calc(84dvh*.75),640px);margin:0;box-shadow:0 0 26px rgba(0,245,255,.18)}
+.quad-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1);background:#02080a;filter:brightness(1.14) contrast(1.06) saturate(1.06)}
+.quad-stage.quad-full{position:fixed;inset:0;left:0;transform:none;width:100dvw;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;z-index:400}
+#quadFullExit{position:absolute;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:none;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:rgba(0,0,0,.78);color:#fff;font-weight:900}
+.quad-stage.quad-full #quadFullExit{display:block}
 .quad-stage canvas.holo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .quad-stage .cam-empty{z-index:3}
 .quad-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:4}
-.quad-hud span{background:rgba(0,0,0,.8);border:1px solid rgba(0,245,255,.55);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}
+.quad-hud span{background:rgba(0,0,0,.55);border:1px solid rgba(0,245,255,.45);color:#fff;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
 .quad-hud span.ok{border-color:var(--green);color:#b8ffd9}
 .quad-hud span.bad{border-color:var(--red);color:#ffc4c4}
 .quad-hud span.ouvindo{border-color:var(--green);color:#b8ffd9;box-shadow:0 0 14px rgba(0,255,136,.55)}
@@ -350,6 +353,33 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 .pose-cell .pc b{color:#fff;display:block;font-size:13px}
 .pose-cell .row{margin:0 10px 10px}
 .gif360{width:min(100%,330px);aspect-ratio:3/4;object-fit:cover;display:block;margin:10px auto;border:1px solid var(--acc);border-radius:16px;background:#000;box-shadow:0 0 22px rgba(0,245,255,.2)}
+/* ===== IA K-TP flutuante: todas as paginas/telas/contas ===== */
+.left-sep{font-size:12.5px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;margin:16px 0 9px}
+#ktpFab{position:fixed;right:14px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:68px;height:68px;border-radius:50%;background:var(--ktp) center/cover no-repeat #000;border:3px solid var(--acc);box-shadow:0 0 22px rgba(0,245,255,.55),0 8px 24px rgba(0,0,0,.7);z-index:520;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:0}
+#ktpFab:active{cursor:grabbing}
+#ktpFab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#ktpFab.dragging{cursor:grabbing;transform:scale(1.08);box-shadow:0 0 34px rgba(0,255,136,.75),0 12px 30px rgba(0,0,0,.8)}
+#ktpFab.talking{animation:pulse 1s ease-in-out infinite}
+#ktpFab .ktp-fab-dot{position:absolute;right:1px;bottom:3px;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid #000;pointer-events:none}
+#ktpFab .ktp-fab-lbl{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#000;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:900;letter-spacing:.06em;pointer-events:none;white-space:nowrap}
+#ktpMini{position:fixed;left:10px;top:10px;width:min(384px,calc(100vw - 20px));height:min(560px,calc(100dvh - 20px));display:none;flex-direction:column;background:#0a0a0a;border:1px solid var(--acc);border-radius:18px;box-shadow:0 0 40px rgba(0,245,255,.35),0 18px 44px rgba(0,0,0,.85);z-index:510;overflow:hidden}
+#ktpMini.on{display:flex}
+.ktp-mini-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:11px 12px;background:#001a1a;border-bottom:1px solid #0a3a3a}
+.ktp-mini-head .ktp-ic{width:46px;height:46px}
+.ktp-mini-head .grow{flex:1;min-width:0}
+.ktp-mini-head b{display:block;font-size:15.5px}
+.ktp-mini-head span{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+.ktp-mini-head button{min-width:44px;min-height:44px;border-radius:11px;border:1px solid var(--line2);background:#000;color:var(--acc);font-weight:900;font-size:16px;padding:6px 9px}
+#ktpMiniLog{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:12px}
+#ktpMiniLog .msgrow{max-width:96%}
+#ktpMiniLog .msgrow .ktp-ic,#ktpMiniLog .msgrow .avatar{width:32px;height:32px;font-size:12px}
+#ktpMiniLog .msg{font-size:14px;padding:10px 12px}
+.ktp-mini-foot{flex:0 0 auto;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);background:#050505}
+#ktpMiniNote{font-size:12px;color:var(--mut);line-height:1.45;margin-top:7px}
+#ktpMiniNote:empty{display:none}
+.ktp-mini-voice{display:flex;gap:8px;margin-top:8px}
+.ktp-mini-voice button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line2);background:#111;font-weight:800;font-size:12.5px;color:#fff;padding:8px 6px}
+@media(max-width:420px){#ktpFab{width:62px;height:62px}}
 </style>
 </head>
 <body>
@@ -378,6 +408,30 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
     <button class="left-feature quad" data-go="quadrante"><span class="ic">🧍</span><span><b>QUADRANTE HOLOGRÁFICO</b><span>Vídeo da fase: 4 poses, corpo todo</span></span><span class="badge hidden" id="quadBadge">!</span></button>
     <button class="left-feature" data-go="evolucao"><span class="ic">📈</span><span><b>EVOLUÇÃO DO ANO</b><span>Janeiro a dezembro, desde a inscrição</span></span></button>
     <button class="left-feature hidden" id="btnAvisosAdmLeft" data-go="avisos"><span class="ic">🔔</span><span><b>AVISOS DOS ALUNOS</b><span>Perguntas, evolução e tudo que mexerem</span></span><span class="badge hidden" id="avisosBadge">0</span></button>
+    <h3 class="left-sep">Tudo do app — um botão para cada coisa</h3>
+    <button class="tool-btn" data-go="painel"><span class="ic">🏠</span><span><b>Painel</b><span>Meu painel, todas as suas coisas</span></span></button>
+    <button class="tool-btn" data-go="semanas"><span class="ic">☰</span><span><b>Menu — calendário das 52 semanas</b><span>Fases e semanas, segunda a sexta</span></span></button>
+    <button class="tool-btn hot" data-go="peso"><span class="ic">⚖️</span><span><b>Peso</b><span>Peso da semana, seg 01:00 até sex 23:59</span></span></button>
+    <button class="tool-btn hot" id="btnKtpMiniLeft"><span class="ktp-ic"></span><span><b>K-TP Instrutor — mini chat</b><span>Abre a mini tela do chat onde o ícone estiver</span></span></button>
+    <button class="tool-btn" data-go="ktp"><span class="ic">🎙️</span><span><b>K-TP Instrutor — tela do chat</b><span>Pergunte tudo, por voz ou texto</span></span></button>
+    <button class="tool-btn" data-go="perfil"><span class="ic">👤</span><span><b>Perfil</b><span>Meu perfil e meus dados</span></span></button>
+    <button class="tool-btn" data-go="missao"><span class="ic">🎯</span><span><b>Missão de hoje</b><span>Treino, proteína, água e sono</span></span></button>
+    <button class="tool-btn" data-go="orientacao"><span class="ic">🧭</span><span><b>Minha orientação</b><span>Objetivos, nível, saúde e plano</span></span></button>
+    <button class="tool-btn" data-go="aprender"><span class="ic">📚</span><span><b>Aprender</b><span>Treinos, dieta, mentalidade e mais</span></span></button>
+    <button class="tool-btn" data-go="calc"><span class="ic">🧮</span><span><b>Calculadora</b><span>Proteína, água e calorias por fase</span></span></button>
+    <button class="tool-btn" data-go="ano"><span class="ic">🗓️</span><span><b>Ano inteiro</b><span>As 5 fases do projeto</span></span></button>
+    <button class="tool-btn" data-go="inscricao"><span class="ic">📝</span><span><b>FAZER INSCRIÇÃO</b><span>Página oficial de inscrição</span></span></button>
+    <button class="tool-btn" data-go="planos"><span class="ic">💳</span><span><b>Planos e valores</b><span>Online e presencial</span></span></button>
+    <button class="tool-btn" data-go="avulsa"><span class="ic">🎟️</span><span><b>Aula avulsa R$ 20</b><span>Pra testar, matrícula grátis</span></span></button>
+    <button class="tool-btn" data-go="horarios"><span class="ic">🕐</span><span><b>Horários e vagas</b><span>Academia 24h, projeto seg–sex</span></span></button>
+    <button class="tool-btn" data-go="contato"><span class="ic">📍</span><span><b>Contato e local</b><span>Bertioga-SP, WhatsApp e Pix</span></span></button>
+    <button class="tool-btn" id="btnEnviarRegistroLeft"><span class="ic">📤</span><span><b>Enviar meu registro ao instrutor</b><span>Exporta seu registro para o dono importar</span></span></button>
+    <button class="tool-btn hot hidden" id="btnCronogramaLeft" data-go="cronograma"><span class="ic">👑</span><span><b>CRONOGRAMA</b><span>Todos os alunos: presencial e online</span></span></button>
+    <button class="tbtn" id="voiceToggleLeft" aria-pressed="true">🔊 Voz do K-TP: ligada</button>
+    <button class="tbtn" id="voiceStopLeft">⏹ Parar voz</button>
+    <div id="arquivoCompletoBoxLeft"></div>
+    <button class="tbtn" id="btnSairLeft">Sair da conta</button>
+    <h3 class="left-sep">Semanas do projeto</h3>
     <button class="side-wide js-current-week">● Ir para a semana atual</button>
     <button class="side-wide" id="btnCalendar">Ver calendário do ano</button>
     <button class="side-wide" data-go="ano">🗓️ Linha do tempo das fases</button>
@@ -843,14 +897,15 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
 
       <div class="card">
         <h3>📷 Câmera frontal e quadrante</h3>
-        <p>Afaste o celular até aparecer <b>cabeça, tronco, pernas e pés</b>, com luz de frente e chão livre. Os pontos e linhas holográficos nascem do tamanho do seu corpo reconhecido na câmera — não é um molde fixo.</p>
+        <p>Afaste o celular até aparecer <b>cabeça, tronco, pernas e pés</b>, com luz de frente e chão livre. O quadrante se <b>molda às suas medidas</b> reconhecidas na câmera — altura, largura dos ombros e do quadril, tronco e pernas de cada pessoa — não é um molde fixo. A câmera fica grande e visível enquanto você se enquadra; toque em <b>Câmera grande</b> para ela tomar a tela toda.</p>
         <div class="quad-pose-steps" id="quadSteps" aria-label="As quatro poses"></div>
         <div class="quad-stage" id="quadStage">
           <video id="quadVideo" autoplay muted playsinline aria-label="Câmera frontal do quadrante holográfico"></video>
           <canvas class="holo" id="quadCanvas" aria-hidden="true"></canvas>
           <div class="quad-hud"><span id="quadCamStatus">Câmera desligada</span><span id="quadScore">Encaixe: –</span><span id="quadMicStatus">🎙️ Escuta KTP pronta ao ligar a câmera</span></div>
           <div class="quad-count" id="quadCount" aria-live="polite"><b id="quadCountNum">5</b></div>
-          <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em ligar a câmera frontal</b><br>O navegador vai pedir permissão. Eu reconheço os pontos do corpo aqui no aparelho e guio cada pose falando.</div></div>
+          <div class="cam-empty" id="quadCamEmpty"><div><span class="ktp-ic" aria-hidden="true"></span><b>Toque em ligar a câmera frontal</b><br>O navegador vai pedir permissão. Eu reconheço os pontos do corpo aqui no aparelho, moldo o quadrante ao seu tamanho e guio cada pose falando.</div></div>
+          <button id="quadFullExit" aria-label="Sair da câmera grande">✕ Sair da câmera grande</button>
         </div>
         <div class="command-box" aria-live="polite">
           <small id="quadPoseTag">K-TP ORIENTA A POSE</small>
@@ -861,6 +916,7 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
         <div class="quad-checks" id="quadChecks"></div>
         <div class="row" style="margin-top:14px">
           <button class="btn primary" id="quadCamBtn" style="flex:1;min-height:56px">📷 Ligar câmera frontal</button>
+          <button class="btn" id="quadFullBtn">⛶ Câmera grande</button>
           <button class="btn" id="quadFlip">🔄 Virar câmera</button>
           <button class="btn" id="quadMicBtn">🎙️ Ouvindo “KTP” · desligar</button>
         </div>
@@ -1114,6 +1170,29 @@ iframe.inscricao{width:100%;height:min(68dvh,760px);border:1px solid var(--line2
     <p class="note" style="margin-top:10px;text-align:center">Sem servidor, conta e dados ficam neste aparelho. A senha nunca fica escrita: só um código protegido dela.</p>
   </div>
 </div>
+<!-- ===== IA K-TP FLUTUANTE + MINI CHAT: todas as paginas, telas e contas ===== -->
+<button id="ktpFab" aria-label="K-TP Instrutor: toque para abrir a mini tela do chat; segure e arraste para mover para qualquer lugar" aria-expanded="false" aria-haspopup="dialog" title="Toque: mini chat do K-TP · Segure e arraste: mover para qualquer lugar"><span class="ktp-fab-dot" aria-hidden="true"></span><span class="ktp-fab-lbl" aria-hidden="true">K-TP</span></button>
+<section id="ktpMini" role="dialog" aria-label="Mini tela do chat do K-TP Instrutor">
+  <div class="ktp-mini-head">
+    <span class="ktp-ic" aria-hidden="true"></span>
+    <div class="grow"><b>K-TP Instrutor</b><span>Pergunte por voz ou texto — respondo falando e escrevendo. Segure e arraste o ícone para mover.</span></div>
+    <button id="ktpMiniExpand" aria-label="Abrir a tela cheia do chat do K-TP" title="Tela cheia do chat">⛶</button>
+    <button id="ktpMiniClose" aria-label="Fechar a mini tela do chat">✕</button>
+  </div>
+  <div id="ktpMiniLog" aria-live="polite"></div>
+  <div class="ktp-mini-foot">
+    <div class="chatbar">
+      <button class="micbtn" id="ktpMiniMic" aria-label="Falar com o K-TP pelo microfone">🎤</button>
+      <input id="ktpMiniInput" placeholder="Pergunte para o K-TP…" aria-label="Pergunte para o K-TP Instrutor">
+      <button class="btn primary" id="ktpMiniSend">Enviar</button>
+    </div>
+    <p id="ktpMiniNote"></p>
+    <div class="ktp-mini-voice">
+      <button id="ktpMiniVoiceToggle" aria-pressed="true">🔊 Voz do K-TP: ligada</button>
+      <button id="ktpMiniVoiceStop">⏹ Parar voz</button>
+    </div>
+  </div>
+</section>
 <div class="toast" id="toast" role="status"></div>
 <script id="pt-data" type="application/json">{}</script>
 <script>
@@ -1402,17 +1481,20 @@ function isAdmOficial(){return !!(typeof db!=="undefined"&&db&&db.session==="adm
 function isAdm(){return isAdmOficial();}
 function renderArquivoCompleto(){
   /* baixar/copiar completo so existem na tela do ADM oficial logado:
-     nenhum botao no HTML inicial para visitante ou aluno */
-  var box=$("arquivoCompletoBox");
-  if(!box)return;
-  if(!isAdmOficial()){box.innerHTML="";return;}
-  if(box.innerHTML)return;
-  box.innerHTML='<div class="side-box"><h3>Arquivo completo</h3>'+
-    '<button class="tbtn hot" id="dlBtn">⬇ BAIXAR ARQUIVO COMPLETO</button>'+
-    '<button class="tbtn" id="cpBtn">⧉ Copiar código completo</button>'+
-    '<p class="note">O app inteiro num arquivo só, abre sozinho no celular, já com seus dados dentro. Salva automaticamente tudo que você faz aqui.</p></div>';
-  $("dlBtn").addEventListener("click",downloadFull);
-  $("cpBtn").addEventListener("click",copiarCodigoCompleto);
+     nenhum botao no HTML inicial para visitante ou aluno.
+     Ficam no menu da direita e no menu da esquerda, cada um no seu botao. */
+  [["arquivoCompletoBox","dlBtn","cpBtn"],["arquivoCompletoBoxLeft","dlBtnLeft","cpBtnLeft"]].forEach(function(ids){
+    var box=$(ids[0]);
+    if(!box)return;
+    if(!isAdmOficial()){box.innerHTML="";return;}
+    if(box.innerHTML)return;
+    box.innerHTML='<div class="side-box"><h3>Arquivo completo</h3>'+
+      '<button class="tbtn hot" id="'+ids[1]+'">⬇ BAIXAR ARQUIVO COMPLETO</button>'+
+      '<button class="tbtn" id="'+ids[2]+'">⧉ Copiar código completo</button>'+
+      '<p class="note">O app inteiro num arquivo só, abre sozinho no celular, já com seus dados dentro. Salva automaticamente tudo que você faz aqui.</p></div>';
+    $(ids[1]).addEventListener("click",downloadFull);
+    $(ids[2]).addEventListener("click",copiarCodigoCompleto);
+  });
 }
 function firstName(){var u=me();return ((u&&u.nome)||"").trim().split(" ")[0]||(isAdm()?"instrutor":"campeão");}
 function logAtividade(acao,detalhe){
@@ -1444,17 +1526,17 @@ function speak(text){
     parts.forEach(function(p,idx){
       var u=new SpeechSynthesisUtterance(p.trim());u.lang="pt-BR";u.rate=1.02;u.pitch=1.0;
       var v=pickVoice();if(v)u.voice=v;
-      if(idx===0)u.onstart=function(){if(orb)orb.classList.add("talking");};
-      if(idx===parts.length-1){u.onend=u.onerror=function(){if(orb)orb.classList.remove("talking");};}
+      if(idx===0)u.onstart=function(){if(orb)orb.classList.add("talking");var f=$("ktpFab");if(f)f.classList.add("talking");};
+      if(idx===parts.length-1){u.onend=u.onerror=function(){if(orb)orb.classList.remove("talking");var f=$("ktpFab");if(f)f.classList.remove("talking");};}
       speechSynthesis.speak(u);
     });
   }catch(e){}
 }
-function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel();var o=$("ktpOrb");if(o)o.classList.remove("talking");}
+function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel();var o=$("ktpOrb");if(o)o.classList.remove("talking");var f=$("ktpFab");if(f)f.classList.remove("talking");}
 if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}catch(e){}}
 function renderVoiceButtons(){
   var label=voiceOn()?"🔊 Voz do K-TP: ligada":"🔇 Voz do K-TP: desligada";
-  ["voiceToggle","chatVoiceToggle"].forEach(function(id){var b=$(id);if(b){b.textContent=label;b.setAttribute("aria-pressed",String(voiceOn()));}});
+  ["voiceToggle","chatVoiceToggle","voiceToggleLeft","ktpMiniVoiceToggle"].forEach(function(id){var b=$(id);if(b){b.textContent=label;b.setAttribute("aria-pressed",String(voiceOn()));}});
 }
 function toggleVoice(){
   interacted=true;db.settings.voiceOn=!voiceOn();persist();renderVoiceButtons();
@@ -1694,6 +1776,7 @@ $("loginSenha").addEventListener("keydown",function(e){if(e.key==="Enter")$("btn
 $("loginIdInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("btnEntrarId").click();});
 function sair(){
   interacted=true;stopVoice();
+  if(typeof closeKtpMini==="function")closeKtpMini();
   if(typeof pararTudoCameraAlarme==="function")pararTudoCameraAlarme();
   if(me())logAtividade("logout","Saiu da conta");
   db.session=null;delete db.chaveAlunos;persist();renderAll();openLogin();
@@ -1804,6 +1887,7 @@ function renderHeaderSide(){
   $("btnProjetoTransformacao").classList.toggle("hidden",!orientacaoOk(u));
   $("btnOrientacaoSide").classList.toggle("hidden",!u||u.tipo==="adm"||orientacaoOk(u));
   $("btnCronogramaSide").classList.toggle("hidden",!isAdm());
+  var bcL=$("btnCronogramaLeft");if(bcL)bcL.classList.toggle("hidden",!isAdm());
   var navC=$("navCronograma");
   if(isAdm()&&!navC){
     navC=document.createElement("button");
@@ -3288,7 +3372,7 @@ function ktpAnswer(qRaw){
     return"Para entrar: aluno novo cria a conta no pop-up de login com nome, e-mail e senha, e toca Entrar. Aluno já inscrito toca em Já tem conta e digita só o ID — só entra quem está com status ATIVO. Sem servidor, a conta fica neste aparelho, salva automaticamente.";
   if(has("baixar","arquivo completo","copiar codigo","salvar"))
     return isAdmOficial()
-      ?"Tudo que você faz aqui salva automaticamente neste aparelho, sem botão de salvar. E os botões Baixar arquivo completo e Copiar código completo, no topo, no painel e no menu da direita, são só seus, dono: baixam o app inteiro num arquivo só, já com seus dados dentro, para abrir sozinho no celular quando quiser."
+      ?"Tudo que você faz aqui salva automaticamente neste aparelho, sem botão de salvar. E os botões Baixar arquivo completo e Copiar código completo, no topo, no painel e nos menus da esquerda e da direita, são só seus, dono: baixam o app inteiro num arquivo só, já com seus dados dentro, para abrir sozinho no celular quando quiser."
       :"Tudo que você faz aqui salva automaticamente neste aparelho, sem botão de salvar. Seus dados ficam guardados aqui e o instrutor acompanha sua evolução.";
   if(has("foto do perfil","trocar foto","minha foto"))
     return"Para trocar a foto do perfil: toque no seu ícone no topo direito, abra Meu perfil e toque na foto ou em Trocar foto do perfil. Ela aparece no topo, no painel e nas suas mensagens aqui no chat.";
@@ -3327,6 +3411,7 @@ function renderChat(){
   }
   msgs.forEach(function(m){log.appendChild(msgElement(m));});
   log.scrollTop=log.scrollHeight;
+  if(typeof renderMiniChat==="function")renderMiniChat();
 }
 function msgElement(m){
   var u=me();
@@ -3356,12 +3441,13 @@ function msgElement(m){
 }
 function askKtp(text){
   var t=(text||"").trim();if(!t)return;
-  var u=me();if(!u){openLogin();return;}
+  var u=me();if(!u){if(typeof closeKtpMini==="function")closeKtpMini();openLogin();toast("Entre na sua conta para conversar com o K-TP.");return;}
   interacted=true;
   u.chat=u.chat||[];
   u.chat.push({who:"me",text:t});
   logAtividade("pergunta-ktp",t.slice(0,140));
   $("chatInput").value="";
+  var mi=$("ktpMiniInput");if(mi)mi.value="";
   var ans=ktpAnswer(t);
   u.chat.push({who:"ktp",text:ans});
   if(u.chat.length>200)u.chat=u.chat.slice(-200);
@@ -3377,17 +3463,172 @@ $("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")askKtp(
 });
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR)$("micNote").textContent="🎤 Este navegador não tem reconhecimento de voz — sem problema: escreva sua pergunta que eu respondo escrevendo e falando do mesmo jeito. (No Chrome do celular o microfone costuma funcionar.)";
-$("micBtn").addEventListener("click",function(){
+function ouvirKtp(btn,note){
   interacted=true;
   if(!SR){toast("Microfone não disponível neste navegador — escreva para o K-TP.");speak("Este navegador não tem microfone para mim. Escreva sua pergunta que eu respondo escrevendo e falando.");return;}
+  if(!me()){closeKtpMini();openLogin();toast("Entre na sua conta para conversar com o K-TP.");return;}
+  stopVoice();
   var rec=new SR();rec.lang="pt-BR";rec.interimResults=false;rec.maxAlternatives=1;
-  var btn=this;btn.classList.add("listening");btn.textContent="🔴";
-  $("micNote").textContent="Ouvindo… pode falar.";
-  rec.onresult=function(e){var t=e.results[0][0].transcript;$("micNote").textContent="Você disse: “"+t+"”";askKtp(t);};
-  rec.onerror=function(e){$("micNote").textContent="Não consegui ouvir ("+e.error+"). Confira a permissão do microfone ou escreva a pergunta.";};
+  btn.classList.add("listening");btn.textContent="🔴";
+  if(note)note.textContent="Estou ouvindo, pode falar…";
+  rec.onresult=function(e){var t=e.results[0][0].transcript;if(note)note.textContent="Você disse: “"+t+"”";askKtp(t);};
+  rec.onerror=function(e){if(note)note.textContent="Não consegui ouvir ("+e.error+"). Confira a permissão do microfone ou escreva a pergunta.";};
   rec.onend=function(){btn.classList.remove("listening");btn.textContent="🎤";};
   try{rec.start();}catch(e){btn.classList.remove("listening");btn.textContent="🎤";}
+}
+$("micBtn").addEventListener("click",function(){ouvirKtp(this,$("micNote"));});
+
+/* ============ IA K-TP FLUTUANTE + MINI CHAT ============
+   Icone com a imagem do K-TP em TODAS as paginas, telas e contas,
+   comecando no canto inferior direito (acima do menu inferior).
+   Toque/click abre a mini tela do chat onde o icone estiver;
+   segurar e arrastar move para qualquer lugar (posicao salva
+   automaticamente neste aparelho, sem botao de salvar). A mini
+   tela usa a MESMA conversa, voz e respostas da tela do chat. */
+var ktpFab=$("ktpFab"),ktpMini=$("ktpMini"),ktpMiniOpen=false,ktpFabCustom=false;
+function ktpFabClamp(x,y){
+  var w=ktpFab.offsetWidth||68,h=ktpFab.offsetHeight||68;
+  return{x:Math.min(Math.max(6,x),Math.max(6,window.innerWidth-w-6)),
+         y:Math.min(Math.max(6,y),Math.max(6,window.innerHeight-h-6))};
+}
+function ktpFabPlace(x,y,save){
+  var pos=ktpFabClamp(x,y);
+  ktpFab.style.left=pos.x+"px";ktpFab.style.top=pos.y+"px";
+  ktpFab.style.right="auto";ktpFab.style.bottom="auto";
+  if(save){ktpFabCustom=true;
+    var mw=Math.max(1,window.innerWidth-ktpFab.offsetWidth),mh=Math.max(1,window.innerHeight-ktpFab.offsetHeight);
+    db.settings.ktpFabPos={x:Math.round(pos.x),y:Math.round(pos.y),xr:pos.x/mw,yr:pos.y/mh};persist();}
+  positionKtpMini();
+  return pos;
+}
+function ktpFabDefault(){
+  var bar=document.querySelector("nav.bottombar");
+  var barH=bar?bar.offsetHeight:62;
+  ktpFabPlace(window.innerWidth-(ktpFab.offsetWidth||68)-14,
+              window.innerHeight-(ktpFab.offsetHeight||68)-barH-16,false);
+}
+function ktpFabInitPos(){
+  var saved=db.settings&&db.settings.ktpFabPos;
+  if(saved&&isFinite(saved.xr)&&isFinite(saved.yr)){ktpFabCustom=true;
+    ktpFabPlace(saved.xr*Math.max(1,window.innerWidth-ktpFab.offsetWidth),
+                saved.yr*Math.max(1,window.innerHeight-ktpFab.offsetHeight),false);}
+  else if(saved&&isFinite(saved.x)&&isFinite(saved.y)){ktpFabCustom=true;ktpFabPlace(saved.x,saved.y,false);}
+  else ktpFabDefault();
+}
+function positionKtpMini(){
+  if(!ktpMiniOpen)return;
+  var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  ktpMini.style.maxHeight=Math.max(280,vh-20)+"px";
+  var r=ktpFab.getBoundingClientRect();
+  var mw=ktpMini.offsetWidth||Math.min(384,window.innerWidth-20);
+  var mh=ktpMini.offsetHeight||Math.min(560,vh-20);
+  var left=Math.min(Math.max(10,r.right-mw),Math.max(10,window.innerWidth-mw-10));
+  var top=r.top-mh-12;
+  if(top<10)top=r.bottom+12;
+  top=Math.min(Math.max(10,top),Math.max(10,vh-mh-10));
+  ktpMini.style.left=left+"px";ktpMini.style.top=top+"px";
+}
+function renderMiniChat(){
+  var log=$("ktpMiniLog");if(!log)return;
+  log.innerHTML="";
+  var u=me();
+  if(!u){
+    var row=document.createElement("div");row.className="msgrow";
+    var ic=document.createElement("span");ic.className="ktp-ic";ic.setAttribute("aria-hidden","true");row.appendChild(ic);
+    var d=document.createElement("div");d.className="msg ktp";
+    d.innerHTML="<small>K-TP INSTRUTOR</small>Olá! Eu sou o K-TP, instrutor do Projeto Transformação. Entre na sua conta para conversar comigo por voz ou texto, de qualquer tela.";
+    var btns=document.createElement("div");btns.className="mbtns";
+    var entrar=document.createElement("button");entrar.textContent="👤 Entrar na conta";
+    entrar.addEventListener("click",function(){interacted=true;closeKtpMini();openLogin();});
+    btns.appendChild(entrar);d.appendChild(btns);row.appendChild(d);log.appendChild(row);
+    return;
+  }
+  var msgs=u.chat||[];
+  if(!msgs.length){
+    msgs=[{who:"ktp",text:"Olá! Eu sou o K-TP, instrutor do Projeto Transformação "+EDITION.versao+". "+todayInfo().fala+" Pergunte tudo sobre o projeto, por voz ou texto — eu respondo escrevendo aqui e falando."}];
+    u.chat=msgs;persist();
+  }
+  msgs.forEach(function(m){log.appendChild(msgElement(m));});
+  log.scrollTop=log.scrollHeight;
+}
+function openKtpMini(){
+  interacted=true;closeDrawers();
+  ktpMiniOpen=true;ktpMini.classList.add("on");
+  ktpFab.setAttribute("aria-expanded","true");
+  renderMiniChat();positionKtpMini();
+  var log=$("ktpMiniLog");if(log)log.scrollTop=log.scrollHeight;
+}
+function closeKtpMini(){
+  ktpMiniOpen=false;ktpMini.classList.remove("on");
+  ktpFab.setAttribute("aria-expanded","false");
+}
+function toggleKtpMini(){if(ktpMiniOpen)closeKtpMini();else openKtpMini();}
+$("ktpMiniClose").addEventListener("click",function(){interacted=true;closeKtpMini();ktpFab.focus();});
+$("ktpMiniExpand").addEventListener("click",function(){interacted=true;closeKtpMini();go("ktp");});
+$("ktpMiniSend").addEventListener("click",function(){askKtp($("ktpMiniInput").value);});
+$("ktpMiniInput").addEventListener("keydown",function(e){if(e.key==="Enter")askKtp(this.value);});
+$("ktpMiniMic").addEventListener("click",function(){ouvirKtp(this,$("ktpMiniNote"));});
+if(!SR)$("ktpMiniNote").textContent="🎤 Sem reconhecimento de voz neste navegador: escreva que eu respondo escrevendo e falando.";
+$("ktpMiniVoiceToggle").addEventListener("click",toggleVoice);
+$("ktpMiniVoiceStop").addEventListener("click",function(){stopVoice();toast("Voz parada.");});
+$("btnKtpMiniLeft").addEventListener("click",function(){openKtpMini();});
+$("voiceToggleLeft").addEventListener("click",toggleVoice);
+$("voiceStopLeft").addEventListener("click",function(){stopVoice();toast("Voz parada.");});
+$("btnSairLeft").addEventListener("click",sair);
+$("btnEnviarRegistroLeft").addEventListener("click",function(){interacted=true;exportarRegistroAluno();});
+document.addEventListener("pointerdown",function(e){
+  if(!ktpMiniOpen)return;
+  if(ktpMini.contains(e.target)||ktpFab.contains(e.target))return;
+  closeKtpMini();
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ktpMiniOpen)closeKtpMini();});
+/* toque abre/fecha; segurar e arrastar move para qualquer lugar */
+(function(){
+  var down=false,moved=false,hold=false,holdT=null,sx=0,sy=0,ox=0,oy=0,pid=null;
+  ktpFab.addEventListener("contextmenu",function(e){e.preventDefault();});
+  ktpFab.addEventListener("pointerdown",function(e){
+    if(e.button!==undefined&&e.button>0)return;
+    interacted=true;down=true;moved=false;hold=false;pid=e.pointerId;
+    sx=e.clientX;sy=e.clientY;
+    var r=ktpFab.getBoundingClientRect();ox=r.left;oy=r.top;
+    try{ktpFab.setPointerCapture(pid);}catch(err){}
+    clearTimeout(holdT);
+    holdT=setTimeout(function(){if(down&&!moved){hold=true;ktpFab.classList.add("dragging");}},280);
+  });
+  ktpFab.addEventListener("pointermove",function(e){
+    if(!down||e.pointerId!==pid)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved&&Math.hypot(dx,dy)>8){moved=true;clearTimeout(holdT);ktpFab.classList.add("dragging");}
+    if(moved){e.preventDefault();ktpFabPlace(ox+dx,oy+dy,false);}
+  });
+  function end(e,cancelled){
+    if(!down||e.pointerId!==pid)return;
+    down=false;clearTimeout(holdT);ktpFab.classList.remove("dragging");
+    if(moved){var r=ktpFab.getBoundingClientRect();ktpFabPlace(r.left,r.top,true);}
+    else if(!cancelled&&!hold)toggleKtpMini();
+    moved=false;hold=false;pid=null;
+  }
+  ktpFab.addEventListener("pointerup",function(e){end(e,false);});
+  ktpFab.addEventListener("pointercancel",function(e){end(e,true);});
+  ktpFab.addEventListener("click",function(e){
+    /* toque ja tratado no pointerup; click so do teclado (detail 0) */
+    if(e.detail===0)toggleKtpMini();
+  });
+  ktpFab.addEventListener("keydown",function(e){
+    var step=e.shiftKey?48:16,r=ktpFab.getBoundingClientRect(),x=r.left,y=r.top;
+    if(e.key==="ArrowLeft")x-=step;else if(e.key==="ArrowRight")x+=step;
+    else if(e.key==="ArrowUp")y-=step;else if(e.key==="ArrowDown")y+=step;else return;
+    e.preventDefault();interacted=true;ktpFabPlace(x,y,true);
+  });
+})();
+window.addEventListener("resize",function(){
+  if(ktpFabCustom)ktpFabInitPos();
+  else ktpFabDefault();
+  positionKtpMini();
 });
+if(window.visualViewport)window.visualViewport.addEventListener("resize",positionKtpMini);
+ktpFabInitPos();
+renderVoiceButtons();
 
 /* ============ JOGO K-TP, DESPERTADOR, EVOLUCAO E AVISOS AO DONO ============ */
 /* Tudo fica na conta do aluno neste aparelho (salvamento automatico que ja
@@ -4504,6 +4745,7 @@ function iniciarCameraQuadrante(){
   });
 }
 function pararQuadrante(){
+  var stg=$("quadStage");if(stg)stg.classList.remove("quad-full");
   if(typeof pararEscutaKtp==="function")pararEscutaKtp();
   if(quad.recorder&&quad.recorder.state!=="inactive"){
     quad.recCancelando=true;
@@ -4566,8 +4808,8 @@ function desenharQuadrante(t){
     if(!partes)return"rgba(0,245,255,.9)";
     return partes[parte]?"#00ff88":"#ff3b3b";
   }
-  /* grade do quadrante */
-  ctx.strokeStyle="rgba(0,245,255,.16)";ctx.lineWidth=Math.max(1,dpr);
+  /* grade do quadrante: bem leve para a camera ficar visivel */
+  ctx.strokeStyle="rgba(0,245,255,.07)";ctx.lineWidth=Math.max(1,dpr);
   ctx.setLineDash([6*dpr,8*dpr]);
   [1/3,2/3].forEach(function(f){
     ctx.beginPath();ctx.moveTo(w*f,0);ctx.lineTo(w*f,h);ctx.stroke();
@@ -4575,36 +4817,79 @@ function desenharQuadrante(t){
   });
   ctx.setLineDash([]);
   var pts=pontosTelaQuad();
-  /* âncora do molde: nasce do tamanho real da pessoa reconhecida */
+  /* Ancora do molde: nasce das MEDIDAS REAIS da pessoa reconhecida —
+     altura, largura de ombros e quadril, altura de ombros/quadril/
+     joelhos/tornozelos e comprimento dos bracos. Alto ou baixo, largo
+     ou fino, tronco curto ou perna longa: o quadrante se molda a ela.
+     Sem pessoa reconhecida, usa o molde padrao so como guia inicial. */
   var alvo;
   if(pts){
     var baseY=(pts.tornozeloE.y+pts.tornozeloD.y)/2;
     var alturaPx=Math.max(h*.3,(baseY-pts.nariz.y)*1.1);
-    alvo={cx:(pts.quadrilE.x+pts.quadrilD.x)/2,top:pts.nariz.y-alturaPx*.045,h:alturaPx};
+    var ombroY=(pts.ombroE.y+pts.ombroD.y)/2,quadrilY=(pts.quadrilE.y+pts.quadrilD.y)/2;
+    var bracoSup=(distQuad(pts.ombroE,pts.cotoveloE)+distQuad(pts.ombroD,pts.cotoveloD))/2;
+    alvo={cx:(pts.quadrilE.x+pts.quadrilD.x)/2,top:pts.nariz.y-alturaPx*.045,h:alturaPx,
+      ombroMeia:Math.max(alturaPx*.055,Math.abs(pts.ombroE.x-pts.ombroD.x)/2),
+      quadrilMeia:Math.max(alturaPx*.04,Math.abs(pts.quadrilE.x-pts.quadrilD.x)/2),
+      ombroY:ombroY,quadrilY:quadrilY,
+      joelhoY:(pts.joelhoE.y+pts.joelhoD.y)/2,tornozeloY:baseY,
+      bracoSup:Math.max(alturaPx*.1,bracoSup),
+      cabecaR:Math.max(alturaPx*.035,Math.abs(ombroY-pts.nariz.y)*.62)};
   }else{
-    alvo={cx:w/2,top:h*.045,h:h*.91};
+    var hPad=h*.91;
+    alvo={cx:w/2,top:h*.045,h:hPad,ombroMeia:hPad*.115,quadrilMeia:hPad*.085,
+      ombroY:h*.045+hPad*.145,quadrilY:h*.045+hPad*.445,
+      joelhoY:h*.045+hPad*.70,tornozeloY:h*.045+hPad*.97,
+      bracoSup:hPad*.17,cabecaR:hPad*.052};
   }
   if(!quad.anchor)quad.anchor=alvo;
   else{
-    quad.anchor.cx+=(alvo.cx-quad.anchor.cx)*.16;
-    quad.anchor.top+=(alvo.top-quad.anchor.top)*.16;
-    quad.anchor.h+=(alvo.h-quad.anchor.h)*.16;
+    Object.keys(alvo).forEach(function(k){
+      if(typeof quad.anchor[k]!=="number")quad.anchor[k]=alvo[k];
+      else quad.anchor[k]+=(alvo[k]-quad.anchor[k])*.16;
+    });
   }
-  var pose=poseAtualQuad();
-  var molde=(pose.id==="lado-esquerdo"||pose.id==="lado-direito")?MOLDE_QUAD.lado:MOLDE_QUAD[pose.id];
+  var A=quad.anchor,pose=poseAtualQuad();
+  var deLado=(pose.id==="lado-esquerdo"||pose.id==="lado-direito");
   var espelhoMolde=1;
-  if(pts&&(pose.id==="lado-esquerdo"||pose.id==="lado-direito")){
-    espelhoMolde=pts.nariz.x>=quad.anchor.cx?1:-1;
+  if(pts&&deLado)espelhoMolde=pts.nariz.x>=A.cx?1:-1;
+  var moldePts;
+  if(deLado){
+    /* de lado, as distancias nascem do tronco e das pernas da pessoa */
+    var perna=Math.max(A.h*.3,A.tornozeloY-A.quadrilY);
+    var moldeLado={nariz:[.035*A.h,0],ombroE:[0,0],ombroD:[-.025*A.h,.005*A.h],
+      cotoveloE:[.015*A.h,.165*A.h],cotoveloD:[-.07*A.h,.175*A.h],
+      pulsoE:[.07*A.h,.025*A.h],pulsoD:[.045*A.h,.28*A.h],
+      quadrilE:[0,.30*A.h],quadrilD:[-.02*A.h,.305*A.h],
+      joelhoE:[.16*perna,.555*A.h],joelhoD:[-.22*perna,.535*A.h],
+      tornozeloE:[.16*perna,.825*A.h],tornozeloD:[-.42*perna,.78*A.h]};
+    moldePts={};
+    Object.keys(moldeLado).forEach(function(k){
+      moldePts[k]={x:A.cx+moldeLado[k][0]*espelhoMolde,y:A.ombroY+moldeLado[k][1]};
+    });
+    moldePts.nariz.y=A.top+A.h*.02;
+    moldePts.quadrilE.y=A.quadrilY;moldePts.quadrilD.y=A.quadrilY;
+    moldePts.joelhoE.y=A.joelhoY;moldePts.joelhoD.y=A.joelhoY-A.h*.02;
+    moldePts.tornozeloE.y=A.tornozeloY;moldePts.tornozeloD.y=A.tornozeloY-A.h*.045;
+  }else{
+    /* frente/costas: cada ponto na largura e altura reais da pessoa */
+    var cotX=A.ombroMeia+A.bracoSup*.62,cotY=(A.ombroY+A.quadrilY)/2;
+    moldePts={
+      nariz:{x:A.cx,y:A.top+A.h*.02},
+      ombroE:{x:A.cx-A.ombroMeia,y:A.ombroY},ombroD:{x:A.cx+A.ombroMeia,y:A.ombroY},
+      cotoveloE:{x:A.cx-cotX,y:cotY},cotoveloD:{x:A.cx+cotX,y:cotY},
+      pulsoE:{x:A.cx-A.quadrilMeia*1.18,y:A.quadrilY},pulsoD:{x:A.cx+A.quadrilMeia*1.18,y:A.quadrilY},
+      quadrilE:{x:A.cx-A.quadrilMeia,y:A.quadrilY},quadrilD:{x:A.cx+A.quadrilMeia,y:A.quadrilY},
+      joelhoE:{x:A.cx-Math.max(A.quadrilMeia*1.3,A.h*.095),y:A.joelhoY},
+      joelhoD:{x:A.cx+Math.max(A.quadrilMeia*1.3,A.h*.095),y:A.joelhoY},
+      tornozeloE:{x:A.cx-Math.max(A.quadrilMeia*1.55,A.h*.115),y:A.tornozeloY},
+      tornozeloD:{x:A.cx+Math.max(A.quadrilMeia*1.55,A.h*.115),y:A.tornozeloY}
+    };
   }
-  var moldePts={};
-  Object.keys(molde).forEach(function(k){
-    moldePts[k]={x:quad.anchor.cx+molde[k][0]*quad.anchor.h*espelhoMolde,
-      y:quad.anchor.top+molde[k][1]*quad.anchor.h};
-  });
   /* molde holográfico: linhas ciano tracejadas, pontos na cor de cada parte */
-  ctx.lineWidth=2*dpr;
+  ctx.lineWidth=1.6*dpr;
   LIGACOES_QUAD.forEach(function(lig){
-    ctx.strokeStyle="rgba(0,245,255,.5)";
+    ctx.strokeStyle="rgba(0,245,255,.34)";
     ctx.setLineDash([5*dpr,6*dpr]);
     ctx.beginPath();ctx.moveTo(moldePts[lig[0]].x,moldePts[lig[0]].y);
     ctx.lineTo(moldePts[lig[1]].x,moldePts[lig[1]].y);ctx.stroke();
@@ -4623,13 +4908,13 @@ function desenharQuadrante(t){
   });
   /* cabeça do molde */
   ctx.strokeStyle=corParte("cabeca");ctx.lineWidth=2.4*dpr;
-  ctx.beginPath();ctx.arc(moldePts.nariz.x,moldePts.nariz.y+quad.anchor.h*.035,quad.anchor.h*.052,0,7);ctx.stroke();
+  ctx.beginPath();ctx.arc(moldePts.nariz.x,moldePts.nariz.y+quad.anchor.cabecaR*.7,quad.anchor.cabecaR,0,7);ctx.stroke();
   if(pts){
     /* esqueleto reconhecido: cada parte na sua cor, verde certo, vermelho fora */
     ctx.lineCap="round";
     LIGACOES_QUAD.forEach(function(lig){
-      ctx.strokeStyle=corParte(lig[2]);ctx.lineWidth=4*dpr;
-      ctx.shadowColor=corParte(lig[2]);ctx.shadowBlur=9*dpr;
+      ctx.strokeStyle=corParte(lig[2]);ctx.lineWidth=3*dpr;
+      ctx.shadowColor=corParte(lig[2]);ctx.shadowBlur=6*dpr;
       ctx.beginPath();ctx.moveTo(pts[lig[0]].x,pts[lig[0]].y);
       ctx.lineTo(pts[lig[1]].x,pts[lig[1]].y);ctx.stroke();
     });
@@ -5067,6 +5352,7 @@ function iniciarSessaoQuad(treino){
   iniciarCameraQuadrante().then(function(ok){
     if(!ok)return;
     quad.sessao=true;quad.estado="alinhando";quad.poseIdx=0;quad.capturas=[];
+    var stgQ=$("quadStage");if(stgQ&&stgQ.scrollIntoView)stgQ.scrollIntoView({block:"center",behavior:"smooth"});
     quad.okDesde=0;quad.partesEstaveis=null;quad.ultimaDica="";
     $("quadResult").classList.add("hidden");
     renderChecksQuad(null);atualizarHudQuad();
@@ -5094,6 +5380,20 @@ $("quadFlip").addEventListener("click",function(){
   $("quadCamBtn").textContent="📷 Ligar câmera frontal";
   if(estava)iniciarCameraQuadrante();
   toast(cameraFacing==="user"?"📷 Câmera frontal.":"📷 Câmera traseira.");
+});
+$("quadFullBtn").addEventListener("click",function(){
+  interacted=true;
+  var stg=$("quadStage");stg.classList.toggle("quad-full");
+  if(stg.classList.contains("quad-full")){
+    iniciarCameraQuadrante();
+    falarQuad("Câmera grande, tela toda. Afaste até aparecer o corpo todo, cabeça aos pés, que o quadrante se molda ao seu tamanho.",true);
+  }
+});
+$("quadFullExit").addEventListener("click",function(){
+  interacted=true;$("quadStage").classList.remove("quad-full");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){var stg=$("quadStage");if(stg)stg.classList.remove("quad-full");}
 });
 $("quadStart").addEventListener("click",function(){iniciarSessaoQuad(false);});
 $("quadTreino").addEventListener("click",function(){iniciarSessaoQuad(true);});
@@ -5254,16 +5554,16 @@ function registrarFalaKtp(texto,final){
 }
 function lugarDaPergunta(q){
   var mapa=[
-    [["plano","preco","valor","quanto custa","mensalidade","matricula"],"Planos e valores, no menu da direita"],
+    [["plano","preco","valor","quanto custa","mensalidade","matricula"],"Planos e valores, nos menus da esquerda e da direita"],
     [["peso","pesar","balanca","cintura"],"Peso da semana, no botão Peso aqui embaixo"],
-    [["horario","vaga","abre","fecha"],"Horários e vagas, no menu da direita"],
-    [["inscricao","inscrever","entrar no projeto"],"Fazer inscrição, no menu da direita"],
+    [["horario","vaga","abre","fecha"],"Horários e vagas, nos menus da esquerda e da direita"],
+    [["inscricao","inscrever","entrar no projeto"],"Fazer inscrição, nos menus da esquerda e da direita"],
     [["jogo","jogar","fitness run","corrida"],"Jogo K-TP, no menu da esquerda"],
     [["despertador","alarme","acordar"],"Despertador K-TP, no menu da esquerda"],
     [["evolucao","grafico","progresso"],"Evolução do ano, no menu da esquerda"],
-    [["proteina","dieta","comida","caloria","agua"],"Calculadora e Aprender, no menu da direita"],
-    [["whatsapp","contato","endereco","onde fica","pix"],"Contato e local, no menu da direita"],
-    [["missao"],"Missão de hoje, no menu da direita"],
+    [["proteina","dieta","comida","caloria","agua"],"Calculadora e Aprender, nos menus da esquerda e da direita"],
+    [["whatsapp","contato","endereco","onde fica","pix"],"Contato e local, nos menus da esquerda e da direita"],
+    [["missao"],"Missão de hoje, nos menus da esquerda e da direita"],
     [["semana","metodo","fase do ano","linha do tempo"],"calendário de semanas e fases, no menu da esquerda"]
   ];
   for(var i=0;i<mapa.length;i++){
