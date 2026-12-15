@@ -1,0 +1,59 @@
+{
+  "ia": "K-TP",
+  "repo": "ktp",
+  "nicho": "Fitness & Performance Total",
+  "comandos": [
+    {
+      "nome": "Projeto Transformação",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Treinamento Personalizado",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Treino com timer e séries",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Cronograma de alunos",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Mensalidade e sinalizador de vencimento",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Progresso e performance",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Dietas e estilo de vida fitness",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Canal K-ONVERSA do Projeto",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Lembretes de treino",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Nunca ignorar dor",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
