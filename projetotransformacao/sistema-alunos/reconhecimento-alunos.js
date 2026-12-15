@@ -1,5 +1,3 @@
-/* Reconhecimento preciso por e-mail + ID da última inscrição antiga.
-   ATIVO entra no app logado; DESATIVADO vê popup e pode reativar atualizando os dados. */
 /* Projeto Transformação — sistema de alunos
    ID, reconhecimento, organizador, acesso ativo/desativado, reativação e checkout.
    Dados bancários nunca são salvos aqui. */
@@ -129,7 +127,8 @@ function popupCheckout(valor,aoConfirmar){
   popup('<button id="ktp-fechar-checkout" aria-label="Fechar" style="position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;cursor:pointer">✕</button>'+
   '<div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#22d3ee;margin-bottom:6px">PROJETO TRANSFORMAÇÃO</div>'+
   '<h2 style="font-size:24px;margin:0 0 6px">Checkout de pagamento</h2>'+
-  '<p style="color:#d4d4d8;margin:0 0 18px">Total: <b style="color:#fff">R$ '+valor.toFixed(2).replace('.',',')+'</b></p>'+
+  '<p style="color:#d4d4d8;margin:0 0 10px">Total: <b style="color:#fff">R$ '+valor.toFixed(2).replace('.',',')+'</b></p>'+
+  '<p style="color:#a1a1aa;font-size:13px;line-height:1.55;margin:0 0 18px">Primeiro mês: matrícula + mensalidade. A partir do segundo mês, só a mensalidade. O projeto é de janeiro a dezembro e as matrículas do próximo ano abrem em dezembro, valendo para matricular até novembro: alunos novos e antigos repagam a matrícula em cada ano. Quem entrar em qualquer mês paga primeiro matrícula nova + mensalidade; quem pagar em novembro e quiser continuar no ano seguinte paga de novo em dezembro para participar a partir de janeiro.</p>'+
   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">'+
   '<button id="ktp-op-pix" style="'+btnPrimario+'">PIX</button>'+
   '<button id="ktp-op-cartao" style="'+btnSecundario+'">DÉBITO / CRÉDITO VIRTUAL</button></div>'+
@@ -169,7 +168,10 @@ function confirmacaoPagamento(aoConfirmar){
   '<h2 style="font-size:24px;margin:0 0 12px">Pagamento confirmado</h2>'+
   '<p style="color:#d4d4d8;line-height:1.6;margin:0 0 22px">Recebemos sua confirmação de pagamento. Vamos concluir sua inscrição e abrir o app logado na sua conta.</p>'+
   '<button id="ktp-concluir" style="'+btnPrimario+'">CONCLUIR E ENTRAR NO APP</button>');
-  document.getElementById('ktp-concluir').onclick=function(){fecharPopup();pagamentoLiberado=true;if(aoConfirmar)aoConfirmar();};
+  document.getElementById('ktp-concluir').onclick=function(){
+    var hoje=new Date();var ano=hoje.getMonth()===11?hoje.getFullYear()+1:hoje.getFullYear();
+    try{localStorage.setItem('ktp_pagamento_reconhecido',JSON.stringify({matriculaAno:ano,mensalidadeMes:(hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')),proximaMensalidade:'segundo mes em diante: so mensalidade',confirmadoEm:hoje.toISOString()}));}catch(e){}
+    fecharPopup();pagamentoLiberado=true;if(aoConfirmar)aoConfirmar();};
 }
 window.KTP_ALUNOS.checkout=popupCheckout;
 
