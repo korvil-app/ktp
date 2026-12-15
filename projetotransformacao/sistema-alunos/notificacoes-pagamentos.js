@@ -42,6 +42,8 @@ function notificar(titulo,mensagem,falarAgora){
   item.innerHTML='<b style="color:#86efac">'+titulo+'</b><div style="color:#e4e4e7;font-size:14px;margin-top:4px">'+mensagem+'</div>'+
   '<div style="color:#a1a1aa;font-size:12px;margin-top:6px">'+new Date().toLocaleString('pt-BR')+'</div>';
   lista.prepend(item);
+  /* ktp-notificacoes some sozinha para nao travar na pagina */
+  setTimeout(function(){var painelEl=document.getElementById('ktp-notificacoes-pagamentos');if(painelEl)painelEl.remove();},45000);
   while(lista.children.length>12)lista.lastChild.remove();
   if(falarAgora!==false)falar('K-TP falando. '+titulo+'. '+mensagem);
 }
