@@ -1,5 +1,5 @@
 /* Sinalizador regressivo da mensalidade — conta ADM e conta de cada aluno.
-   Amarelo: dias que faltam para vencer, ao lado da data da mensalidade.
+   Verde: dias que faltam para vencer, ao lado da data da mensalidade.
    Vermelho: 1 a 7 dias de atraso, com aviso de desativação automática após 7 dias. */
 (function(){
 'use strict';
@@ -19,8 +19,8 @@ function sinalizador(vencimento){
   var hoje=new Date();hoje.setHours(0,0,0,0);
   var v=new Date(venc);v.setHours(0,0,0,0);
   var dias=Math.round((v-hoje)/86400000);
-  if(dias>0)return{cor:'amarelo',dias:dias,texto:'⏳ faltam '+dias+' dia(s) para vencer a mensalidade'};
-  if(dias===0)return{cor:'amarelo',dias:0,texto:'⏳ vence hoje a mensalidade'};
+  if(dias>0)return{cor:'verde',dias:dias,texto:'⏳ faltam '+dias+' dia(s) para vencer a mensalidade'};
+  if(dias===0)return{cor:'verde',dias:0,texto:'⏳ vence hoje a mensalidade'};
   var atraso=Math.abs(dias);
   if(atraso<=7)return{cor:'vermelho',dias:dias,atraso:atraso,texto:'🔴 '+atraso+' dia(s) de atraso — se não pagar até 7 dias, será desativado automaticamente do sistema do projeto'};
   return{cor:'vermelho',dias:dias,atraso:atraso,desativado:true,texto:'🔴 '+atraso+' dias de atraso — conta desativada automaticamente do sistema do projeto'};
@@ -30,8 +30,8 @@ function badge(s){
   var span=document.createElement('span');
   span.className='ktp-sinalizador-mensalidade';
   span.textContent=' '+s.texto;
-  span.style.cssText=s.cor==='amarelo'
-    ?'display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid #facc15;color:#fde047;font-weight:800;font-size:12px;line-height:1.35'
+  span.style.cssText=s.cor==='verde'
+    ?'display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(34,197,94,.16);border:1px solid #22c55e;color:#86efac;font-weight:800;font-size:12px;line-height:1.35'
     :'display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(239,68,68,.16);border:1px solid #ef4444;color:#fca5a5;font-weight:800;font-size:12px;line-height:1.35';
   return span;
 }
