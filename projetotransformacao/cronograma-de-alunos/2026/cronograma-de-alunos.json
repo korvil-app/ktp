@@ -22,7 +22,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/online/1-tchuco1/1-tchuco1.json",
-      "caminho": "projetotansformacao/projetos/alunos/online/1-tchuco1"
+      "caminho": "projetotansformacao/projetos/alunos/online/1-tchuco1",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 2,
@@ -39,7 +41,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/online/2-dani2/2-dani2.json",
-      "caminho": "projetotansformacao/projetos/alunos/online/2-dani2"
+      "caminho": "projetotansformacao/projetos/alunos/online/2-dani2",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 1,
@@ -56,7 +60,9 @@
       "objetivos": "Definição Muscular",
       "nivelAtividade": "Intermediário",
       "ficha": "projetotansformacao/projetos/alunos/presencial/01-mag1/01-mag1.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/01-mag1"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/01-mag1",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 2,
@@ -73,7 +79,9 @@
       "objetivos": "Emagrecimento | Saúde | Hipertrofia | Definição Muscular | Condicionamento Físico | Reabilitação Física",
       "nivelAtividade": "Iniciante",
       "ficha": "projetotansformacao/projetos/alunos/presencial/02-mcarla2/02-mcarla2.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/02-mcarla2"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/02-mcarla2",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 3,
@@ -90,7 +98,9 @@
       "objetivos": "Definição Muscular | Saúde | Hipertrofia | Condicionamento Físico | Reabilitação Física | Emagrecimento",
       "nivelAtividade": "Iniciante",
       "ficha": "projetotansformacao/projetos/alunos/presencial/03-vhellem3/03-vhellem3.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/03-vhellem3"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/03-vhellem3",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 4,
@@ -107,7 +117,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/04-alexandra4/04-alexandra4.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/04-alexandra4"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/04-alexandra4",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 5,
@@ -124,7 +136,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/05-michele5/05-michele5.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/05-michele5"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/05-michele5",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 6,
@@ -141,7 +155,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/06-aline6/06-aline6.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/06-aline6"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/06-aline6",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 7,
@@ -158,7 +174,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/07-adriana7/07-adriana7.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/07-adriana7"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/07-adriana7",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 8,
@@ -175,7 +193,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/08-joss8/08-joss8.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/08-joss8"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/08-joss8",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 9,
@@ -192,7 +212,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/09-amigaadrum9/09-amigaadrum9.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/09-amigaadrum9"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/09-amigaadrum9",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 10,
@@ -209,7 +231,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/10-amigaadrdois10/10-amigaadrdois10.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/10-amigaadrdois10"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/10-amigaadrdois10",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 11,
@@ -226,7 +250,9 @@
       "objetivos": "Definição Muscular",
       "nivelAtividade": "Intermediário",
       "ficha": "projetotansformacao/projetos/alunos/presencial/11-angel11/11-angel11.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/11-angel11"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/11-angel11",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 12,
@@ -243,7 +269,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/12-anapaula12/12-anapaula12.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/12-anapaula12"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/12-anapaula12",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 13,
@@ -260,7 +288,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/13-gusta13/13-gusta13.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/13-gusta13"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/13-gusta13",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 14,
@@ -277,7 +307,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/14-sueli14/14-sueli14.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/14-sueli14"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/14-sueli14",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 15,
@@ -294,7 +326,9 @@
       "objetivos": "Emagrecimento | Definição Muscular",
       "nivelAtividade": "Iniciante",
       "ficha": "projetotansformacao/projetos/alunos/presencial/15-fabi15/15-fabi15.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/15-fabi15"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/15-fabi15",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 16,
@@ -311,7 +345,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/16-paula16/16-paula16.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/16-paula16"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/16-paula16",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 17,
@@ -328,7 +364,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/17-nop17/17-nop17.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/17-nop17"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/17-nop17",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 18,
@@ -345,7 +383,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/18-bianca18/18-bianca18.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/18-bianca18"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/18-bianca18",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 19,
@@ -362,7 +402,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/19-lau19/19-lau19.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/19-lau19"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/19-lau19",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 20,
@@ -379,7 +421,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/20-cass20/20-cass20.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/20-cass20"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/20-cass20",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 21,
@@ -396,7 +440,9 @@
       "objetivos": "Emagrecimento | Saúde | Definição Muscular | Condicionamento Físico | Reabilitação Física",
       "nivelAtividade": "1. Já praticou atividade física antes? Sim",
       "ficha": "projetotansformacao/projetos/alunos/presencial/21-katia21/21-katia21.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/21-katia21"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/21-katia21",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 22,
@@ -413,7 +459,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/22-mara22/22-mara22.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/22-mara22"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/22-mara22",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 23,
@@ -430,7 +478,9 @@
       "objetivos": "Saúde | Condicionamento Físico | Reabilitação Física",
       "nivelAtividade": "Iniciante",
       "ficha": "projetotansformacao/projetos/alunos/presencial/23-edna23/23-edna23.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/23-edna23"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/23-edna23",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 24,
@@ -447,7 +497,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/24-luciane24/24-luciane24.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/24-luciane24"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/24-luciane24",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 25,
@@ -464,7 +516,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/25-marly25/25-marly25.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/25-marly25"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/25-marly25",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 26,
@@ -481,7 +535,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/26-mcris26/26-mcris26.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/26-mcris26"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/26-mcris26",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 27,
@@ -498,7 +554,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/27-juci27/27-juci27.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/27-juci27"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/27-juci27",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 28,
@@ -515,7 +573,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/28-joce28/28-joce28.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/28-joce28"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/28-joce28",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 29,
@@ -532,7 +592,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/29-marcos29/29-marcos29.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/29-marcos29"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/29-marcos29",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 30,
@@ -549,7 +611,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/30-lucas30/30-lucas30.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/30-lucas30"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/30-lucas30",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 31,
@@ -566,7 +630,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/31-celi31/31-celi31.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/31-celi31"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/31-celi31",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 32,
@@ -583,7 +649,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/32-jaque32/32-jaque32.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/32-jaque32"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/32-jaque32",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 33,
@@ -600,7 +668,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/33-elisa33/33-elisa33.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/33-elisa33"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/33-elisa33",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 34,
@@ -617,7 +687,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/34-gice34/34-gice34.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/34-gice34"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/34-gice34",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 35,
@@ -634,7 +706,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/35-pati35/35-pati35.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/35-pati35"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/35-pati35",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 36,
@@ -651,7 +725,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/36-mel36/36-mel36.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/36-mel36"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/36-mel36",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 37,
@@ -668,7 +744,9 @@
       "objetivos": "Saúde | Emagrecimento | Definição Muscular | Condicionamento Físico | Hipertrofia",
       "nivelAtividade": "Intermediário",
       "ficha": "projetotansformacao/projetos/alunos/presencial/37-naty37/37-naty37.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/37-naty37"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/37-naty37",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 38,
@@ -685,7 +763,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/38-gon38/38-gon38.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/38-gon38"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/38-gon38",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 39,
@@ -702,7 +782,9 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/39-nicol39/39-nicol39.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/39-nicol39"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/39-nicol39",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 40,
@@ -719,7 +801,9 @@
       "objetivos": "Emagrecimento | Definição Muscular | Saúde | Hipertrofia | Condicionamento Físico | Reabilitação Física",
       "nivelAtividade": "Intermediário",
       "ficha": "projetotansformacao/projetos/alunos/presencial/40-madel40/40-madel40.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/40-madel40"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/40-madel40",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 41,
@@ -736,7 +820,9 @@
       "objetivos": "Definição Muscular",
       "nivelAtividade": "Iniciante",
       "ficha": "projetotansformacao/projetos/alunos/presencial/41-ednasc41/41-ednasc41.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/41-ednasc41"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/41-ednasc41",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     },
     {
       "numero": 42,
@@ -753,7 +839,14 @@
       "objetivos": "",
       "nivelAtividade": "",
       "ficha": "projetotansformacao/projetos/alunos/presencial/42-vvvvv42/42-vvvvv42.json",
-      "caminho": "projetotansformacao/projetos/alunos/presencial/42-vvvvv42"
+      "caminho": "projetotansformacao/projetos/alunos/presencial/42-vvvvv42",
+      "dataPagamentoEntrada": "",
+      "vencimentoMensalidade": ""
     }
-  ]
+  ],
+  "sinalizadorMensalidade": {
+    "amarelo": "dias que faltam para vencer a mensalidade, ao lado da data",
+    "vermelho": "1 a 7 dias de atraso",
+    "aviso": "se nao pagar ate 7 dias, desativado automaticamente do sistema do projeto"
+  }
 }
