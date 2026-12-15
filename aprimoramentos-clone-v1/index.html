@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KTP — Treino e Estudo do Aluno</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#05010f;color:#e8e6ff;min-height:100vh}
+header{padding:18px;background:linear-gradient(90deg,#1a0533,#001a33);border-bottom:2px solid #00e5ff}
+h1{margin:0;font-size:22px;color:#00e5ff;text-shadow:0 0 12px #7c4dff}main{padding:16px;display:grid;gap:14px;max-width:980px;margin:auto}
+.card{background:#120826;border:1px solid #7c4dff;border-radius:14px;padding:14px;box-shadow:0 0 18px #311b92}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #00e5ff;background:#0a0420;color:#fff}
+button{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;margin:4px 4px 4px 0}
+pre{white-space:pre-wrap;background:#07021a;padding:12px;border-radius:10px;overflow:auto}.aviso{color:#ffd54f}li{margin:6px 0}</style></head><body><header><h1>⚡ KTP — Treino e Estudo do Aluno</h1><p>Demo dark neon nova, codigo nosso. Pronuncia sem ponto nem traco. Conta, chave ou servidor: pronto para conectar, avisando, sem fingir.</p></header><main><section class="card"><p class="aviso">Aviso: nao substitui profissional de saude ou educacao fisica.</p>
+<select id="objetivo"><option value="forca">Forca</option><option value="hipertrofia">Hipertrofia</option>
+<option value="emagrecimento">Emagrecimento</option><option value="condicionamento">Condicionamento</option></select>
+<select id="nivel"><option value="iniciante">Iniciante</option><option value="intermediario">Intermediario</option><option value="avancado">Avancado</option></select>
+<input id="dias" type="number" min="1" max="6" value="3">
+<select id="equipamento"><option value="academia">Academia</option><option value="casa">Casa sem equipamento</option><option value="halteres">Halteres</option></select>
+<button id="gerar">Gerar plano</button><pre id="plano"></pre>
+<button id="baixar">Baixar plano JSON</button><button id="copiar">Copiar plano</button></section>
+<section class="card"><h2>Registro de progresso</h2><input id="ex" placeholder="Exercicio">
+<input id="carga" placeholder="Carga"><input id="reps" placeholder="Repeticoes">
+<button id="reg">Registrar</button><ul id="progresso"></ul></section>
+<section class="card"><h2>Modo estudo do treino</h2><p id="pergunta">Gere um plano para estudar.</p>
+<button id="mostrar">Mostrar resposta</button><button id="proximo">Proximo cartao</button><pre id="resposta"></pre></section></main><script src="modulo.js"></script><script>var M=window.KtpTreino,plano=null,cartoes=[],idx=0,progresso=[];
+try{progresso=JSON.parse(localStorage.getItem("ktp-progresso-v1"))||[];}catch(e){}
+function renderProgresso(){document.getElementById("progresso").innerHTML=progresso.map(function(r){return "<li>"+r.exercicio+" — "+r.carga+" — "+r.repeticoes+" reps</li>";}).join("");}
+renderProgresso();
+document.getElementById("gerar").onclick=function(){
+ plano=M.gerarPlano({objetivo:document.getElementById("objetivo").value,nivel:document.getElementById("nivel").value,
+  dias:document.getElementById("dias").value,equipamento:document.getElementById("equipamento").value});
+ cartoes=M.cartoesEstudo(plano);idx=0;
+ document.getElementById("plano").textContent=JSON.stringify(plano,null,2);
+ document.getElementById("pergunta").textContent=cartoes[0].pergunta;document.getElementById("resposta").textContent="";
+ window.dispatchEvent(new CustomEvent("korvil:entrega",{detail:{ia:"ktp",titulo:"Plano de treino gerado"}}));};
+document.getElementById("reg").onclick=function(){
+ progresso=M.registrarProgresso(progresso,{exercicio:document.getElementById("ex").value,
+  carga:document.getElementById("carga").value,repeticoes:document.getElementById("reps").value});
+ localStorage.setItem("ktp-progresso-v1",JSON.stringify(progresso));renderProgresso();};
+document.getElementById("mostrar").onclick=function(){if(cartoes[idx])document.getElementById("resposta").textContent=cartoes[idx].resposta;};
+document.getElementById("proximo").onclick=function(){if(!cartoes.length)return;idx=(idx+1)%cartoes.length;
+ document.getElementById("pergunta").textContent=cartoes[idx].pergunta;document.getElementById("resposta").textContent="";};
+document.getElementById("baixar").onclick=function(){if(!plano)return;var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(plano,null,2)],{type:"application/json"}));a.download="plano-ktp.json";a.click();};
+document.getElementById("copiar").onclick=function(){if(plano&&navigator.clipboard)navigator.clipboard.writeText(JSON.stringify(plano,null,2));};
+window.addEventListener("korvil:treino-sugerido",function(ev){document.getElementById("plano").textContent="Sugestao recebida de outra IA: "+JSON.stringify(ev.detail);});</script></body></html>
