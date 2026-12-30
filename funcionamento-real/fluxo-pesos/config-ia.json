@@ -1,0 +1,22 @@
+{
+  "ia": "K-TP",
+  "fala": "KTP",
+  "repo": "korvil-app/ktp",
+  "funcao": "treinamento personalizado e treina as IAs",
+  "faz": "treinar voce, Projeto Transformacao, treinar cerebro",
+  "pagina": "https://korvil-app.github.io/ktp/funcionamento-real/fluxo-pesos/",
+  "papelNoFluxo": "treinador de tudo: treina todas as IAs e o cerebro do Alfa",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "todasAoMesmoTempo": true,
+  "combinacoesPossiveisPorIdeia": 65536
+}

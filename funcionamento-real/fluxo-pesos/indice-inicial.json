@@ -1,0 +1,1501 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.312614+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 103,
+      "bytes": 97162,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 308,
+      "sha": "f1264e8adca04531967ae0c8db6a00d93eac1d13",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 269,
+      "sha": "a8ce9ffc39afba8020354669e61ad61c36393555",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 810,
+      "sha": "a67923ef76fa1eb995fb2588d6dc0d231715cd23",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3831,
+      "sha": "bba608e75c1addae746eaa15a788c05cb06eebd2",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 200,
+      "sha": "5cb5f2d37c8a267830d66141a27c536bc63dadc2",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1606,
+      "sha": "d366a658328563621b9029cf729dbdd3889f84f8",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/avaliar-modelo.js",
+      "tamanho": 645,
+      "sha": "bc5a554ec3a4843a0032713d4029f7530c3effad",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/avaliar-modelo.py",
+      "tamanho": 401,
+      "sha": "20729b619272eb086c5f3f9952757be47ff4fa34",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/avaliar-modelo.schema.json",
+      "tamanho": 185,
+      "sha": "11040c3b263a2d9be63b0ec2b48d36da0340fb2c",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/limpar-exemplos.js",
+      "tamanho": 650,
+      "sha": "fa84ce23d06de6e6b6490c1a709df18fbaba4187",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/limpar-exemplos.py",
+      "tamanho": 404,
+      "sha": "ddf94b751bb1a221d5ad66d86eeaee95aca0ef98",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/limpar-exemplos.schema.json",
+      "tamanho": 186,
+      "sha": "16daae845f2a639c6f60c23dd597539a06477502",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/montar-dataset.js",
+      "tamanho": 645,
+      "sha": "07dd18b27f05df00ac86adce01d580e8cdae3644",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/montar-dataset.py",
+      "tamanho": 401,
+      "sha": "f67ac8297e052da31e187c0400f96a14c2f1269c",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/montar-dataset.schema.json",
+      "tamanho": 185,
+      "sha": "1d12d17d56aa9f0d5a156ef99f04522c8cc11c1a",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/publicar-adaptador.js",
+      "tamanho": 665,
+      "sha": "52a787456aa92094d526330ce7410235f75ece7b",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/publicar-adaptador.py",
+      "tamanho": 413,
+      "sha": "765958665325fe0d3178c2da72b0bd0a62aefe69",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/publicar-adaptador.schema.json",
+      "tamanho": 189,
+      "sha": "bc4decccce0d6e185149e8c2c398ad7079106ccb",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/treinar-lora.js",
+      "tamanho": 635,
+      "sha": "c2b90064b5bc7c1ac661ceeb67e3c11514f15f40",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/treinar-lora.py",
+      "tamanho": 395,
+      "sha": "c4755184a22399f2056f4ae1db8e343abe5cd81f",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-ias/treinar-lora.schema.json",
+      "tamanho": 183,
+      "sha": "484d6bb53868efb60d855240de59502663936b8e",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/avaliar-progresso.js",
+      "tamanho": 672,
+      "sha": "62551634c82f0f9ef1ba161ae750d228671ab203",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/avaliar-progresso.py",
+      "tamanho": 416,
+      "sha": "0021ea2326f3efc06c4d4f6298f25a0b11915a90",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/avaliar-progresso.schema.json",
+      "tamanho": 191,
+      "sha": "3cb42c542621357915f8991e2c0c92781b807f10",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/cronograma.js",
+      "tamanho": 637,
+      "sha": "a9623525e83ea253b88e8563dbb3d5043c8263f9",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/cronograma.py",
+      "tamanho": 395,
+      "sha": "08f4bef927c8c67d755a092e407901f70077087c",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/cronograma.schema.json",
+      "tamanho": 184,
+      "sha": "445f00f43837414bb9ebc517457cc54a56f110f7",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/evoluir-carga.js",
+      "tamanho": 652,
+      "sha": "ff299304c26d21260b60a28b8fdbc4c94845f747",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/evoluir-carga.py",
+      "tamanho": 404,
+      "sha": "057fefac9e89c498dd80f38107e2b91bf3afaaed",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/evoluir-carga.schema.json",
+      "tamanho": 187,
+      "sha": "6dda1a5276ac4a6db8f08f20e35cd85cc6add61d",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/montar-treino.js",
+      "tamanho": 652,
+      "sha": "bdbe0e6e489c714a9f34ff2bceb3cbcf3268612c",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/montar-treino.py",
+      "tamanho": 404,
+      "sha": "a1ef56fb2365b99ab7a299c2287aec6794b549d5",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/montar-treino.schema.json",
+      "tamanho": 187,
+      "sha": "1c3cb8eee4725ef82360a6818dd75db359e1cf41",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/registrar-carga.js",
+      "tamanho": 662,
+      "sha": "635c7513fdcfa9f6a95c4bceb1abafe48a52f8dd",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/registrar-carga.py",
+      "tamanho": 410,
+      "sha": "4b704eafc5ece1096f01c0ad75a5d03a81990278",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/treino-korvil/registrar-carga.schema.json",
+      "tamanho": 189,
+      "sha": "a70ff04a9222c2fef5ffebed8e9609b79c88bc7f",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/aviso-aluno.js",
+      "tamanho": 614,
+      "sha": "416555e7f8861eb917a60f452ea8de2359f498c2",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/aviso-aluno.py",
+      "tamanho": 384,
+      "sha": "0824f34be2343ea058cc6aa842cc094bc9ded1cd",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/aviso-aluno.schema.json",
+      "tamanho": 178,
+      "sha": "c8c207426702a65f36b62e25acf1194bd1a77fb2",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/cronograma-aluno.js",
+      "tamanho": 639,
+      "sha": "3facf2751ec531fade9e3418ed1bd00292fca87b",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/cronograma-aluno.py",
+      "tamanho": 399,
+      "sha": "cd0ad76bea0a5be2bde614a1bcb5e4a8eab24ef6",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/cronograma-aluno.schema.json",
+      "tamanho": 183,
+      "sha": "eee89a39a47371dbcd9025342dc75907e2d02c4d",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/registrar-medidas.js",
+      "tamanho": 644,
+      "sha": "bda1ce84f854fd1f24af4faf0724111a3230832b",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/registrar-medidas.py",
+      "tamanho": 402,
+      "sha": "f2828de00408d130debd63b0018a85e6ca3c2ae6",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/registrar-medidas.schema.json",
+      "tamanho": 184,
+      "sha": "d22b57eabbccb8845b9b848f159c9c4d48031379",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/registrar-presenca.js",
+      "tamanho": 649,
+      "sha": "9d6766287244a6187639a017a1325aeaf34cdfe3",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/registrar-presenca.py",
+      "tamanho": 405,
+      "sha": "9a2231807c424dba8fa438343c5f17127fd2cb0a",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/registrar-presenca.schema.json",
+      "tamanho": 185,
+      "sha": "c9fc89a77f02e070cab12b4a6668ef4bc14c51b6",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/relatorio-aluno.js",
+      "tamanho": 634,
+      "sha": "16cba653ce7105292842957462a4665ef8e6923c",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/relatorio-aluno.py",
+      "tamanho": 396,
+      "sha": "45584fa90601dd10fd2b1167b16d6ce66cff9e75",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/alunos/relatorio-aluno.schema.json",
+      "tamanho": 182,
+      "sha": "93b8686c121191524e49a6cd2e25b8613c5efbd1",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/ajustar-plano.js",
+      "tamanho": 632,
+      "sha": "b052f53b57513c80c681c71ecfa4c0236096d217",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/ajustar-plano.py",
+      "tamanho": 394,
+      "sha": "1d788c652ff57758b7a3f6e9d39d956e3f3f0027",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/ajustar-plano.schema.json",
+      "tamanho": 182,
+      "sha": "b90d48fc707ecdd84abf303e11c4a1a141222561",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/contar-repeticoes-base.js",
+      "tamanho": 677,
+      "sha": "45898bbbc5cb5ff39c98d272d283d9d3d3d9084b",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/contar-repeticoes-base.py",
+      "tamanho": 421,
+      "sha": "7e735627808a743f3538a22ae2f0a0a12dd52c8b",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/contar-repeticoes-base.schema.json",
+      "tamanho": 191,
+      "sha": "9d5d58cff554c735947e0fa5c8028fcb78123d1e",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-postura-base.js",
+      "tamanho": 672,
+      "sha": "b528c3e44d808904db6765ca2e3d1d92ea21bf0a",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-postura-base.py",
+      "tamanho": 418,
+      "sha": "10fc19e56e8ebe5e45561560589df0e3ff9cd399",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-postura-base.schema.json",
+      "tamanho": 190,
+      "sha": "1478b418936528f3217ce0eac93124fa52e21946",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/seguranca-treino.js",
+      "tamanho": 647,
+      "sha": "187194281c4a78cad6b75a64f26dff1035d38774",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/seguranca-treino.py",
+      "tamanho": 403,
+      "sha": "a249cbde4b87ace98ec7463230b2ce087f6b408f",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/seguranca-treino.schema.json",
+      "tamanho": 185,
+      "sha": "032e653c1670090e9590bb7c353a873a21b7f93b",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/tempo-descanso.js",
+      "tamanho": 637,
+      "sha": "359a8da83266b68c509eeb2ee99593f9ce232c49",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/tempo-descanso.py",
+      "tamanho": 397,
+      "sha": "1949883132742592769e2af06324d0b26d51190f",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/modulos/correcao/tempo-descanso.schema.json",
+      "tamanho": 183,
+      "sha": "e029aba03093cc47ef8626abaee45e7fe32888cd",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/alunos-aviso-aluno.md",
+      "tamanho": 157,
+      "sha": "00ceb65de9122572273ba07b8a89d2efbeb4bafb",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/alunos-cronograma-aluno.md",
+      "tamanho": 167,
+      "sha": "cb4e2010aa9032022b1bb05ee718c25fba46bdd5",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/alunos-registrar-medidas.md",
+      "tamanho": 169,
+      "sha": "53ecfe7f2534fabc08c05fbfc96720a39e3b0247",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/alunos-registrar-presenca.md",
+      "tamanho": 171,
+      "sha": "7ad1bd1c5cc494c3db5959cf614eeacf16f66b92",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/alunos-relatorio-aluno.md",
+      "tamanho": 165,
+      "sha": "abc8695e456137c451344858b84046b01a9ae46e",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/correcao-ajustar-plano.md",
+      "tamanho": 161,
+      "sha": "30f12214389fec682193e7c5613cfe5c8e696539",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/correcao-contar-repeticoes-base.md",
+      "tamanho": 179,
+      "sha": "b0a38eb4b142b88f69f37e5cb345535a0e44042e",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/correcao-corrigir-postura-base.md",
+      "tamanho": 177,
+      "sha": "243a608b8339c44d4b9ef474a8136da34ef978a2",
+      "dona": "kalma",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/correcao-seguranca-treino.md",
+      "tamanho": 167,
+      "sha": "5d096e9188b6889fb98b2a10478766e9fdf13e39",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/correcao-tempo-descanso.md",
+      "tamanho": 163,
+      "sha": "e73da33d8aae56f2b25b82171fad667011740697",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-ias-avaliar-modelo.md",
+      "tamanho": 163,
+      "sha": "9418980efff636e360dc009b05ec08ce590acc6c",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-ias-limpar-exemplos.md",
+      "tamanho": 165,
+      "sha": "45f3dc2f852dbbf7764c55982e08216f604eebcf",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-ias-montar-dataset.md",
+      "tamanho": 163,
+      "sha": "c8bc7e7b7461bc32146313d396ea4b39c60172a8",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-ias-publicar-adaptador.md",
+      "tamanho": 171,
+      "sha": "204d543e58293e21a37b0e6432cc2de772c129ba",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-ias-treinar-lora.md",
+      "tamanho": 159,
+      "sha": "ca4c0951cc844c81f106fdac69ab63356ad663a3",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-korvil-avaliar-progresso.md",
+      "tamanho": 169,
+      "sha": "277654b431f1129d18f231719d8455335a2cbcab",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-korvil-cronograma.md",
+      "tamanho": 155,
+      "sha": "d9d2599b6bd30fd375b2fc1c8d1035c09640abfd",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-korvil-evoluir-carga.md",
+      "tamanho": 161,
+      "sha": "f8e7faf6a5dc79ee6c862c7e28dbcacf3cc1c644",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-korvil-montar-treino.md",
+      "tamanho": 161,
+      "sha": "f535aa9a6c41b4418114be718ea1eab4613d9f11",
+      "dona": "forja",
+      "combinadas": [
+        "ktp"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/testes/treino-korvil-registrar-carga.md",
+      "tamanho": 165,
+      "sha": "4c69d4ad62c340b0f627b8df3c24d5bb5310401e",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 832,
+      "sha": "a3c1373bd453ca40667d163c9f53d2382fc1f80d",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12915,
+      "sha": "95839cfa6c0c337a040c8490aee0fd1c7251d1da",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4810,
+      "sha": "f5bd071205d100c0a53fb3fda6871c9d562c0c77",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2417,
+      "sha": "99418f412b04c80fd17de413372fc12ac8264833",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12642,
+      "sha": "7f1459ae11774b0083d6389bb913769511aa4179",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12622,
+      "sha": "99daeb9af3df9e1d62896973460656e60a366d65",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "ktp",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2064,
+      "sha": "ea7ddb36fcdf556f441b2a0bb7b5c4a4fb20e612",
+      "dona": "ktp",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
