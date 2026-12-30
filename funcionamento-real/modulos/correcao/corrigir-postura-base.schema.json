@@ -1,0 +1,12 @@
+{
+  "funcao": "corrigir-postura-base",
+  "categoria": "correcao",
+  "dona": "K-TP",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

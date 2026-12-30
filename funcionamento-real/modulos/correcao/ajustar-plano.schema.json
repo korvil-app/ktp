@@ -1,0 +1,12 @@
+{
+  "funcao": "ajustar-plano",
+  "categoria": "correcao",
+  "dona": "K-TP",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

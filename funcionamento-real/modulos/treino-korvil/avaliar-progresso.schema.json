@@ -1,0 +1,12 @@
+{
+  "funcao": "avaliar-progresso",
+  "categoria": "treino-korvil",
+  "dona": "K-TP",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

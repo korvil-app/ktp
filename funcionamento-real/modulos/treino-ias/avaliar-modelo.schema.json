@@ -1,0 +1,12 @@
+{
+  "funcao": "avaliar-modelo",
+  "categoria": "treino-ias",
+  "dona": "K-TP",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

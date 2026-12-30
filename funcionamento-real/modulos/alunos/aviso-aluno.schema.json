@@ -1,0 +1,12 @@
+{
+  "funcao": "aviso-aluno",
+  "categoria": "alunos",
+  "dona": "K-TP",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
