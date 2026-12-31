@@ -1,0 +1,181 @@
+RESUMO COMPLETO - APP DO PROJETO TRANSFORMACAO / K-TP / KORVIL
+Guardado em 14/12/2026 para o dono Say / KORVIL usar em outros lugares se precisar, sem ter que passar tudo de novo.
+ATENCAO: este pacote e pessoal. Nao compartilhar publicamente arquivos com dados de alunos. Seguranca forte e repositorio privado ficam para quando o app estiver quase pronto, antes de liberar para alunos.
+
+============================================================
+1. ORIGEM E IDENTIFICACAO DOS ARQUIVOS
+============================================================
+- O dono enviou arquivos e pediu para identificar qual era o Projeto Transformacao e mostrar melhorado como app fitness para alunos anexarem pesos e aprenderem o ano todo: fases, semanas, metodos das semanas, dietas, treinos, exercicios, mentalidade, conceitos, musculacao e bodybuilding, em formato de app, botoes rapidos, IA falando, explicando e orientando em voz.
+- Identificacao: projetotransformacao-final-completo e o app principal K-TP Projeto Transformacao 11o ano; ktp-final-perfil-gif-peso-novo e variante de perfil/pesos; os dois cronograma-de-alunos-ORDENADO.js enviados eram identicos.
+- Depois o dono enviou cartazes, arquivo da inscricao, cronograma DZ, Projeto Transformacao completo, selo do projeto, icone do K-TP e capturas de tela com erros para corrigir.
+- Arquivos juntos neste pacote, na pasta arquivos: inscricao-do-projeto.html, cronograma-dz.html, projeto-transformacao-completo-enviado.html, projeto-transformacao-app-atual.html.
+- Imagens juntas neste pacote, na pasta imagens: icone-k-tp.png, selo-projeto-transformacao.png, erro-perfil-1.png, erro-perfil-2.png.
+
+============================================================
+2. ONDE O APP FICA - FLUXO KORVIL APP
+============================================================
+- A pagina inicial e a do KORVIL APP / KORVIL CENTRAL, mostrada nas gravacoes do dono.
+- Na inicial: SERVICOS com K-ALMA, K-AFORTUNADO, K-TP e SISTEMA K; Desenvolvimento Humano; Extensoes.
+- O Projeto Transformacao APP fica DENTRO do KORVIL APP, neste caminho: KORVIL APP -> K-TP -> Projeto Transformacao -> ACESSAR PROJETO -> ai mostra a pagina inicial/login do Projeto Transformacao APP.
+- Na pagina do K-TP: Fitness e Performance Total, com Projeto Transformacao e outras areas.
+- Na pagina do programa: sobre, participantes, metodologia, linha do tempo, botoes INSCRICAO e ACESSAR PROJETO.
+- ACESSAR PROJETO abre login com e-mail e ID do aluno. Entrando, mostra versao ADM para o dono e versao de aluno para o aluno.
+
+============================================================
+3. VISUAL, LAYOUT E FORMATO DO APP
+============================================================
+- Manter design, CSS e layout template originais, preto, azul e branco/ciano, formato de aplicativo de celular.
+- Uma pagina inteira cheia, um unico quadrante, SEM barra de rolagem na pagina do app. Rolagem so nos menus laterais e em paineis/coisas que precisarem.
+- Menus laterais esquerdo e direito, mensagens no meio, coisas novas dentro de botoes/paineis, sem jogar tudo direto na tela.
+- Botoes tambem na parte inferior do app: Painel, Semanas, Peso, K-TP, Perfil/Menu; Cronograma na versao ADM.
+- Selo circular preto e branco do Projeto Transformacao no meio da barra superior, sempre com ano e versao. Exemplo: PROJETO TRANSFORMACAO 12 - 2027. A cada ano muda automaticamente ano e versao: 2027 = 12, 2028 = 13, e assim por diante. Versao = ano - 2015.
+- Icone de login/perfil no canto superior direito.
+- Erros mostrados nas capturas de 13/12/2026 22:55: dados do perfil/cronograma quebrados letra por letra na vertical, colunas espremidas, texto saindo da tela. Tem que corrigir e melhorar o layout do perfil e dos dados.
+
+============================================================
+4. EDICAO, ANO, FASES E CALENDARIO DE SEMANAS
+============================================================
+- Edicao atual de trabalho: Projeto Transformacao 12, ano 2027, 12 anos. Antes: 11 anos em 2026.
+- Cada ano mudam as datas da linha do tempo, mantendo a mesma estrutura e os mesmos meses de fase.
+- Semanas sempre contadas de segunda-feira ate sexta-feira.
+- Cada mes tem 4 ou 5 semanas. Regra final esclarecida pelo dono em 13/12/2026: a 5a semana e sempre mais uma semana de Hipertrofia. Ciclo do mes: Manutencao -> Resistencia -> Forca -> Hipertrofia -> Hipertrofia extra, quando houver 5a semana.
+- Isso substitui a frase antiga de 5a segunda ser Manutencao de transicao.
+- 2027 vai de 04/01 a 31/12, 52 semanas: Off Season 8 semanas em janeiro/fevereiro, Bulking 14 em marco/abril/maio, Maintenance 13 em junho/julho/agosto, Cutting 13 em setembro/outubro/novembro, Ferias 4 em dezembro.
+- Semanas extras de Hipertrofia em 2027 comecam em 29/03, 31/05, 30/08 e 29/11.
+- Calendario 2026 que o dono passou antes tinha regra parecida e diferia do arquivo original em 9 semanas; dezembro/ferias era Manutencao, nao Resistencia, naquele registro.
+- Metodos: Manutencao = recuperacao/regeneracao, estabilidade e metabolismo. Resistencia = definicao e potencia, saude cardiovascular e performance. Forca = fortalecimento, concentracao e superacao. Hipertrofia = ganho de massa, simetria estetica e modelamento do fisico.
+- Identidade dos cartazes: preto, branco e azul-ciano, K-TP Treinamento Personalizado, selos de 11 ANOS Projeto Transformacao 2026 nos cartazes antigos, frases: Um ano. Um objetivo. A melhor versao de voce! e Construir. Manter. Definir. Conquistar.
+
+============================================================
+5. OBJETIVOS, PERSONALIZACAO E ORIENTACAO
+============================================================
+- 7 objetivos selecionaveis, em ordem de prioridade: Emagrecimento, Definicao muscular, Saude, Hipertrofia, Ganho de peso, Condicionamento fisico, Reabilitacao fisica.
+- Personalizacao por nivel, saude, saude mental e restricoes alimentares.
+- Diabetes/hipertensao: progresso mais lento, foco sem acucar/sal conforme orientacao do dono.
+- Ansiedade/depressao: treino facil e linguagem positiva.
+- Restricoes: lactose, gluten, vegano, entre outras informadas.
+- Orientacao de inscricao preenchida primeiro; so depois aparece o botao PROJETO TRANSFORMACAO no perfil.
+- Pastas por aluno com arquivos.json e GIFs/MP4s de treino, versao personalizada e gamificada na mesma linha do tempo.
+- Meta final: transformar o fisico em 12 semanas focadas por ciclo, dentro das 52 semanas continuas.
+
+============================================================
+6. PLANOS, VALORES E FUNCIONAMENTO COMERCIAL
+============================================================
+- Online segunda a sexta, acompanhamento diario: matricula R$ 50 + mensalidade R$ 60.
+- Presencial segunda a sexta: matricula R$ 50 + 1x R$ 60, 2x R$ 80, 3x R$ 100, 4x R$ 130, 5x R$ 150 por mes. Pagamento da matricula obrigatorio para novos participantes.
+- Aula avulsa online ou presencial: R$ 20, matricula gratis na promocao dos cartazes. Frase: R$ 20 pra testar: 1 treino presencial ou 1 semana online.
+- Presencial bloqueado das 11h as 15h, 7 vagas por horario.
+- Academia privada aberta 24h todos os dias; projeto funciona segunda a sexta nos horarios 06h-10h e 16h-05h. Um cartaz antigo dizia 6h-22h, conflito de horario para confirmar.
+- Publicos: criancas, jovens, adultos, idosos, praticantes e atletas.
+- Aula experimental e uma aula gratis por mes com entrada de 1 kg de alimento nao perecivel.
+- Local citado nos cartazes: Bertioga-SP, @KORVIL.OFICIAL. WhatsApp comercial e Pix estavam nos cartazes; nao repetir dados de pagamento sem conferir com o dono.
+- CNPJ em um cartaz era modelo/placeholder, nao numero real.
+
+============================================================
+7. LOGIN, CONTA, ALUNO E ADM
+============================================================
+- Primeiro uso: pop-up de login com nome, e-mail, senha e Entrar, abrindo o perfil logado dentro do mesmo app.
+- Botao Ja tem conta ao lado de Entrar: abre pop-up pedindo so o ID do aluno ja inscrito e ativo.
+- Aluno novo cria conta no login.
+- Aluno logado clicando no icone de perfil no canto superior direito ve SO os dados do cronograma dele. Nada de outros alunos.
+- Dono logado como ADM oficial ve versao ADM diferente da conta de aluno: botao Cronograma com lista de todos os alunos, abas Presencial e Online, e depois aba DZ ao lado delas.
+- ADM dono pode verificar todas as coisas, todos os alunos e todo o projeto, e pode mudar, editar, excluir e adicionar qualquer coisa em qualquer lugar das contas de qualquer aluno, do projeto ou do aplicativo, quando logado como ADM.
+- Nao gravar e-mail/ID do ADM em texto puro no arquivo compartilhado; conferir por hash. Baixar/copiar completo dentro do app so aparece no login ADM oficial, nunca para aluno ou visitante.
+- Alunos reais: dono mandou colocar os alunos reais no Cronograma ADM na fase de criacao. Sao 42 alunos reais, 40 presenciais e 2 online, administradores fora da lista. Seguranca forte e privado depois, quando estiver quase funcionando melhor; dono disse que nao vai permitir/compartilhar essas coisas com alunos enquanto isso. Lembrar de fechar seguranca antes de qualquer compartilhamento/publicacao para alunos.
+
+============================================================
+8. PAINEL DO ALUNO, PERFIL, PESO E EVOLUCAO
+============================================================
+- Pagina inicial do aluno logado e o painel do projeto dele.
+- Mostrar objetivos escolhidos na inscricao em ordem de prioridade, dados da ficha de inscricao, evolucao, datas de mensalidade e proximo vencimento, plano escolhido com dias/horario e registros de pesos.
+- Registro de pesos em lugar proprio, toda semana, so de segunda-feira a partir de 01:00 ate sexta-feira 23:59 no horario local. Sabado e domingo nao registra nem edita peso; ver historico continua aberto.
+- Icone/botao de perfil no canto superior direito abre tela de dados e informacoes do perfil, com todos os dados exatamente como preenchidos na inscricao: objetivos, anamnese, plano, dados pessoais, endereco, status, mensalidade e evolucao.
+- Todos podem editar foto/icone do perfil, aluno e ADM. Foto salva automaticamente e aparece no icone superior, painel e chat.
+- ADM abrindo um aluno no cronograma ve dados dele e linha do tempo de atividades com data/hora do que ele faz na conta. Sem servidor, sincronizacao entre aparelhos precisa exportar/importar registro ou servidor depois; mesmo aparelho aparece automatico.
+
+============================================================
+9. INSCRICAO CLONADA DENTRO DO APP E ID AUTOMATICO
+============================================================
+- Pagina oficial de inscricao citada: https://sistemak.github.io/korvil-app/inscricao-do-projeto.html
+- O dono mandou o arquivo da inscricao. Tem 3 telas: 1 anamnese com objetivos em prioridade ate 7, nivel e perguntas Q1 a Q9; 2 planos, dias e horario fixo; 3 dados pessoais e endereco com busca por CEP.
+- Pedido novo: clonar a pagina/telas da inscricao igualzinho dentro do app, sem nenhuma pagina sair para navegador externo. Tudo dentro do mesmo aplicativo.
+- Dados e informacoes do cronograma de cada aluno devem ser os mesmos preenchidos no arquivo clonado da inscricao: todas as perguntas, questoes, respostas, CPF, numero, nome etc.
+- No arquivo original da inscricao, ao finalizar criava pasta/JSON do aluno no GitHub em projetos/2026/alunos/presencial ou online, status ATIVO, disparava workflow e abria WhatsApp. Problema: pedia GH_TOKEN na finalizacao. Nunca pedir token para aluno nem embutir token. Para 2027, caminho precisa atualizar para projetos/2027.
+- Na tela 3, ao confirmar/finalizar inscricao, gerar ID automatico do aluno.
+- ID tambem serve como cupom para vender produtos depois.
+- Regras do ID: sem acento, tudo maiusculo, sempre com numero, nunca repetir, facil de entender, o mais abreviado possivel.
+- Numero segue a sequencia depois do ultimo aluno inscrito no cronograma.
+- Logica: primeiro nome + primeira letra dos outros nomes, abreviando ao maximo e encurtando mais se possivel.
+- Exemplo do dono: Joao Carvalho Souza pode virar JOAOCS42 se nao houver outro Joao; se ja houver Joao, virar JCS42. Dono ainda acha JOAOCS grande, entao resumir mais quando possivel.
+- Na tela de nome completo da inscricao, colocar abaixo campo de apelido: como a pessoa quer ser chamada. Apelido pode ser usado a favor para criar o ID, ficando menor e melhor.
+
+============================================================
+10. ABA DZ E CRONOGRAMA DO DZ
+============================================================
+- Colocar aba DZ ao lado das abas Presencial e Online, onde fica a lista dos cronogramas dos alunos.
+- Clicando em DZ, abre so o cronograma do DZ.
+- DZ e o dono da academia onde o dono do projeto faz parceria na academia dele.
+- Esse cronograma e so para o DZ, para controle e visualizacao dos alunos da parceria.
+- Nao e dos alunos atuais do dono; e so dos alunos que ja estao no arquivo do cronograma do DZ dele, enviado como cronograma-dz.html e incluido neste pacote.
+
+============================================================
+11. K-TP, ICONE ARRASTAVEL, CHAT E VOZ
+============================================================
+- A IA do app do Projeto Transformacao e o K-TP, instrutor do projeto, substituindo rotulo K-A.I neste app.
+- Mostrar icone do K-TP, com a imagem enviada pelo dono, em todas as paginas, telas, contas e lugares do aplicativo.
+- Inicialmente no canto inferior direito. Permitir clicar e segurar e arrastar o icone para qualquer lugar das paginas e telas.
+- Clicar 1 vez nele abre mini tela do chat dele onde ele estiver posicionado.
+- Pessoas podem perguntar tudo sobre o projeto para ele, por voz ou texto.
+- Responder em voz e texto na caixa do chat dele ao mesmo tempo, com ouvir de novo e parar voz.
+- K-TP reconhece todos os nomes e dados dos alunos na versao ADM; na versao do aluno, reconhece so o aluno logado e nao revela nada de outros.
+- Todos os funcionamentos de voz, conversas, interacoes e comunicacao sao feitos pela IA K-ONVERSA, mas nao dizer nada do K-ONVERSA no app do Projeto Transformacao.
+- Melhorias de voz vao sendo adicionadas nos arquivos originais/repositorio do K-ONVERSA.
+- Cada IA tem seus conteudos, funcoes e sistemas. K-ONVERSA so faz funcionar vozes e conversas de acordo com o que cada IA faz, puxando conteudos dos arquivos e repositorios individuais de cada IA e comandando as interacoes de voz.
+
+============================================================
+12. K-ONVERSA E REPOSITORIOS
+============================================================
+- Repositorio do K-ONVERSA: https://github.com/korvil-app/konversa
+- Eram 22 repositorios nas duas contas do dono, agora 23 contando o do K-ONVERSA.
+- Contas GitHub: sistemak e korvil-app. Repositorio do K-TP: https://github.com/korvil-app/ktp
+- O app do Projeto Transformacao tambem deve ser salvo no repositorio do K-TP da conta korvil-app, nao na conta sistemak.
+- K-ONVERSA e parte de automacao: codigo dele chama/puxa conteudos, setores e secoes salvos em cada repositorio das IAs. Nao jogar conteudos de cada IA dentro do repositorio do K-ONVERSA.
+- Foco do K-ONVERSA: fazer vozes, comunicacoes, interacoes e conversas funcionarem e puxar conteudos/informacoes das outras coisas.
+- Quando quiser falar diretamente com ele, dono pode chamar o K-ONVERSA, inclusive em outros arquivos e pelo index dele.
+- Ele nao vai aparecer muito para as pessoas por enquanto. Depois, clone do aplicativo tipo WhatsApp, que e o K-ONVERSA, ai ele aparece para pessoas tambem. Isso e depois. Foco atual: app do Projeto Transformacao.
+- Organizacao de todos os repositorios: manter coisas de todos os arquivos ja criados, nao excluir nada, so adicionar atualizacoes, organizar sem duplicar, coisas principais mais visiveis, coisas antigas ou que nao funcionam mais guardadas internamente em outros lugares.
+- Todo repositorio tem que ter arquivo index, pagina inicial de cada repositorio, inclusive K-ONVERSA.
+- Dono esta recriando com o assistente o aplicativo que ja tinha criado, passando informacoes aos poucos. Depois vai permitir algumas coisas, bloquear outras, deixar privado e melhorar seguranca. Guardar dados para nao perder e nao refazer cada um individualmente de novo.
+
+============================================================
+13. BAIXAR, COPIAR E SALVAR AUTOMATICO
+============================================================
+- Regra permanente: sempre mostrar, no chat do assistente e dentro de cada app/arquivo/criacao, opcoes de baixar o arquivo completo para o dispositivo e copiar o codigo completo.
+- Vale para tudo feito com o assistente neste sistema, inclusive criacoes anteriores em biblioteca, menus e conversas.
+- Nunca travar/esconder essas opcoes em nenhum lugar ou conta, inclusive quando acabarem os creditos.
+- Excecao dentro do Projeto Transformacao: baixar/copiar completo dentro do app so quando logado como ADM oficial, nunca mostrar para alunos ou visitantes. No chat do assistente, continua sempre visivel para o dono.
+- Sempre salvar tudo automaticamente, tudo que qualquer um fizer, dono como ADM e pessoas como alunos, sem botao de salvar.
+- Limite honesto sem servidor: salvamento automatico fica no mesmo aparelho/navegador; sincronizar ADM e alunos entre aparelhos diferentes precisa servidor depois.
+
+============================================================
+14. MP4 DOS GIFS DOS ALUNOS
+============================================================
+- Dono pediu pegar MP4 dos GIFs dos alunos que estao na conta sistemak e colocar nos cronogramas dos alunos no novo app e no repositorio do projeto na conta korvil-app.
+- Exemplo dado pelo dono: https://github.com/sistemak/korvil-app/blob/main/korvil/sections/ktp/projetotransformacao/projetos/2026/alunos/presencial/02-mcarla2/assets/gifs/cutting.mp4
+- Pasta exemplo: https://github.com/sistemak/korvil-app/tree/main/korvil/sections/ktp/projetotransformacao/projetos/2026/alunos/presencial/02-mcarla2/assets/gifs
+- Conferencia feita em todos os alunos presenciais e online, nas pastas assets/gifs: so 3 alunos tem arquivo MP4.
+- Com MP4: 01-mag1 com cutting.mp4; 02-mcarla2 com cutting.mp4; 03-vhellem3 com cutting.mp4 bem maior que os outros dois.
+- Todos os outros alunos conferidos nao tem MP4 na pasta de GIFs. Online tambem nao tem. 41 e 42 nao tem pasta assets.
+- Ultimo pedido antes deste resumo: colocar esses 3 MP4 no app e no repositorio.
+
+============================================================
+15. ESTADO ATUAL E PENDENCIAS
+============================================================
+- App Projeto Transformacao 12 - 2027 construido e entregue, dentro do KORVIL APP pelo fluxo K-TP -> Projeto Transformacao -> Acessar projeto.
+- Alunos reais colocados no Cronograma ADM por ordem do dono, fase de criacao.
+- Baixar/copiar dentro do app so ADM oficial.
+- Ainda falta montar/aplicar, quando dono mandar: aba DZ, corrigir erros de layout das capturas, ADM com edicao total em tudo, inscricao clonada dentro do app com apelido e ID automatico/cupom, icone K-TP arrastavel com mini chat em todas as telas, voz pelo K-ONVERSA sem citar K-ONVERSA no app, colocar 3 MP4 nos cronogramas/app/repositorio, organizar repositorios com index em cada um sem excluir/duplicar.
+- Testes pendentes no celular do dono: login real ADM/aluno, K-TP falando em voz alta, microfone, foto da galeria/camera, visual igual ao original, MP4 tocando no cronograma.
+- Antes de liberar para alunos ou publicar: deixar repositorio privado, retirar/proteger dados reais, fechar seguranca, conferir token nunca pedido a aluno, conferir horarios e valores dos cartazes.
+
+FIM DO RESUMO
